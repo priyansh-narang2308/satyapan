@@ -83,13 +83,13 @@ Benchmarks [verified: blog via fetch]: overall 83, PatramBench 85 among models o
 1. **The abstention best guess is a free second opinion.** When Patram says "I don't know … best guess X", deterministic checks (arithmetic, checksums, words versus figures) can *recover* X with evidence instead of discarding it. This is a direct "clever way around the model's limits".
 2. **OCR 3.0 gives independent, targeted re-reads**: "Only the supplier GSTIN, exactly as printed, character by character", or "Only the amount in words". Different prompts and regions yield partially independent errors, so agreement between them is a strong correctness signal.
 3. **Image-quality reporting through OCR 3.0** can be combined with classical blur and skew metrics.
-4. **Greedy decoding plus vLLM logprobs** give a token-level confidence signal for free.
+4. **Greedy decoding plus token logprobs** (Transformers `output_scores`, or vLLM `logprobs`) may give a token-level signal. **Unverified**; logprobs are a predictor, not a calibrated probability.
 
 ### 2.5 Deployment feasibility [verified locally]
 | Option | Status | Verdict |
 |---|---|---|
 | Local Mac M4, 16 GB unified memory, 44 GB free disk | 15.5 GB of BF16 weights do not fit alongside the OS. bitsandbytes does not run on MPS. Custom architecture, so no llama.cpp/MLX conversion exists. | **Not viable** for the model. Use the Mac for the app, the data generator and evaluation. |
-| **Modal** (account `priyansh-narang2308` authenticated; CLI works) | L4 or A10G (24 GB) runs BF16 under vLLM. The Starter plan normally includes $30/month of free credit, about 35–40 L4-hours. | **Primary.** The patched vLLM image is served as an OpenAI-compatible endpoint. |
+| **Modal** (account `priyansh-narang2308` authenticated; CLI works) | L4 or A10G (24 GB) runs BF16 (Transformers server in `serving/modal_app.py`; vLLM patch optional). The Starter plan normally includes $30/month of free credit, about 35–40 L4-hours. | **Primary.** Transformers server behind an OpenAI-style route (decision 21 Dec; see AUDIT.md). |
 | Kaggle (`kaggle.json` present) | 2 × T4 at 16 GB each, about 30 h/week free. Model splits across both GPUs with FP16 (T4 has no BF16). | **Fallback.** Batch evaluation only; no live demo. |
 | HF Jobs | Account is not Pro and `canPay=False`. | Not available. |
 | Playground | Needs sign-in and agreement that uploads train BharatGen models. 5 credits per model step. | Only for Track 1, or as a manual sanity check. |

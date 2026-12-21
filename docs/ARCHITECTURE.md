@@ -5,7 +5,7 @@
  upload ───► │ ingest: PDF→pages (pypdfium2), size/type limits, sha256, quality metrics │
              └──────────────┬──────────────────────────────────────────────────────┘
                             ▼
-   ┌──────────── Patram 1.5 (vLLM on Modal, greedy, logprobs) — the only reader ───────────┐
+   ┌──────────── Patram 1.5 (Transformers on Modal, greedy, logprobs) — the only reader ───┐
    │ R1 schema extraction (JSON)   R2 OCR 3.0 targeted reads   R3 crop re-read (2× upscale) │
    │ R0 doc-type + image-quality + "instructions present?" read (OCR 3.0)                  │
    └──────────────┬────────────────────────────────────────────────────────────────────────┘
@@ -27,7 +27,7 @@
 | Module | Responsibility | Why it exists |
 |---|---|---|
 | `satyapan/patram/` | OpenAI-compatible client, versioned prompts, on-disk cache of raw responses | Patram is the reader. The cache makes evaluation reproducible without a GPU |
-| `serving/modal_app.py` | Patched vLLM container on Modal (L4) | We have no local GPU |
+| `serving/modal_app.py` | Transformers BF16 server on Modal (L4), OpenAI-style route with per-token logprobs (**unverified**) | No local GPU; Transformers exposes logprobs without Docker |
 | `satyapan/extract/` | Robust JSON parsing, abstention parsing, normalisation | The model output is free text and can be malformed |
 | `satyapan/validate/` | GST rules, arithmetic, amount-in-words parser, dates | Independent evidence that costs no model calls |
 | `satyapan/quality/` | Laplacian blur, skew estimate, resolution | Classical image signals for degradation |
@@ -66,6 +66,6 @@
 ```
 
 ## Deployment
-- Inference runs on Modal (vLLM, L4 24 GB, scale-to-zero).
+- Inference runs on Modal (Transformers, L4 24 GB, scale-to-zero). The official vLLM patch is an optional faster path, to be tried only after the official examples run.
 - The app runs locally (`uvicorn`) or on any CPU host.
-- Judges can reproduce the evaluation from cached responses with CPU only, or live against their own vLLM through `PATRAM_URL`.
+- Judges can reproduce the evaluation from cached responses with CPU only, or live against any OpenAI-compatible Patram server (ours or the official vLLM) through `PATRAM_URL`.

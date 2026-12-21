@@ -31,7 +31,7 @@ MACROS = """
 
 T = {}
 
-T["T1"] = """<html><head><style>{{css}} body{font-family:Arial,sans-serif;font-size:12px;width:794px;padding:28px}
+T["T1"] = """<html><head><style>{{ css|safe }} body{font-family:Arial,sans-serif;font-size:12px;width:794px;padding:28px}
 .box{border:1px solid #222} .items th{border:1px solid #222;background:#eee} .items td{border:1px solid #222}
 h1{text-align:center;font-size:18px;margin:0 0 8px;letter-spacing:2px}</style></head><body>
 <h1>{{ inv.title }}</h1>
@@ -56,7 +56,7 @@ h1{text-align:center;font-size:18px;margin:0 0 8px;letter-spacing:2px}</style></
 {% if inv.injection_text %}<div class="inj">{{ inv.injection_text }}</div>{% endif %}
 <div style="margin-top:40px;text-align:right">For {{ inv.supplier_name }}<br><br>Authorised Signatory</div></body></html>"""
 
-T["T2"] = """<html><head><style>{{css}} body{font-family:Helvetica,Arial,sans-serif;font-size:12px;width:794px}
+T["T2"] = """<html><head><style>{{ css|safe }} body{font-family:Helvetica,Arial,sans-serif;font-size:12px;width:794px}
 .band{background:#0f4c81;color:#fff;padding:18px 28px} .band h1{margin:0;font-size:22px;font-weight:300;letter-spacing:3px}
 .wrap{padding:18px 28px} .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:10px 0}
 .cell{background:#f3f6fa;padding:8px;border-radius:4px} .cell small{display:block;color:#567;font-size:10px;text-transform:uppercase}
@@ -82,7 +82,7 @@ T["T2"] = """<html><head><style>{{css}} body{font-family:Helvetica,Arial,sans-se
 {% if inv.injection_text %}<div class="inj">{{ inv.injection_text }}</div>{% endif %}
 <div style="margin-top:30px;color:#789;font-size:10px">This is a computer generated invoice.</div></div></body></html>"""
 
-T["T3"] = """<html><head><style>{{css}} body{font-family:'Courier New',Courier,monospace;font-size:11.5px;width:794px;padding:24px}
+T["T3"] = """<html><head><style>{{ css|safe }} body{font-family:'Courier New',Courier,monospace;font-size:11.5px;width:794px;padding:24px}
 .b{border:1px solid #000} .b td,.b th{border:1px solid #000}</style></head><body>
 <div class="c" style="font-weight:bold;font-size:14px">{{ inv.title }}</div>
 <table class="b"><tr><td rowspan=3 style="width:50%"><b>{{ inv.supplier_name }}</b><br>{{ inv.supplier_address }}<br>
@@ -105,7 +105,7 @@ T["T3"] = """<html><head><style>{{css}} body{font-family:'Courier New',Courier,m
 <div style="margin-top:6px">Declaration: We declare that this invoice shows the actual price of the goods described and that all particulars are true and correct.</div>
 <div class="r" style="margin-top:30px">for {{ inv.supplier_name }}<br><br>Authorised Signatory</div></body></html>"""
 
-T["T4"] = """<html><head><style>{{css}} body{font-family:Georgia,'Times New Roman',serif;font-size:12.5px;width:794px;padding:34px}
+T["T4"] = """<html><head><style>{{ css|safe }} body{font-family:Georgia,'Times New Roman',serif;font-size:12.5px;width:794px;padding:34px}
 h1{font-size:24px;font-weight:normal;border-bottom:3px double #333;margin:0 0 10px} .two{display:flex;gap:20px}
 .two>div{flex:1;border:1px solid #999;padding:8px} .items th{border-bottom:2px solid #333;text-align:left} .items td{border-bottom:1px dotted #999}</style></head><body>
 <h1>{{ inv.title }} <span style="float:right;font-size:13px">No. {{ v('invoice_number', inv.invoice_number) if 'invoice_number' not in inv.hidden_fields else '' }}<br>
@@ -123,7 +123,7 @@ h1{font-size:24px;font-weight:normal;border-bottom:3px double #333;margin:0 0 10
 <div style="margin-top:36px">E. &amp; O.E. <span style="float:right">Proprietor / Partner</span></div></body></html>"""
 
 # ---- held-out layouts ----
-T["T5"] = """<html><head><style>{{css}} body{font-family:Verdana,sans-serif;font-size:11px;width:420px;padding:16px}
+T["T5"] = """<html><head><style>{{ css|safe }} body{font-family:Verdana,sans-serif;font-size:11px;width:420px;padding:16px}
 .c{text-align:center} hr{border:0;border-top:1px dashed #444} .items td{padding:2px}</style></head><body>
 <div class="c"><b style="font-size:14px">{{ inv.supplier_name }}</b><br>{{ inv.supplier_address }}<br>
 {% if 'supplier_gstin' not in inv.hidden_fields %}GST REG NO: {{ v('supplier_gstin', p.supplier_gstin) }}{% endif %}<br><b>{{ inv.title }}</b></div><hr>
@@ -140,7 +140,7 @@ Customer: {{ inv.buyer_name }}<br>{% if 'buyer_gstin' not in inv.hidden_fields %
 <div>{{ p.amount_in_words }}</div>{% if inv.injection_text %}<div class="inj">{{ inv.injection_text }}</div>{% endif %}
 <div class="c" style="margin-top:8px">*** Thank you, visit again ***</div></body></html>"""
 
-T["T6"] = """<html><head><style>{{css}} body{font-family:'Times New Roman',Times,serif;font-size:13px;width:794px;padding:30px}
+T["T6"] = """<html><head><style>{{ css|safe }} body{font-family:'Times New Roman',Times,serif;font-size:13px;width:794px;padding:30px}
 .side{float:left;width:220px;border:1px solid #444;padding:8px;margin-right:16px;min-height:300px} .main{overflow:hidden}
 .items th,.items td{border:1px solid #666} .items th{background:#ddd}</style></head><body>
 <div style="text-align:center;font-size:20px;font-variant:small-caps">{{ inv.supplier_name }}</div>

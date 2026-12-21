@@ -24,7 +24,7 @@ reader that returns every field as `ACCEPT`, `SEND_FOR_REVIEW` or `ABSTAIN`, wit
    - Re-reads of an upscaled crop.
 3. Patram's own **abstention output** (`I don't know: <reason>. Best guess <x>`) is parsed into a reason category and a best guess. A best guess that independent redundancy confirms is *recovered* rather than discarded. This is our answer to the rubric's "clever ways around the model's limits".
 4. Every signal is turned into a feature vector per field. A small calibrated model (logistic regression; the rubric rewards explainability, not size) estimates P(wrong).
-5. The accept threshold is chosen on a **separate calibration split** so that the Clopper–Pearson 95% upper bound of the accepted-error rate is ≤ α (default α = 1%). It is then reported on a held-out test set whose templates were **never seen** during development.
+5. The accept threshold is **selected** on a calibration split (`calib`), frozen, and then **certified once** on an independent 400-document `certify` split. The certified quantity is the document-level unsafe-automation rate, with a one-sided 95% Clopper–Pearson bound; 1% is claimed only if the bound supports it. Transfer is then measured on unseen layouts and adversarial documents (protocol v2).
 
 Why this beats the alternatives: Track 3's winning sentence is *"most answers accepted, very few wrong ones among them, and the trade-off shown clearly"*. A risk–coverage curve with a guarantee is that sentence, measured.
 
@@ -36,7 +36,7 @@ Why this beats the alternatives: Track 3's winning sentence is *"most answers ac
 ## What could make it fail
 | Risk | Mitigation |
 |---|---|
-| Patram access or serving is delayed (gated repo; vLLM 0.30 patch) | All non-model components are built first. Transformers fallback on Modal A10G. Kaggle 2×T4 fallback. |
+| Patram access or serving is delayed (gated repo; vLLM 0.30 patch) | All non-model components are built first. A10G if L4 runs out of memory; vLLM patch as a speed option. Kaggle 2×T4 fallback. |
 | Raw Patram is already ~100% accurate on clean synthetic invoices, so there is no visible gain | The stress set is designed to be hard: blur, low resolution, handwriting fonts, occlusion, near-miss digits, injected text. We also report on the public CORD and DUDE sets. |
 | "Synthetic data is too easy" criticism | Template hold-out, 6+ layouts, real fonts, photographic degradations, CORD real receipts, DUDE real documents. Limits stated honestly. |
 | Calibration does not transfer to judges' documents | The generic layer has conservative defaults (unknown doc type → REVIEW unless ≥2 independent reads agree). Transfer is measured on held-out templates and on CORD/DUDE. |
@@ -50,6 +50,8 @@ Why this beats the alternatives: Track 3's winning sentence is *"most answers ac
 | Date | Decision | Reason |
 |---|---|---|
 | 21 Dec | Track 3 / Satyapan | Rubric-weighted score 87 vs 76/74/67 (TRACK_COMPARISON.md) |
-| 21 Dec | Modal (vLLM, L4/A10G) as primary inference, Kaggle as fallback | Mac has 16 GB; HF Jobs unavailable; Modal authenticated |
+| 21 Dec | Modal (Transformers, L4/A10G) as primary inference, Kaggle as fallback; vLLM patch optional | Mac has 16 GB; HF Jobs unavailable; Modal authenticated |
 | 21 Dec | Logistic regression + Clopper–Pearson threshold, not an LLM judge | Explainable, cheap, statistically defensible, reproducible |
 | 21 Dec | Exclude FUNSD/SROIE/ChartQA | Licence ambiguity or GPL; not needed |
+| 21 Dec (v2) | Protocol v2: separate `certify` split, document-level certification, clustered field-level intervals | v1 stated its guarantee on the same data used to choose τ (invalid) |
+| 21 Dec (v2) | Best guesses are never promoted to ACCEPT, even when several reads agree | Directive; agreeing best guesses are not independent evidence |
