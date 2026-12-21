@@ -1778,5 +1778,30 @@
    "already_executed": false,
    "credits": 20
   }
+ ],
+ "amendments": [
+  {
+   "date": "2026-12-21",
+   "reason": "Extract prompt mode rejects non-JSON answers (9/10 X3 docs failed: 'did not answer in the form asked for'; failed docs not charged). Free-text prompts on Extract are re-worded to request JSON; wording otherwise unchanged. Dev split only.",
+   "X3_ocr3_gstin": "Only the supplier's GSTIN, character by character, exactly as printed, as JSON {\"supplier_gstin\": \"...\"}. Nothing else.",
+   "X4_ocr3_words": "Only the amount written in words, exactly as printed, as JSON {\"amount_in_words\": \"...\"}. Nothing else.",
+   "X3_rerun_docs": [
+    "dev-0075",
+    "dev-0115",
+    "dev-0106",
+    "dev-0025",
+    "dev-0135",
+    "dev-0082",
+    "dev-0008",
+    "dev-0033",
+    "dev-0136"
+   ]
+  },
+  {
+   "date": "2026-12-21",
+   "batch": "X6_table_json",
+   "reason": "Same Extract JSON-object constraint as X3; amended before running (no failed attempt).",
+   "prompt": "Only the line-item table, as JSON {\"items\": [{description, hsn, qty, rate, amount}, ...]}. Give numbers without currency symbols or thousands separators."
+  }
  ]
 }
