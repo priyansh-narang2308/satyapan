@@ -21,7 +21,8 @@ blocked (HTTP 403 on the gated files) as of this audit.
 | `patram/client.py` | **Unverified** | none | OpenAI-style client and response cache. Never called against a live endpoint. |
 | `patram/prompts.py` | **Unverified** | none | v0 prompts. R0 probes and R2 targeted reads are defined, but no pipeline uses them yet. That is the pending `pipeline.py`. |
 | `serving/modal_app.py` | **Unverified** | none | Custom **Transformers** server. The processor and chat-template call is a guess until the official `examples/hf_examples.py` can be read. It has never been deployed. |
-| Read pipeline (R0–R3 orchestration) | **Missing** | — | Next after this audit (no model needed to write; a model is needed to validate). |
+| `pipeline.py` (R0 probes, R1 schema, R2 OCR 3.0 targeted, checks, R3 adaptive 2× crop re-read, decision) | **Implemented, unverified** | `test_pipeline_plumbing.py` (stub client only) | Wiring tested with a labelled test double; real Patram behaviour unknown. |
+| `playground/registry.py` | **Implemented** | asserts in `__main__` | 200 calls / 1,000 credits on dev docs only. **Not executed**: the Playground terms need the owner's approval. |
 | Evaluation runner (`run_evaluation.sh`) | **Missing** | — | stats are ready; the runner depends on the pipeline. |
 | Baselines B0–B3 | **Missing** | — | Defined in the protocol only. |
 | FastAPI backend and frontend | **Missing** | — | Deferred until inference works (directive priority). |
