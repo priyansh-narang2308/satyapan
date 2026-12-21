@@ -150,7 +150,7 @@ T["T6"] = """<html><head><style>{{css}} body{font-family:'Times New Roman',Times
 {{ row('buyer_gstin','Party GST Reg. No.:', inv.buyer_gstin) }}{{ row('place_of_supply','State of Supply:', posname) }}</div>
 <div class="main"><table class="items"><tr><th>Item</th><th>HSN</th><th>Qty</th><th>Rate</th><th>Taxable</th><th>GST</th><th>Tax</th></tr>
 {% for it in inv.items %}<tr><td>{{ it.description }}</td><td>{{ it.hsn }}</td><td class=r>{{ it.qty }}</td><td class=r>{{ f(it.rate) }}</td><td class=r>{{ f(it.taxable) }}</td>
-<td class=c>{{ it.gst_rate|int }}%</td><td class=r>{{ f(it.taxable * it.gst_rate / 100) }}</td></tr>{% endfor %}
+<td class=c>{{ it.gst_rate|int }}%</td><td class=r>{{ f(it.line_tax(intra)) }}</td></tr>{% endfor %}
 <tr><td colspan=4 class=r><b>Totals</b></td><td class=r>{{ v('taxable_value', f(p.taxable_value)) }}</td><td></td><td class=r>{{ v('total_tax', f(p.total_tax)) }}</td></tr></table>
 <p>{% if intra %}Central Tax {{ f(p.cgst) }} + State Tax {{ f(p.sgst) }}{% else %}Integrated Tax {{ f(p.igst) }}{% endif %}; Round off {{ f(p.round_off) }}</p>
 <p style="font-size:16px">Net Amount Payable: <b>Rs. {{ v('total_amount', f(p.total_amount)) }}</b></p><p>({{ p.amount_in_words }})</p>

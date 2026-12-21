@@ -3,6 +3,18 @@
 from __future__ import annotations
 
 import re
+from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
+
+PAISE = Decimal("0.01")
+
+
+def D(x) -> Decimal:
+    """Exact decimal from str/int/Decimal (floats go through repr to avoid binary artefacts)."""
+    return x if isinstance(x, Decimal) else Decimal(str(x))
+
+
+def q2(x) -> Decimal:
+    return D(x).quantize(PAISE, rounding=ROUND_HALF_UP)
 
 _UNITS = {
     "zero": 0, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8,
@@ -14,11 +26,11 @@ _SCALES = {"hundred": 100, "thousand": 1_000, "lakh": 100_000, "lakhs": 100_000,
            "lacs": 100_000, "crore": 10_000_000, "crores": 10_000_000, "million": 1_000_000}
 
 
-def parse_figure(s) -> float | None:
-    if s is None:
+def parse_figure(s) -> Decimal | None:
+    if s is None or isinstance(s, bool):
         return None
-    if isinstance(s, (int, float)):
-        return float(s)
+    if isinstance(s, (int, float, Decimal)):
+        return D(s)
     t = str(s).strip().lower()
     if not t or t in {"null", "none", "n/a", "na", "-"}:
         return None
@@ -33,7 +45,10 @@ def parse_figure(s) -> float | None:
     m = re.search(r"\d+(\.\d+)?", t)
     if not m:
         return None
-    v = float(m.group(0)) * mult
+    try:
+        v = Decimal(m.group(0)) * mult
+    except InvalidOperation:
+        return None
     return -v if neg else v
 
 
@@ -55,8 +70,8 @@ def _words_to_int(words: list[str]) -> int | None:
     return total + current if seen else None
 
 
-def parse_words(s: str | None) -> float | None:
-    """Parse amount in words. Returns rupees as float (paise as decimals) or None."""
+def parse_words(s: str | None) -> Decimal | None:
+    """Parse amount in words. Returns rupees as Decimal (paise as decimals) or None."""
     if not s:
         return None
     t = re.sub(r"[^a-z ]", " ", s.lower().replace("-", " "))
@@ -84,7 +99,7 @@ def parse_words(s: str | None) -> float | None:
     rupees = _words_to_int(main)
     if rupees is None:
         return None
-    return rupees + paise / 100.0
+    return Decimal(rupees) + Decimal(paise) / 100
 
 
 _ONES = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven",
@@ -117,17 +132,18 @@ def int_to_indian_words(n: int) -> str:
     return " ".join(parts)
 
 
-def amount_to_words(x: float) -> str:
-    rupees = int(round(x * 100)) // 100
-    paise = int(round(x * 100)) % 100
+def amount_to_words(x) -> str:
+    total_paise = int(q2(x) * 100)
+    rupees, paise = divmod(total_paise, 100)
     s = "Rupees " + int_to_indian_words(rupees)
     if paise:
         s += " and " + _two(paise) + " Paise"
     return s + " Only"
 
 
-def format_inr(x: float, decimals: int = 2) -> str:
+def format_inr(x, decimals: int = 2) -> str:
     """Indian digit grouping: 1,23,45,678.00"""
+    x = q2(x)
     neg = x < 0
     s = f"{abs(x):.{decimals}f}"
     whole, _, frac = s.partition(".")

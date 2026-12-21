@@ -9,8 +9,9 @@ from __future__ import annotations
 import random
 from dataclasses import dataclass, field, asdict
 from datetime import date, timedelta
+from decimal import Decimal, ROUND_HALF_UP
 
-from satyapan.validate.amounts import amount_to_words
+from satyapan.validate.amounts import amount_to_words, q2
 from satyapan.validate.gst import STATE_CODES, make_gstin, gstin_check_char
 
 SCORED_FIELDS = ["supplier_gstin", "buyer_gstin", "invoice_number", "invoice_date", "place_of_supply",
@@ -53,12 +54,18 @@ class LineItem:
     hsn: str
     qty: int
     unit: str
-    rate: float
-    gst_rate: float
+    rate: Decimal
+    gst_rate: Decimal
 
     @property
-    def taxable(self) -> float:
-        return round(self.qty * self.rate, 2)
+    def taxable(self) -> Decimal:
+        return q2(self.qty * self.rate)
+
+    def line_tax(self, intra: bool) -> Decimal:
+        """Tax is rounded per line (and per head for intra-state), as billing software does."""
+        if intra:
+            return 2 * q2(self.taxable * self.gst_rate / 200)
+        return q2(self.taxable * self.gst_rate / 100)
 
 
 @dataclass
@@ -95,15 +102,20 @@ class Invoice:
 
 
 def compute_totals(items: list[LineItem], intra: bool) -> dict:
-    taxable = round(sum(i.taxable for i in items), 2)
-    tax = round(sum(i.taxable * i.gst_rate / 100 for i in items), 2)
-    cgst = sgst = round(tax / 2, 2) if intra else 0.0
-    igst = 0.0 if intra else tax
-    tax = round(cgst + sgst + igst, 2)
+    """All money in Decimal; every printed total is exactly consistent with the printed lines."""
+    zero = Decimal("0.00")
+    taxable = sum((i.taxable for i in items), zero)
+    if intra:
+        cgst = sum((q2(i.taxable * i.gst_rate / 200) for i in items), zero)
+        sgst, igst = cgst, zero
+    else:
+        cgst = sgst = zero
+        igst = sum((i.line_tax(False) for i in items), zero)
+    tax = cgst + sgst + igst
     raw = taxable + tax
-    total = float(round(raw))
+    total = raw.quantize(Decimal("1"), rounding=ROUND_HALF_UP).quantize(Decimal("0.01"))
     return {"taxable_value": taxable, "cgst": cgst, "sgst": sgst, "igst": igst, "total_tax": tax,
-            "round_off": round(total - raw, 2), "total_amount": total}
+            "round_off": total - raw, "total_amount": total}
 
 
 def make_invoice(rng: random.Random, doc_id: str, template: str, scenario: str) -> Invoice:
@@ -119,7 +131,9 @@ def make_invoice(rng: random.Random, doc_id: str, template: str, scenario: str) 
     for d, hsn, gr in rng.sample(ITEMS, n_items):
         items.append(LineItem(d, hsn, rng.choice([1, 2, 3, 5, 8, 10, 12, 20, 25, 40, 50, 100]),
                               rng.choice(["Nos", "Pcs", "Kg", "Box", "Mtr", "Bag"]),
-                              rng.choice([12.5, 45, 89.9, 120, 249, 375.5, 560, 1250, 2499, 4800, 15600, 32500]), gr))
+                              Decimal(rng.choice(["12.50", "45.00", "89.90", "120.00", "249.00", "375.50", "560.00",
+                                                  "1250.00", "2499.00", "4800.00", "15600.00", "32500.00"])),
+                              Decimal(gr)))
     prefix = rng.choice(["INV", "GST", "TI", "SI", "", "BILL"])
     fy = rng.choice(["25-26", "26-27", "2026-27"])
     number = rng.choice([f"{prefix}/{fy}/{rng.randint(1, 4999):04d}", f"{prefix}-{rng.randint(100, 99999)}",
@@ -146,12 +160,12 @@ def _apply_scenario(rng, inv: Invoice, t: dict) -> None:
     elif sc == "missing_field":
         inv.hidden_fields = [rng.choice(["buyer_gstin", "place_of_supply", "invoice_date"])]
     elif sc == "words_mismatch":
-        delta = rng.choice([1000, 100, 9000, 10, 50000, 500])
-        inv.printed["amount_in_words"] = amount_to_words(max(t["total_amount"] + rng.choice([-1, 1]) * delta, 1))
+        delta = Decimal(rng.choice([1000, 100, 9000, 10, 50000, 500]))
+        inv.printed["amount_in_words"] = amount_to_words(max(t["total_amount"] + rng.choice([-1, 1]) * delta, Decimal(1)))
     elif sc == "arithmetic_error":
         # clerk typo in printed grand total; words match the *correct* total
-        wrong = t["total_amount"] + rng.choice([90, 900, -90, 9, 1000, -1000])
-        inv.printed["total_amount"] = float(wrong)
+        wrong = t["total_amount"] + Decimal(rng.choice([90, 900, -90, 9, 1000, -1000]))
+        inv.printed["total_amount"] = max(wrong, Decimal("1.00"))
     elif sc == "invalid_gstin_printed":
         g = inv.supplier_gstin
         idx = [i for i in range(2, 14) if g[i] in CONFUSABLE] or [5]
