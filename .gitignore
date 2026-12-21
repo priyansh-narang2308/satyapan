@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+*.safetensors
+models/
+data/generated/**/images/
+.DS_Store
+results/raw_cache/*.tmp
