@@ -43,6 +43,7 @@ class PatramClient:
         self.offline = offline or not self.url
         self.served_name = served_name
         self.http = httpx.Client(timeout=timeout)
+        self.provenance = {"model": MODEL_ID, "revision": MODEL_REVISION, "decoding": DECODING}
         CACHE_DIR.mkdir(parents=True, exist_ok=True)
 
     @staticmethod

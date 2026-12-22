@@ -88,6 +88,23 @@ def select_threshold(risk_scores, wrong, alpha: float = 0.01, conf: float = 0.95
     return best
 
 
+def select_threshold_docs(doc_ids, risk_scores, wrong, n_docs: int, alpha: float = 0.01,
+                          conf: float = 0.95) -> float | None:
+    """On CALIBRATION data: the largest τ whose DOCUMENT-level unsafe rate (≥1 wrong accepted field) has a
+    Clopper–Pearson upper bound ≤ alpha over all n_docs. This is the quantity `certify` later tests. A field-level
+    rule would allow several times more unsafe documents than the certificate permits."""
+    s = np.asarray(risk_scores, float)
+    if len(s) == 0:
+        return None
+    first_bad: dict = {}   # the score at which each document becomes unsafe
+    for d, x, w in zip(doc_ids, s, wrong):
+        if w:
+            first_bad[d] = min(x, first_bad.get(d, np.inf))
+    bad = np.array(sorted(first_bad.values()))
+    ok = [t for t in np.unique(s) if cp_upper(int((bad <= t).sum()), n_docs, conf) <= alpha]
+    return float(max(ok)) if ok else None
+
+
 def cluster_bootstrap(groups, numer, denom, n_boot: int = 2000, seed: int = 0, conf: float = 0.95):
     """CI for sum(numer)/sum(denom) resampling whole documents (clusters)."""
     by = defaultdict(lambda: [0.0, 0.0])
@@ -105,6 +122,28 @@ def cluster_bootstrap(groups, numer, denom, n_boot: int = 2000, seed: int = 0, c
     vals = np.where(den > 0, num / np.maximum(den, 1e-12), np.nan)
     a = (1 - conf) / 2
     return float(point), (float(np.nanquantile(vals, a)), float(np.nanquantile(vals, 1 - a)))
+
+
+def paired_difference(doc_ids, acc_a, wrong_a, acc_b, wrong_b, n_boot: int = 2000, seed: int = 0) -> dict:
+    """System A minus system B on the same documents (paired document bootstrap): coverage and selective risk."""
+    ids = {d: i for i, d in enumerate(dict.fromkeys(doc_ids))}
+    m = np.zeros((len(ids), 5))
+    for d, aa, wa, ab, wb in zip(doc_ids, acc_a, wrong_a, acc_b, wrong_b):
+        m[ids[d]] += [1, aa, aa and wa, ab, ab and wb]
+
+    def diff(t):
+        with np.errstate(invalid="ignore", divide="ignore"):
+            cov = (t[..., 1] - t[..., 3]) / t[..., 0]
+            risk = t[..., 2] / t[..., 1] - t[..., 4] / t[..., 3]
+        return cov, risk
+    idx = np.random.default_rng(seed).integers(0, len(m), size=(n_boot, len(m)))
+    boot = diff(m[idx].sum(1))
+    out = {}
+    for name, point, b in zip(("coverage_diff", "risk_diff"), diff(m.sum(0)), boot):
+        b = b[np.isfinite(b)]
+        out[name] = float(point) if np.isfinite(point) else None
+        out[name + "_ci95"] = [float(x) for x in np.quantile(b, [0.025, 0.975])] if len(b) else None
+    return out
 
 
 def certify(doc_ids, accepted, wrong, risk: float = 0.01, conf: float = 0.95) -> dict:

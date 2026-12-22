@@ -154,6 +154,7 @@ def read_document(client, img_bytes: bytes, doc_id: str, model: RiskModel | None
                 summarise_agreement(fe)
             words_amount = pick_words(words_reads, doc.fields["total_amount"].candidate)
             run_checks(doc, words_amount=words_amount, line_items_total=line_total)
+    doc.quality["words_reads"] = [str(w) for w in words_reads]
     doc.quality["words_amount"] = None if words_amount is None else str(words_amount)
     doc.quality["line_items_total"] = None if line_total is None else str(line_total)
     return decide_document(doc, model)

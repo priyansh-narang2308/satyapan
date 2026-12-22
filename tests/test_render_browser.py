@@ -30,3 +30,12 @@ def test_occlusion_and_handwriting_styles_apply(page, tpl):
     }""")
     assert r["content"] != "none" and r["w"] >= r["vw"], r
     assert "Bradley Hand" in r["font"], r
+
+
+@pytest.mark.parametrize("tpl", TEMPLATE_IDS)
+def test_heading_rule_does_not_cross_the_date(page, tpl):
+    """T4's floated date used to hang over the heading's bottom rule, which made photocopies look struck out."""
+    inv = make_invoice(random.Random(5), "x", tpl, "clean")
+    page.set_content(render_html(inv))
+    assert page.evaluate("""() => [...document.querySelectorAll('h1')].every(h =>
+      [...h.children].every(c => c.getBoundingClientRect().bottom <= h.getBoundingClientRect().bottom))""")

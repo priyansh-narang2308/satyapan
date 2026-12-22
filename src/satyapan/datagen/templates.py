@@ -106,7 +106,7 @@ T["T3"] = """<html><head><style>{{ css|safe }} body{font-family:'Courier New',Co
 <div class="r" style="margin-top:30px">for {{ inv.supplier_name }}<br><br>Authorised Signatory</div></body></html>"""
 
 T["T4"] = """<html><head><style>{{ css|safe }} body{font-family:Georgia,'Times New Roman',serif;font-size:12.5px;width:794px;padding:34px}
-h1{font-size:24px;font-weight:normal;border-bottom:3px double #333;margin:0 0 10px} .two{display:flex;gap:20px}
+h1{font-size:24px;font-weight:normal;border-bottom:3px double #333;margin:0 0 10px;overflow:hidden} .two{display:flex;gap:20px}
 .two>div{flex:1;border:1px solid #999;padding:8px} .items th{border-bottom:2px solid #333;text-align:left} .items td{border-bottom:1px dotted #999}</style></head><body>
 <h1>{{ inv.title }} <span style="float:right;font-size:13px">No. {{ v('invoice_number', inv.invoice_number) if 'invoice_number' not in inv.hidden_fields else '' }}<br>
 {% if 'invoice_date' not in inv.hidden_fields %}Date: {{ v('invoice_date', dates.dotted) }}{% endif %}</span></h1>

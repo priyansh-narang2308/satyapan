@@ -1,8 +1,8 @@
-# Source Audit (21 Dec 2026, after the v2 directive)
+# Source Audit (21 Dec 2026, updated 22 Dec)
 
 The repository is the source of truth. **Implemented** means code exists *and* tests exercise it.
-**Unverified** means code exists, but nothing has run against the real Patram model. Patram access is still
-blocked (HTTP 403 on the gated files) as of this audit.
+**Unverified** means code exists, but nothing has run against the open Patram weights. Access to them was blocked
+(HTTP 403 on the gated files) when last checked on 21 Dec. Patram has only been observed through the Playground.
 
 ## Status by module
 | Path | Status | Tests | Notes |
@@ -12,21 +12,23 @@ blocked (HTTP 403 on the gated files) as of this audit.
 | `datagen/invoice.py` | **Implemented (v2)** | `test_generator.py` | Decimal money with per-line tax rounding. Totals are proved consistent in tests. Every scenario's truth and expected status is tested. |
 | `datagen/templates.py` | **Implemented** | `test_generator.py` (render) | 6 layouts. "Handwriting" uses macOS script fonts. **It is not real handwriting.** Fonts are OS-dependent, so images (not HTML) are the reproducible artefact. |
 | `datagen/degrade.py` | Implemented | indirect | 7 degradations. Severity is not yet tied to a measured legibility level. |
-| `datagen/build.py` | **Implemented (v2)** | `test_generator.py` | Stratified quotas for scenario and degradation. New `certify` split. Images are hashed into manifests. Only `sample` has been generated so far. |
+| `datagen/build.py` | **Implemented (v2)** | `test_generator.py` | Stratified quotas for scenario and degradation. New `certify` split. Images are hashed into manifests. `sample` and `dev` have been generated. |
 | `evaluate/stats.py` | **Implemented (new)** | `test_stats.py` | One-sided and two-sided Clopper–Pearson, risk–coverage/AURC/E-AURC, threshold *selection*, document-clustered bootstrap, document-level *certification*. |
 | `decide/evidence.py` | **Implemented (new)** | `test_decision.py` | Field-level evidence graph: observations (raw, normalised, operation, prompt id, page/region, abstention reason, best guess, logprobs, cache key) and checks. |
 | `decide/checks.py` | **Implemented (new)** | `test_decision.py` | 12 deterministic checks. Each gates one primary field; the other fields involved only get a feature. |
 | `decide/policy.py` | **Implemented (new)** | `test_decision.py` | Hard gates → logistic risk model → frozen τ. A best guess is never promoted to ACCEPT. With no calibrated model, the policy never ACCEPTs. |
-| `extract/parse.py` | Implemented | `test_parse.py` | JSON repair and abstention parser. Built against the **Playground marketing example only**. The open-weight model's real abstention format is **unverified**. |
+| `extract/parse.py` | Implemented | `test_parse.py` | JSON repair and abstention parser. Handles the blur tags and refusals **seen in real Playground outputs**. The open-weight model's format is still **unverified**. |
 | `patram/client.py` | **Unverified** | none | OpenAI-style client and response cache. Never called against a live endpoint. |
 | `patram/prompts.py` | **Unverified** | none | v0 prompts. R0 probes and R2 targeted reads are defined, but no pipeline uses them yet. That is the pending `pipeline.py`. |
 | `serving/modal_app.py` | **Unverified** | none | Custom **Transformers** server. The processor and chat-template call is a guess until the official `examples/hf_examples.py` can be read. It has never been deployed. |
 | `pipeline.py` (R0 probes, R1 schema, R2 OCR 3.0 targeted, checks, R3 adaptive 2× crop re-read, decision) | **Implemented, unverified** | `test_pipeline_plumbing.py` (stub client only) | Wiring tested with a labelled test double; real Patram behaviour unknown. |
-| `playground/registry.py` | **Implemented** | asserts in `__main__` | 200 calls / 1,000 credits on dev docs only. **Not executed**: the Playground terms need the owner's approval. |
-| Evaluation runner (`run_evaluation.sh`) | **Missing** | — | stats are ready; the runner depends on the pipeline. |
-| Baselines B0–B3 | **Missing** | — | Defined in the protocol only. |
+| `playground/registry_v2.py` | **Implemented, mostly executed** | asserts in `__main__` | 910 of 1,000 credits used. One chat and the Parse probe were not run. v1 (`registry.py`) is superseded. |
+| `evaluate/runner.py`, `scripts/run_evaluation.sh` | **Implemented, no real run** | `test_runner.py` (test double) | read → fit → evaluate, with hash checks, a provenance check and a once-only rule for test splits. |
+| `evaluate/systems.py` (B0–B3, S, 5 ablations) | **Implemented, no real run** | `test_runner.py` (test double) | All systems share one stored evidence file. |
+| `playground/analyse.py` | **Implemented** | `test_playground_analysis.py` | Scores the logged reads and replays them through the checks. |
+| Splits `calib`, `certify`, `test_heldout`, `stress` | **Not generated** | — | Only `sample` and `dev` exist. |
 | FastAPI backend and frontend | **Missing** | — | Deferred until inference works (directive priority). |
-| Results / metrics | **None exist** | — | No Patram output has been produced. **No metric anywhere in this repository is a model result.** |
+| Results / metrics | **Playground observations only** | `test_playground_analysis.py` | 87 logged rows on small dev samples (PLAYGROUND_PLAN.md). **No coverage, risk or certification result exists.** |
 
 ## Corrections made to the documentation
 1. Serving: earlier docs said "vLLM on Modal". The code is a **Transformers** server. Decision: Transformers on Modal is primary, because it lets us return per-token logprobs and needs no Docker-in-Modal. The official vLLM patch is a secondary path, evaluated only after access. ARCHITECTURE, RESEARCH and DECISION are updated.
@@ -35,7 +37,8 @@ blocked (HTTP 403 on the gated files) as of this audit.
 4. README "status" now lists only what is implemented and tested.
 
 ## Known gaps and risks still open
-- The abstention format, native per-value confidence, logprob availability, multi-image syntax, image resolution and token budget are **all unverified** for the open weights.
+- For the open weights, the abstention format, native per-value confidence, logprob availability, multi-image syntax, image resolution and token budget are **all unverified**.
 - Synthetic handwriting is font-based. Real handwriting data with a clear licence has not been found yet.
 - Degradation severity is not calibrated to human legibility. Occlusion legibility is assumed from the overlay design and has not been verified by a human check.
 - CORD and DUDE loaders are not yet written.
+- A GSTIN misread that lands on another valid GSTIN passes the checksum (seen on dev-0136).

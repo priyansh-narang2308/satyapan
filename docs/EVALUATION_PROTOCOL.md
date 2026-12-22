@@ -47,12 +47,12 @@ Every baseline gets its best τ from `calib` under the same selection rule (no w
 - **Fields are correlated within a document.** The headline certified quantity is the **document-level unsafe-automation rate**: the share of documents with at least one wrongly accepted field. Documents are independent units, and the one-sided 95% Clopper–Pearson upper bound applies.
 - Zero errors in *n* documents certifies ≤1% only when *n* ≥ **299** (`stats.n_required_zero_errors`). `certify` has 400 documents, so it can certify 1% with up to 0 unsafe documents (the bound for 1/400 is about 1.2%). **If more than 0 unsafe documents occur, we report the actual bound, and the 1% claim is not made.**
 - Field-level rates (coverage, accepted-field error rate, review rate, abstention rate) are reported with **document-clustered bootstrap** 95% intervals (2,000 resamples).
-- Threshold **selection** on `calib`: the most permissive τ whose CP upper bound on `calib` accepted fields is ≤ α (α = 1%). This is a selection heuristic, never reported as a guarantee.
+- Threshold **selection** on `calib`: the most permissive τ for which the CP upper bound on the share of `calib` **documents** with a wrongly accepted field is ≤ α (α = 1%). Scores are out-of-fold (5 folds, split by document). *Changed 22 Dec, before any calibration data existed; the earlier rule bounded fields, not documents. See EXPERIMENTS.md.* This is a selection heuristic, never reported as a guarantee.
 - Also reported: risk–coverage curves, AURC, E-AURC; breakdowns by degradation kind, scenario and template; injection success rate (ACCEPTed values that follow the injection); and S vs baseline differences with a paired document bootstrap.
 - Every rate is printed with its numerator and denominator.
 
 ## Reproducibility
-`bash scripts/run_evaluation.sh` (to be written):
+`bash scripts/run_evaluation.sh` (runner: `src/satyapan/evaluate/runner.py`). The runner refuses evidence that is not from the pinned Patram revision, and refuses to evaluate `certify`, `test_heldout` or `stress` with a second frozen configuration:
 1. Verify manifest hashes.
 2. Run the pipeline from the response cache, or `--live` with `PATRAM_URL`.
 3. Write per-example JSONL, metric JSON, figures and `run_metadata.json`. The metadata records git SHA, model revision, prompt versions, decoding parameters, package versions, GPU type and memory, runtime and seeds.

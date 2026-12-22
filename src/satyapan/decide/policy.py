@@ -101,7 +101,7 @@ def fit_risk_model(rows: list[dict], labels: list[int], C: float = 1.0) -> RiskM
     X = np.array([[r[n] for n in names] for r in rows], float)
     mean, scale = X.mean(0), X.std(0)
     scale[scale == 0] = 1.0
-    lr = LogisticRegression(C=C, max_iter=2000, class_weight=None).fit((X - mean) / scale, labels)
+    lr = LogisticRegression(alpha=1 / C, max_iter=2000, class_weight=None).fit((X - mean) / scale, labels)
     return RiskModel(names, mean, scale, lr.coef_[0], float(lr.intercept_[0]))
 
 

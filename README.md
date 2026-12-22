@@ -2,9 +2,11 @@
 
 **Track 3, "Zero silent errors"** (Patram Innovision Hackathon by BharatGen).
 
-> **Status (21 Dec):** validators, synthetic data generator, statistics, evidence graph and decision policy are
-> implemented and unit-tested (159 tests). **Patram inference has not run yet.** The repository is gated and access is pending.
-> No model results exist yet. See [docs/AUDIT.md](docs/AUDIT.md) for exact per-module status.
+> **Status (22 Dec):** validators, synthetic data generator, evidence graph, decision policy and evaluation runner are
+> implemented and unit-tested. Patram 1.5 has been observed only through the official Playground, on small dev samples
+> ([findings](docs/PLAYGROUND_PLAN.md#results-21-dec-run-scored-22-dec)). **The open weights have not run yet** because
+> access is pending, so there is no coverage, risk or certification result. See [docs/AUDIT.md](docs/AUDIT.md) for
+> per-module status.
 
 Satyapan reads GST tax invoices, and any document question, with **Patram 1.5**. Every field comes back as
 `ACCEPT`, `SEND_FOR_REVIEW` or `ABSTAIN`, together with its evidence. The accept threshold is selected on a
