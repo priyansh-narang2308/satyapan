@@ -1,13 +1,11 @@
-"""Patram 1.5 on Modal: Transformers (BF16, greedy) behind a minimal OpenAI-compatible
-/v1/chat/completions route that also returns per-token logprobs.
+"""Patram 1.5 on Modal: Transformers (BF16, greedy), returning per-token logprobs in an OpenAI-style response.
 
-Setup (once):  modal secret create huggingface HF_TOKEN=<your token with Patram access>
-Deploy:        modal deploy serving/modal_app.py      → prints the URL; export PATRAM_URL=<url>
-Download only: modal run serving/modal_app.py::download
+There is no public URL: the class is called through the Modal SDK with the owner's own login (scripts/pilot.py).
+The Hugging Face token never leaves the laptop. The laptop resolves short-lived download links for the pinned
+revision, and the container fetches those and checks every file's size and sha256.
 
-VERIFY-ON-ACCESS: the processor/chat-template call in `_build_inputs` follows the standard
-Transformers image-text-to-text convention. Confirm it against examples/hf_examples.py at the pinned
-revision before the first evaluation run, and log the result in docs/EXPERIMENTS.md.
+Input construction follows the official examples/inference_hf.py at the pinned revision: tokenizer chat template
+(user turns only; the template rejects system messages), then processor(text=..., images=...).
 """
 import base64
 import io
@@ -17,72 +15,100 @@ import modal
 
 MODEL_ID = "bharatgenai/Patram1.5-7B"
 REVISION = "02bef1fe7f87ee19288aacca852a7314567e3d96"
-GPU = "L4"  # 24 GB; fallback "A10G"
+GPU = "L4"  # 24 GB
+MODEL_DIR = f"/weights/{REVISION}"
 
 image = (modal.Image.debian_slim(python_version="3.12")
          .pip_install("torch==2.10.0", "torchvision", "transformers==4.57.6", "accelerate", "einops", "pillow",
-                      "huggingface_hub", "fastapi[standard]"))
+                      "huggingface_hub", "requests"))
 vol = modal.Volume.from_name("patram-weights", create_if_missing=True)
 app = modal.App("satyapan-patram", image=image)
-MODEL_DIR = "/weights/Patram1.5-7B"
+download_app = modal.App("satyapan-patram-download")  # CPU only: also works on an account without a payment method
 
 
-@app.function(volumes={"/weights": vol}, secrets=[modal.Secret.from_name("huggingface")], timeout=3600)
-def download():
+@download_app.function(image=modal.Image.debian_slim(python_version="3.12").pip_install("requests"),
+                       volumes={"/weights": vol}, timeout=3600, max_containers=1)
+def download(files: list[dict]) -> list[str]:
+    """files: [{path, size, sha256 | None, url}] with short-lived links. Existing complete files are kept."""
+    import hashlib
     import os
-    from huggingface_hub import snapshot_download
-    snapshot_download(MODEL_ID, revision=REVISION, local_dir=MODEL_DIR, token=os.environ["HF_TOKEN"])
+    from concurrent.futures import ThreadPoolExecutor
+
+    import requests
+
+    def get(f):
+        dst = os.path.join(MODEL_DIR, f["path"])
+        if os.path.exists(dst) and os.path.getsize(dst) == f["size"]:
+            return f"kept {f['path']}"
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        h, n = hashlib.sha256(), 0
+        with requests.get(f["url"], stream=True, timeout=120) as r, open(dst + ".part", "wb") as out:
+            if r.status_code != 200:  # do not raise_for_status: its message would print the signed link
+                raise RuntimeError(f"{f['path']}: HTTP {r.status_code}")
+            for chunk in r.iter_content(1 << 23):
+                out.write(chunk)
+                h.update(chunk)
+                n += len(chunk)
+        if n != f["size"] or (f["sha256"] and h.hexdigest() != f["sha256"]):
+            raise RuntimeError(f"{f['path']}: size or sha256 mismatch")
+        os.replace(dst + ".part", dst)
+        return f"fetched {f['path']} ({n})"
+    with ThreadPoolExecutor(4) as ex:
+        done = list(ex.map(get, files))
     vol.commit()
+    return done
 
 
-@app.cls(gpu=GPU, volumes={"/weights": vol}, scaledown_window=300, timeout=900, max_containers=1)
-@modal.concurrent(max_inputs=1)
+@app.cls(gpu=GPU, volumes={"/weights": vol}, scaledown_window=60, timeout=600, startup_timeout=900, max_containers=1)
 class Patram:
     @modal.enter()
     def load(self):
         import torch
         from transformers import AutoModelForImageTextToText, AutoProcessor
         self.torch = torch
-        self.processor = AutoProcessor.from_pretrained(MODEL_DIR, trust_remote_code=True)
+        self.processor = AutoProcessor.from_pretrained(MODEL_DIR, trust_remote_code=True, local_files_only=True)
         self.model = AutoModelForImageTextToText.from_pretrained(
-            MODEL_DIR, trust_remote_code=True, torch_dtype=torch.bfloat16, device_map="cuda:0").eval()
+            MODEL_DIR, trust_remote_code=True, torch_dtype=torch.bfloat16, device_map="cuda:0",
+            local_files_only=True).eval()
 
-    def _build_inputs(self, messages):
+    @modal.method()
+    def info(self) -> dict:
+        import transformers
+        return {"model": MODEL_ID, "revision": REVISION, "gpu": self.torch.cuda.get_device_name(0),
+                "torch": self.torch.__version__, "transformers": transformers.__version__,
+                "gpu_mem_gb": round(self.torch.cuda.memory_allocated() / 1e9, 2)}
+
+    @modal.method()
+    def chat(self, body: dict) -> dict:
         from PIL import Image
+        t0, torch, tok = time.time(), self.torch, self.processor.tokenizer
         conv, images = [], []
-        for m in messages:
-            content = m["content"]
-            if isinstance(content, str):
-                conv.append({"role": m["role"], "content": [{"type": "text", "text": content}]})
-                continue
-            parts = []
-            for c in content:
+        for m in body["messages"]:
+            parts = [{"type": "text", "text": m["content"]}] if isinstance(m["content"], str) else []
+            for c in m["content"] if not isinstance(m["content"], str) else []:
                 if c["type"] == "image_url":
-                    b64 = c["image_url"]["url"].split(",", 1)[1]
-                    img = Image.open(io.BytesIO(base64.b64decode(b64))).convert("RGB")
-                    images.append(img)
-                    parts.append({"type": "image", "image": img})
+                    raw = base64.b64decode(c["image_url"]["url"].split(",", 1)[1])
+                    images.append(Image.open(io.BytesIO(raw)).convert("RGB"))
+                    parts.append({"type": "image"})
                 else:
                     parts.append({"type": "text", "text": c["text"]})
             conv.append({"role": m["role"], "content": parts})
-        return self.processor.apply_chat_template(conv, add_generation_prompt=True, tokenize=True,
-                                                  return_dict=True, return_tensors="pt").to(self.model.device)
-
-    @modal.fastapi_endpoint(method="POST", label="patram-chat")
-    def chat(self, body: dict):
-        t0 = time.time()
-        inputs = self._build_inputs(body["messages"])
-        with self.torch.inference_mode():
-            out = self.model.generate(**inputs, max_new_tokens=int(body.get("max_tokens", 1024)), do_sample=False,
+        text = tok.apply_chat_template(conv, tokenize=False, add_generation_prompt=True)
+        inputs = self.processor(text=text, return_tensors="pt", **({"images": images} if images else {}))
+        inputs = inputs.to(self.model.device)
+        limit = int(body.get("max_tokens", 1024))
+        with torch.inference_mode():
+            out = self.model.generate(**inputs, max_new_tokens=limit, do_sample=False,
                                       output_scores=True, return_dict_in_generate=True)
         n_in = inputs["input_ids"].shape[1]
         seq = out.sequences[0, n_in:]
-        logprobs = []
-        for step, tok in enumerate(seq.tolist()):
-            lp = self.torch.log_softmax(out.scores[step][0].float(), dim=-1)
-            logprobs.append({"token": self.processor.tokenizer.decode([tok]), "logprob": float(lp[tok])})
-        text = self.processor.tokenizer.decode(seq, skip_special_tokens=True)
-        return {"choices": [{"message": {"role": "assistant", "content": text},
-                             "logprobs": {"content": logprobs}, "finish_reason": "stop"}],
+        lps = [torch.log_softmax(s[0].float(), -1)[t].item() for s, t in zip(out.scores, seq)]
+        eos = self.model.generation_config.eos_token_id
+        eos = set(eos if isinstance(eos, list) else [eos])
+        return {"choices": [{"message": {"role": "assistant",
+                                         "content": self.processor.post_process_image_text_to_text(seq[None])[0].strip()},
+                             "logprobs": {"content": [{"token": tok.decode([t]), "logprob": lp}
+                                                      for t, lp in zip(seq.tolist(), lps)]},
+                             "finish_reason": "stop" if seq[-1].item() in eos else "length"}],
                 "usage": {"prompt_tokens": n_in, "completion_tokens": len(seq)},
                 "latency_s": round(time.time() - t0, 3), "model": MODEL_ID, "revision": REVISION}

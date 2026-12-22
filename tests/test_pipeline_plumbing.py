@@ -9,6 +9,7 @@ import numpy as np
 
 from satyapan.datagen.invoice import make_invoice
 from satyapan.decide.policy import ABSTAIN, REVIEW
+from satyapan.patram import prompts as P
 from satyapan.pipeline import read_document
 
 
@@ -56,7 +57,7 @@ def test_pipeline_wires_everything_and_never_accepts_uncalibrated():
     inv = make_invoice(random.Random(1), "p", "T1", "clean")
     stub = Stub(inv)
     doc = read_document(stub, img(), "p", model=None)
-    assert {"r0_doctype_v0", "r1_schema_v0"} <= set(stub.calls)
+    assert {P.PROMPT_IDS["R0_doctype"], P.PROMPT_IDS["R1"]} <= set(stub.calls)
     fe = doc.fields["total_amount"]
     assert fe.agreement["support"] == 2 and fe.status == REVIEW and fe.reasons == ["risk_model_not_calibrated"]
     assert all(c.passed is not False for c in fe.checks), [c for c in fe.checks]

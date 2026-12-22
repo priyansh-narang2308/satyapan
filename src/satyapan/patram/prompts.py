@@ -1,7 +1,9 @@
-"""Versioned prompts. v0 = drafted before the first model run. Wording is refined on `dev` only;
+"""Versioned prompts. v0 = drafted before the first model run (never run on the open weights).
+v1 = the schema read asks for the date as printed; our parser converts it. On the Playground Patram swapped day and
+month while converting (dev-0036). Wording is refined on `dev` only;
 every change gets a new version and an entry in docs/EXPERIMENTS.md."""
 
-VERSION = "v0"
+VERSION = "v1"
 
 FIELD_DESCRIPTIONS = {
     "supplier_gstin": "GSTIN of the supplier/seller (15 characters), exactly as printed",
@@ -21,7 +23,8 @@ FIELD_DESCRIPTIONS = {
 
 R1_SCHEMA = (
     "Extract these fields from this invoice as one JSON object. Use exactly these keys:\n"
-    + "\n".join(f'- "{k}": {v}' for k, v in FIELD_DESCRIPTIONS.items())
+    + "\n".join(f'- "{k}": {v}' for k, v in {**FIELD_DESCRIPTIONS, "invoice_date": "invoice / bill date, "
+                                             "exactly as printed"}.items())
     + '\nAlso include "line_items": a list of {"description","hsn","qty","rate","amount"}.\n'
     "If a field is not on the page, use null. If a value cannot be read with certainty, write "
     "\"I don't know: <reason>. Best guess <value>\" as that field's value."

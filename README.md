@@ -4,8 +4,8 @@
 
 > **Status (22 Dec):** validators, synthetic data generator, evidence graph, decision policy and evaluation runner are
 > implemented and unit-tested. Patram 1.5 has been observed only through the official Playground, on small dev samples
-> ([findings](docs/PLAYGROUND_PLAN.md#results-21-dec-run-scored-22-dec)). **The open weights have not run yet** because
-> access is pending, so there is no coverage, risk or certification result. See [docs/AUDIT.md](docs/AUDIT.md) for
+> ([findings](docs/PLAYGROUND_PLAN.md#results-21-dec-run-scored-22-dec)). **The open weights have not run yet:** access
+> was granted on 22 Dec and the pilot is waiting for a GPU, so there is no coverage, risk or certification result. See [docs/AUDIT.md](docs/AUDIT.md) for
 > per-module status.
 
 Satyapan reads GST tax invoices, and any document question, with **Patram 1.5**. Every field comes back as

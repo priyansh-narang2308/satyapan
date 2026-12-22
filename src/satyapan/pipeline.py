@@ -100,7 +100,7 @@ def read_document(client, img_bytes: bytes, doc_id: str, model: RiskModel | None
         doc.flags.append("instruction_like_text_on_page")
 
     # R1 schema extraction
-    r1 = client.ask(imgs, P.R1_SCHEMA, P.PROMPT_IDS["R1"])
+    r1 = client.ask(imgs, P.R1_SCHEMA, P.PROMPT_IDS["R1"], max_tokens=2048)
     j = extract_json(r1.text)
     if not isinstance(j, dict):
         doc.flags.append("schema_extraction_unparseable")

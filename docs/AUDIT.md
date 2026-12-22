@@ -1,8 +1,8 @@
 # Source Audit (21 Dec 2026, updated 22 Dec)
 
 The repository is the source of truth. **Implemented** means code exists *and* tests exercise it.
-**Unverified** means code exists, but nothing has run against the open Patram weights. Access to them was blocked
-(HTTP 403 on the gated files) when last checked on 21 Dec. Patram has only been observed through the Playground.
+**Unverified** means code exists, but nothing has run against the open Patram weights. Access was granted on 22 Dec;
+the pilot is waiting for a GPU. Patram has only been observed through the Playground.
 
 ## Status by module
 | Path | Status | Tests | Notes |
@@ -18,9 +18,9 @@ The repository is the source of truth. **Implemented** means code exists *and* t
 | `decide/checks.py` | **Implemented (new)** | `test_decision.py` | 12 deterministic checks. Each gates one primary field; the other fields involved only get a feature. |
 | `decide/policy.py` | **Implemented (new)** | `test_decision.py` | Hard gates → logistic risk model → frozen τ. A best guess is never promoted to ACCEPT. With no calibrated model, the policy never ACCEPTs. |
 | `extract/parse.py` | Implemented | `test_parse.py` | JSON repair and abstention parser. Handles the blur tags and refusals **seen in real Playground outputs**. The open-weight model's format is still **unverified**. |
-| `patram/client.py` | **Unverified** | none | OpenAI-style client and response cache. Never called against a live endpoint. |
+| `patram/client.py` | **Implemented, no real call yet** | `test_client.py` | OpenAI-style client and response cache. Sends no system message, because Patram's template rejects one. |
 | `patram/prompts.py` | **Unverified** | none | v0 prompts. R0 probes and R2 targeted reads are defined, but no pipeline uses them yet. That is the pending `pipeline.py`. |
-| `serving/modal_app.py` | **Unverified** | none | Custom **Transformers** server. The processor and chat-template call is a guess until the official `examples/hf_examples.py` can be read. It has never been deployed. |
+| `serving/modal_app.py`, `scripts/pilot.py` | **Written against the official example, GPU part not run** | none | Transformers server with token logprobs, no public URL, and a spending guard. |
 | `pipeline.py` (R0 probes, R1 schema, R2 OCR 3.0 targeted, checks, R3 adaptive 2× crop re-read, decision) | **Implemented, unverified** | `test_pipeline_plumbing.py` (stub client only) | Wiring tested with a labelled test double; real Patram behaviour unknown. |
 | `playground/registry_v2.py` | **Implemented, mostly executed** | asserts in `__main__` | 910 of 1,000 credits used. One chat and the Parse probe were not run. v1 (`registry.py`) is superseded. |
 | `evaluate/runner.py`, `scripts/run_evaluation.sh` | **Implemented, no real run** | `test_runner.py` (test double) | read → fit → evaluate, with hash checks, a provenance check and a once-only rule for test splits. |
