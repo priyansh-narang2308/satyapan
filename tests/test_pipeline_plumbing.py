@@ -31,7 +31,7 @@ class Stub:
                        line_items=[{"amount": str(i.taxable)} for i in inv.items])
         self.words, self.hide, self.calls = p["amount_in_words"], set(hide), []
 
-    def ask(self, images, prompt, prompt_id, max_tokens=None):
+    def ask(self, images, prompt, prompt_id, max_tokens=None, image_ids=None):
         self.calls.append(prompt_id)
         if prompt_id.startswith("r0_doctype"):
             return R('{"title": "TAX INVOICE", "is_tax_invoice": true}')
@@ -92,3 +92,32 @@ def test_blur_tag_never_becomes_a_candidate_value():
     fe = read_document(stub, img(), "p", model=None).fields["invoice_number"]
     assert fe.candidate_from_best_guess and fe.candidate == "445/25-26"
     assert "candidate_is_only_a_best_guess" in fe.reasons
+
+
+class HalfStub(Stub):
+    """The schema read gives a wrong buyer GSTIN, so the enlarged halves are read too, with the answers given."""
+    def __init__(self, inv, top, bottom):
+        super().__init__(inv)
+        self.halves, self.ids = {"top": top, "bottom": bottom}, []
+
+    def ask(self, images, prompt, prompt_id, max_tokens=None, image_ids=None):
+        if prompt_id.startswith("r3_"):
+            self.ids += image_ids
+            return R(self.halves["top" if "top" in image_ids[0] else "bottom"])
+        return super().ask(images, prompt, prompt_id, max_tokens)
+
+
+ABSENT = "I don't know. The page does not show a grand total."
+
+
+def test_a_half_without_the_field_is_ignored_unless_both_halves_lack_it():
+    from satyapan.pipeline import reparse
+    inv = make_invoice(random.Random(5), "p", "T1", "clean")
+    total = str(inv.truth["total_amount"])
+    for bottom, abstained in ((total, 0), (ABSENT, 2), ("I don't know. It is too blurred.", 1)):
+        stub = HalfStub(inv, ABSENT, bottom)
+        stub.words = "Rupees One Only"           # fails the words check, which triggers the enlarged reads
+        doc = read_document(stub, img(), "p", model=None)
+        assert doc.fields["total_amount"].agreement["n_abstained"] == abstained
+        assert stub.ids[0] == f"{doc.sha256}:top_half_2x"
+        assert reparse(type(doc).from_dict(json.loads(json.dumps(doc.to_dict())))).to_dict() == doc.to_dict()

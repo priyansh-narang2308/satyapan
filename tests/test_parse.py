@@ -42,3 +42,14 @@ def test_json_wrapper_and_ordinary_values_survive():
     assert parse_abstention('{"supplier_gstin": "27AAPFU0939F1ZV"}').value == "27AAPFU0939F1ZV"
     assert parse_abstention('{"answer": null}').value is None
     assert not parse_abstention("Dadra and Nagar Haveli and Daman and Diu").abstained
+
+
+def test_a_half_page_without_the_field_reads_as_missing_but_an_unreadable_one_does_not():
+    from satyapan.extract.parse import parse_abstention
+    def why(t): return parse_abstention("I don't know. " + t).reason
+    # wording taken from the 20-document pilot
+    assert why("The page does not show an invoice or bill date.") == "missing"
+    assert why("The page shows a Subtotal of 375.50, but it does not print a final total GST/tax amount.") == "missing"
+    assert why("The buyer block lists only the address; the GSTIN is not printed.") == "missing"
+    assert why("The GSTIN does not show clearly.") == "blurred"
+    assert why("The top of the page is cut off, so the number is not visible.") == "occluded"

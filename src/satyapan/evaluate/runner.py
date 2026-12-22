@@ -79,6 +79,16 @@ class Runner:
                 n += 1
         return n
 
+    def reparse(self, split: str) -> int:
+        """Rewrite the evidence with the current parser and rules, from the stored raw answers."""
+        from satyapan.pipeline import reparse
+        path, (docs, _, _) = self.evidence_path(split), self.load(split)
+        heads = [json.loads(l) for l in path.read_text().splitlines()]
+        text = "".join(json.dumps({**h, "evidence": reparse(d).to_dict()}, default=str) + "\n"
+                       for h, d in zip(heads, docs))
+        path.write_text(text)
+        return len(docs)
+
     def _check_source(self, src: dict) -> None:
         if any(src.get(k) != v for k, v in self.expected_source.items()):
             raise SystemExit(f"refusing evidence from {src}; expected {self.expected_source}")
@@ -265,13 +275,15 @@ def summary(report: dict) -> str:
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("step", choices=["read", "fit", "evaluate"])
+    ap.add_argument("step", choices=["read", "reparse", "fit", "evaluate"])
     ap.add_argument("--split", default="dev")
     ap.add_argument("--limit", type=int)
     a = ap.parse_args()
     run = Runner()
     if a.step == "read":
         print(f"{run.read(a.split, PatramClient(), a.limit)} documents read")
+    elif a.step == "reparse":
+        print(f"{run.reparse(a.split)} documents reparsed, no model calls")
     elif a.step == "fit":
         fz = run.fit()
         print("frozen", fz["frozen_sha256"][:12], {k: v["threshold"] for k, v in fz["systems"].items()})

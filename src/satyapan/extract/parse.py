@@ -17,9 +17,9 @@ TAG_RE = re.compile(r"</?\s*([A-Za-z][\w-]*)\s*/?>")
 REFUSAL_RE = re.compile(r"(?:can[’']?t|cannot|can not|unable to)\s+(?:read|find|make out|see|locate)"
                         r"|(?:isn[’']?t|is not|not)\s+(?:legible|readable|visible|shown|printed|present|on (?:this|the))", re.I)
 REASON_CATS = {
-    "blurred": r"blur|smudg|faint|unclear|illegib|unread|low.?res|pixel",
-    "occluded": r"cover|obscur|hidden|stain|blot|block|cut off|cropped|torn",
-    "missing": r"not (?:on|in|present|shown|given|found|visible|mentioned)|no .* (?:on|in) the|missing|absent|doesn|isn[’']?t (?:shown|printed|present|on)|(?:can[’']?t|cannot) find|blank",
+    "blurred": r"blur|smudg|faint|clear|legib|unread|low.?res|pixel",
+    "occluded": r"cover|obscur|hidden|stain|blot|block(?:ed|ing)|cut off|cropped|torn",
+    "missing": r"not (?:on|in|present|shown|given|found|visible|mentioned|printed)|(?:does|do)(?: not|n[’']?t) (?:\w+ )?(?:show|contain|include|display|print|have|list|mention|give|state)|no .* (?:on|in) the|missing|absent|doesn|isn[’']?t (?:shown|printed|present|on)|(?:can[’']?t|cannot) find|blank",
     "conflict": r"conflict|contradict|mismatch|differ|inconsistent|two different|does not match",
     "ambiguous": r"ambigu|which one|multiple|more than one",
 }

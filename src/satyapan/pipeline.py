@@ -7,8 +7,7 @@ Read channels (each one Patram call, cached):
   R2  OCR 3.0 targeted read per scored field + amount in words  → independent observations
   R3  adaptive re-read: only for fields still gated after R1+R2, on 2× upscaled halves of the page
 
-STATUS: written before Patram access. Prompt formats, abstention format and logprob availability are
-UNVERIFIED against the open weights; see docs/AUDIT.md. Do not report results until the 20-document pilot passes.
+STATUS: ran on the open weights in the 20-document pilot (22 Dec 2026). No calibrated result exists yet.
 """
 from __future__ import annotations
 
@@ -21,7 +20,7 @@ import numpy as np
 
 from satyapan.datagen.invoice import SCORED_FIELDS
 from satyapan.decide.checks import run_checks
-from satyapan.decide.evidence import DocumentEvidence, Observation, normalise, summarise_agreement
+from satyapan.decide.evidence import DocumentEvidence, Observation, normalise, summarise_document
 from satyapan.decide.policy import RiskModel, decide_document, gates
 from satyapan.extract.parse import extract_json, parse_abstention
 from satyapan.patram import prompts as P
@@ -127,12 +126,11 @@ def read_document(client, img_bytes: bytes, doc_id: str, model: RiskModel | None
     rw = client.ask(imgs, P.R2_TARGETED["amount_in_words"] + P.R2_SUFFIX, pid, max_tokens=96)
     words_reads = [w for w in (_words(rw.text), _words(words_r1)) if w is not None]
 
-    for fe in doc.fields.values():
-        summarise_agreement(fe)
-    words_amount = pick_words(words_reads, doc.fields["total_amount"].candidate)
     if len(set(words_reads)) > 1:
         doc.flags.append("amount_in_words_reads_disagree")
-    run_checks(doc, words_amount=words_amount, line_items_total=line_total)
+    doc.quality["words_reads"] = [str(w) for w in words_reads]
+    doc.quality["line_items_total"] = None if line_total is None else str(line_total)
+    derive(doc)
 
     # R3 adaptive re-read of gated fields on 2× crops
     if adaptive:
@@ -141,20 +139,45 @@ def read_document(client, img_bytes: bytes, doc_id: str, model: RiskModel | None
         if gated:
             crops = halves_2x(img_bytes)
             for f in gated:
+                found = []
                 for name, cb in crops:
                     pid = f"r3_{f}_{P.VERSION}"
-                    r = client.ask([cb], P.R2_TARGETED[f] + P.R2_SUFFIX, pid, max_tokens=96)
-                    o = _obs(f, "ocr3_crop", pid, r.text, r, region=f"{name}_half_2x")
-                    if o.abstained and o.abstain_reason == "missing":
-                        continue  # the field may simply lie in the other half
-                    doc.fields[f].observations.append(o)
-            for fe in doc.fields.values():
-                fe.checks.clear()
-                fe.agreement = {}
-                summarise_agreement(fe)
-            words_amount = pick_words(words_reads, doc.fields["total_amount"].candidate)
-            run_checks(doc, words_amount=words_amount, line_items_total=line_total)
-    doc.quality["words_reads"] = [str(w) for w in words_reads]
-    doc.quality["words_amount"] = None if words_amount is None else str(words_amount)
-    doc.quality["line_items_total"] = None if line_total is None else str(line_total)
+                    r = client.ask([cb], P.R2_TARGETED[f] + P.R2_SUFFIX, pid, max_tokens=96,
+                                   image_ids=[f"{doc.sha256}:{name}_half_2x"])
+                    found.append(_obs(f, "ocr3_crop", pid, r.text, r, region=f"{name}_half_2x"))
+                doc.fields[f].observations += keep_crops(found)
+            derive(doc)
+    return decide_document(doc, model)
+
+
+def keep_crops(found: list[Observation]) -> list[Observation]:
+    """A field usually lies in one half, so "not on the page" from the other half says nothing. If no half shows
+    it, that contradicts the whole-page reads, and both answers stay."""
+    seen = [o for o in found if o.asserts_value or o.best_guess or o.abstain_reason != "missing"]
+    return seen or found
+
+
+def derive(doc: DocumentEvidence) -> None:
+    """Candidates and checks, from the observations alone."""
+    for fe in doc.fields.values():
+        fe.checks, fe.agreement, fe.candidate, fe.candidate_from_best_guess = [], {}, None, False
+    summarise_document(doc)
+    words = pick_words([Decimal(w) for w in doc.quality["words_reads"]], doc.fields["total_amount"].candidate)
+    doc.quality["words_amount"] = None if words is None else str(words)
+    lines = doc.quality["line_items_total"]
+    run_checks(doc, words_amount=words, line_items_total=None if lines is None else Decimal(lines))
+
+
+def reparse(doc: DocumentEvidence, model: RiskModel | None = None) -> DocumentEvidence:
+    """Apply the current parser and rules to stored raw answers. No model calls."""
+    for fe in doc.fields.values():
+        for o in fe.observations:
+            rd = parse_abstention(o.raw)
+            o.normalised = None if rd.abstained else normalise(fe.field, rd.value)
+            o.abstained, o.abstain_reason = rd.abstained, rd.reason
+            o.best_guess = normalise(fe.field, rd.best_guess) if rd.best_guess else None
+        crops = [o for o in fe.observations if o.operation == "ocr3_crop"]
+        fe.observations = [o for o in fe.observations if o.operation != "ocr3_crop"] + keep_crops(crops)
+        fe.reasons = []
+    derive(doc)
     return decide_document(doc, model)

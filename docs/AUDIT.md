@@ -22,7 +22,7 @@ The repository is the source of truth. **Implemented** means code exists *and* t
 | `patram/client.py` | **Used in the pilot** | `test_client.py` | OpenAI-style client and response cache. Sends no system message, because Patram's template rejects one. |
 | `patram/prompts.py` | **v1 used in the pilot** | none | Schema read, targeted reads and page probes. |
 | `serving/modal_app.py`, `scripts/pilot.py` | **Written against the official example, GPU part not run** | none | Transformers server with token logprobs, no public URL, and a spending guard. |
-| `pipeline.py` (R0 probes, R1 schema, R2 OCR 3.0 targeted, checks, R3 adaptive 2× crop re-read, decision) | **Implemented, unverified** | `test_pipeline_plumbing.py` (stub client only) | Wiring tested with a labelled test double; real Patram behaviour unknown. |
+| `pipeline.py` (R0 probes, R1 schema, R2 OCR 3.0 targeted, checks, R3 adaptive 2× crop re-read, decision) | **Used in the pilot** | `test_pipeline_plumbing.py` (stub client) | Wiring tested with a labelled test double; real Patram behaviour unknown. |
 | `playground/registry_v2.py` | **Implemented, mostly executed** | asserts in `__main__` | 910 of 1,000 credits used. One chat and the Parse probe were not run. v1 (`registry.py`) is superseded. |
 | `evaluate/runner.py`, `scripts/run_evaluation.sh` | **Implemented, no real run** | `test_runner.py` (test double) | read → fit → evaluate, with hash checks, a provenance check and a once-only rule for test splits. |
 | `evaluate/systems.py` (B0–B3, S, 5 ablations) | **Implemented, no real run** | `test_runner.py` (test double) | All systems share one stored evidence file. |

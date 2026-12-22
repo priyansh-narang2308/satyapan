@@ -1,6 +1,6 @@
 """Patram 1.5 client: OpenAI-compatible endpoint (vLLM or our Transformers server) + on-disk response cache.
 
-The cache key is sha256(image bytes) + prompt id/version + prompt text + model revision + decoding params.
+The cache key is sha256(image bytes, or a stable name for an image we derive) + prompt id/version + prompt text + model revision + decoding params.
 With the cache populated, the whole evaluation re-runs with no GPU and gives byte-identical results.
 """
 from __future__ import annotations
@@ -56,9 +56,12 @@ class PatramClient:
         h.update(json.dumps({"p": prompt_id, "t": prompt, "rev": MODEL_REVISION, "d": params}, sort_keys=True).encode())
         return h.hexdigest()
 
-    def ask(self, images: list[bytes], prompt: str, prompt_id: str, max_tokens: int | None = None) -> PatramResponse:
+    def ask(self, images: list[bytes], prompt: str, prompt_id: str, max_tokens: int | None = None,
+            image_ids: list[str] | None = None) -> PatramResponse:
+        """image_ids: stable names for images we derive ourselves. The same crop encodes to different PNG bytes on
+        different machines, so keying it by its bytes would lose the cache when moving from the GPU host."""
         params = dict(DECODING, max_tokens=max_tokens or DECODING["max_tokens"])
-        key = self._key(images, prompt_id, prompt, params)
+        key = self._key([i.encode() for i in image_ids] if image_ids else images, prompt_id, prompt, params)
         path = CACHE_DIR / key[:2] / f"{key}.json"
         if path.exists():
             d = json.loads(path.read_text())

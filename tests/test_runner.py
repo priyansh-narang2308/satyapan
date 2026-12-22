@@ -23,7 +23,7 @@ class NoisyStub(Stub):
     def __init__(self, invs, rng):
         self.by_img, self.bad = invs, {k for k in invs if rng.random() < 0.25}
 
-    def ask(self, images, prompt, prompt_id, max_tokens=None):
+    def ask(self, images, prompt, prompt_id, max_tokens=None, image_ids=None):
         key = sha(images[0])
         if key not in self.by_img:           # an upscaled crop: the double sees nothing there
             return R("I don't know: not on the page.")

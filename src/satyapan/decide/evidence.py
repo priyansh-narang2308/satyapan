@@ -11,7 +11,7 @@ from dataclasses import asdict, dataclass, field
 from decimal import Decimal
 
 from satyapan.validate.amounts import parse_figure, parse_words, q2
-from satyapan.validate.gst import normalise_gstin, parse_date, state_from_text
+from satyapan.validate.gst import gstin_ok, normalise_gstin, parse_date, state_from_text
 
 NULL_TOKENS = {"", "null", "none", "n/a", "na", "nil", "-", "not available", "not mentioned", "not found"}
 AMOUNT_FIELDS = {"taxable_value", "total_tax", "total_amount", "cgst", "sgst", "igst"}
@@ -128,7 +128,26 @@ class DocumentEvidence:
         return cls(**{**d, "fields": fields})
 
 
-def summarise_agreement(fe: FieldEvidence) -> None:
+def summarise_document(doc: DocumentEvidence, prefer_valid_gstin: bool = True) -> None:
+    """Pick every field's candidate. When a GSTIN's leading value fails its check digit and exactly one other read
+    passes, suggest that one, unless a read gave it to the other party. The reads still disagree, so the
+    field is still held: this only changes which value a reviewer sees first."""
+    for fe in doc.fields.values():
+        summarise_agreement(fe)
+    if not prefer_valid_gstin:
+        return
+    parties = ("supplier_gstin", "buyer_gstin")
+    read = {p: {o.normalised for o in doc.fields[p].observations if o.asserts_value} if p in doc.fields else set()
+            for p in parties}
+    for p, other in (parties, parties[::-1]):
+        if not read[p] or gstin_ok(doc.fields[p].candidate):
+            continue
+        valid = [v for v in read[p] - read[other] if gstin_ok(v)]
+        if len(valid) == 1:
+            summarise_agreement(doc.fields[p], prefer=valid[0])
+
+
+def summarise_agreement(fe: FieldEvidence, prefer: str | None = None) -> None:
     """Pick the candidate. Only asserted (non-abstained) values count as support.
     Best guesses are recorded but never count as support for each other."""
     asserted = [o for o in fe.observations if o.asserts_value]
@@ -140,7 +159,7 @@ def summarise_agreement(fe: FieldEvidence) -> None:
     guesses = sorted({o.best_guess for o in abst if o.best_guess})
     if counts:
         top = max(counts.items(), key=lambda kv: (kv[1], kv[0]))
-        fe.candidate, fe.candidate_from_best_guess = top[0], False
+        fe.candidate, fe.candidate_from_best_guess = prefer or top[0], False
     elif guesses:
         fe.candidate, fe.candidate_from_best_guess = guesses[0], True
     else:

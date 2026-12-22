@@ -122,3 +122,27 @@ def test_regime_check_inter_state_with_cgst_fails():
                                    ("place_of_supply", "29-Karnataka", "Karnataka"), ("supplier_gstin", SUP.lower(), SUP)])
 def test_normalisation_makes_formats_agree(f, a, b):
     assert normalise(f, a) == normalise(f, b) is not None
+
+
+def _gstins(sup, buy):
+    from satyapan.decide.evidence import summarise_document
+    d = DocumentEvidence("t", "0" * 64, doc_type={"is_tax_invoice": True})
+    for f, vals in (("supplier_gstin", sup), ("buyer_gstin", buy)):
+        d.field(f).observations += [obs(f, v, op) for v, op in zip(vals, ("kv_schema", "ocr3_targeted", "ocr3_crop"))]
+    summarise_document(d)
+    return decide_document(d, None)
+
+
+def test_the_only_gstin_read_that_passes_its_check_digit_is_suggested_but_still_held():
+    bad = BUY[:-1] + ("A" if BUY[-1] != "A" else "B")
+    fe = _gstins([SUP] * 3, [bad, bad, BUY]).fields["buyer_gstin"]
+    assert fe.candidate == BUY and fe.agreement["support"] == 1
+    assert fe.status == REVIEW and "reads_disagree" in fe.reasons
+
+
+def test_the_other_partys_gstin_is_never_suggested_and_two_valid_reads_do_not_override():
+    bad = SUP[:-1] + ("A" if SUP[-1] != "A" else "B")
+    assert _gstins([bad, bad, BUY], [BUY] * 3).fields["supplier_gstin"].candidate == bad
+    third = make_gstin("07", "ABCPK1234L")
+    assert _gstins([bad, SUP, third], [BUY] * 3).fields["supplier_gstin"].agreement["distinct_values"] == 3
+    assert _gstins([bad] * 3, [BUY] * 3).fields["supplier_gstin"].candidate == bad   # printed invalid: keep it

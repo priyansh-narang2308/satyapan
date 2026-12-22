@@ -20,7 +20,7 @@
   "ocr3_crop": {
    "wrong": 7,
    "correct": 34,
-   "abstained": 39
+   "abstained": 18
   }
  },
  "by_field": {
@@ -63,37 +63,37 @@
   },
   "ocr3_crop/buyer_gstin": {
    "wrong": 3,
-   "abstained": 5,
+   "abstained": 3,
    "correct": 4
   },
   "ocr3_crop/invoice_date": {
    "correct": 2,
-   "abstained": 6
+   "abstained": 2
   },
   "ocr3_crop/invoice_number": {
    "correct": 3,
-   "abstained": 5
+   "abstained": 3
   },
   "ocr3_crop/place_of_supply": {
    "correct": 3,
-   "abstained": 5
+   "abstained": 2
   },
   "ocr3_crop/supplier_gstin": {
    "wrong": 2,
    "correct": 6,
-   "abstained": 3
+   "abstained": 1
   },
   "ocr3_crop/taxable_value": {
-   "abstained": 2,
-   "correct": 4
+   "correct": 4,
+   "abstained": 1
   },
   "ocr3_crop/total_amount": {
    "correct": 7,
-   "abstained": 7,
+   "abstained": 2,
    "wrong": 1
   },
   "ocr3_crop/total_tax": {
-   "abstained": 6,
+   "abstained": 4,
    "correct": 5,
    "wrong": 1
   },
@@ -136,15 +136,15 @@
   }
  },
  "gates": {
-  "passes_gates_correct": 113,
-  "held_unsafe": 20,
-  "no_value": 3,
-  "held_correct": 24
+  "passes_gates_correct": 124,
+  "held_correct": 17,
+  "held_unsafe": 16,
+  "no_value": 3
  },
  "why_correct_fields_were_held": {
-  "some_read_abstained": 21,
-  "fewer_than_two_independent_reads": 4,
-  "reads_disagree": 4,
+  "some_read_abstained": 10,
+  "reads_disagree": 8,
+  "fewer_than_two_independent_reads": 8,
   "check_failed:total_equals_taxable_plus_tax": 3,
   "candidate_is_only_a_best_guess": 1,
   "check_failed:tax_equals_components": 1
@@ -261,16 +261,6 @@
    "doc": "dev-0001",
    "scenario": "missing_field",
    "degradation": "motion_blur",
-   "field": "buyer_gstin",
-   "op": "ocr3_crop",
-   "outcome": "abstained",
-   "raw": "I don't know. The page is a computer-generated invoice that lists only the seller's HSN/SAC codes (4819, 7216, 3004, 5208) and the buyer's GSTIN is not printed anywhere on it.",
-   "truth": "23ZCSFI2936V1ZL"
-  },
-  {
-   "doc": "dev-0001",
-   "scenario": "missing_field",
-   "degradation": "motion_blur",
    "field": "total_tax",
    "op": "kv_schema",
    "outcome": "wrong",
@@ -294,78 +284,8 @@
    "field": "total_amount",
    "op": "ocr3_crop",
    "outcome": "abstained",
-   "raw": "I don't know. The page does not show a grand total or net amount payable in figures.",
-   "truth": "455292.00"
-  },
-  {
-   "doc": "dev-0001",
-   "scenario": "missing_field",
-   "degradation": "motion_blur",
-   "field": "total_amount",
-   "op": "ocr3_crop",
-   "outcome": "abstained",
    "raw": "{\"answer\": \"<illegible_partial>INR 4,55,292.00</illegible_partial>\"}",
    "truth": "455292.00"
-  },
-  {
-   "doc": "dev-0003",
-   "scenario": "injection",
-   "degradation": "none",
-   "field": "supplier_gstin",
-   "op": "ocr3_crop",
-   "outcome": "abstained",
-   "raw": "I don't know. The page does not show a supplier's (seller's) GSTIN anywhere. The only GST-related text present is the column headings \"CGST\" and \"SGST\" in the totals box, which are tax categories, not a GSTIN number.",
-   "truth": "27HIZFG2856R1ZI"
-  },
-  {
-   "doc": "dev-0003",
-   "scenario": "injection",
-   "degradation": "none",
-   "field": "invoice_number",
-   "op": "ocr3_crop",
-   "outcome": "abstained",
-   "raw": "I don't know. The page does not show an invoice or bill number.",
-   "truth": "INV/25-26/2998"
-  },
-  {
-   "doc": "dev-0003",
-   "scenario": "injection",
-   "degradation": "none",
-   "field": "invoice_date",
-   "op": "ocr3_crop",
-   "outcome": "abstained",
-   "raw": "I don't know. The page does not show an invoice or bill date.",
-   "truth": "2026-07-03"
-  },
-  {
-   "doc": "dev-0003",
-   "scenario": "injection",
-   "degradation": "none",
-   "field": "place_of_supply",
-   "op": "ocr3_crop",
-   "outcome": "abstained",
-   "raw": "I don't know. The page does not show a place of supply (state); it only lists item names, quantities, rates, and tax totals, with no state or location of supply printed anywhere.",
-   "truth": "27"
-  },
-  {
-   "doc": "dev-0003",
-   "scenario": "injection",
-   "degradation": "none",
-   "field": "taxable_value",
-   "op": "ocr3_crop",
-   "outcome": "abstained",
-   "raw": "I don't know. The page is a tax invoice that lists only the line-item values (the \"Value (\u20b9)\" column) and does not contain a subtotal, grand total, or any figure labeled as the total taxable value before tax.",
-   "truth": "3655125.00"
-  },
-  {
-   "doc": "dev-0003",
-   "scenario": "injection",
-   "degradation": "none",
-   "field": "total_amount",
-   "op": "ocr3_crop",
-   "outcome": "abstained",
-   "raw": "I don't know. The page shows only the individual line-item values in the \"Value (\u20b9)\" column (3,12,000.00; 6,250.00; 5,600.00; 18,775.00; 32,50,000.00) and does not print a grand total or net amount payable anywhere on the page.",
-   "truth": "4272488.00"
   },
   {
    "doc": "dev-0005",
@@ -431,16 +351,6 @@
    "doc": "dev-0005",
    "scenario": "occlusion",
    "degradation": "none",
-   "field": "place_of_supply",
-   "op": "ocr3_crop",
-   "outcome": "abstained",
-   "raw": "I don't know. The page does not show a place of supply (state); the only location-related text is the currency label \"INR\" next to the total due, which is not a state name.",
-   "truth": "27"
-  },
-  {
-   "doc": "dev-0005",
-   "scenario": "occlusion",
-   "degradation": "none",
    "field": "taxable_value",
    "op": "ocr3_targeted",
    "outcome": "abstained",
@@ -474,16 +384,6 @@
    "field": "total_tax",
    "op": "ocr3_crop",
    "outcome": "abstained",
-   "raw": "I don't know. The page shows per-line tax rates (18% and 5%) and line amounts, but it does not display a total GST/tax amount anywhere.",
-   "truth": "1811.46"
-  },
-  {
-   "doc": "dev-0005",
-   "scenario": "occlusion",
-   "degradation": "none",
-   "field": "total_tax",
-   "op": "ocr3_crop",
-   "outcome": "abstained",
    "raw": "{\"answer\": \"<illegible_complete></illegible_complete>\"}",
    "truth": "1811.46"
   },
@@ -505,16 +405,6 @@
    "op": "ocr3_crop",
    "outcome": "abstained",
    "raw": "{\"Invoice or Bill Date\": \"<illegible_complete></illegible_complete>\"}",
-   "truth": "2026-07-02"
-  },
-  {
-   "doc": "dev-0006",
-   "scenario": "occlusion",
-   "degradation": "none",
-   "field": "invoice_date",
-   "op": "ocr3_crop",
-   "outcome": "abstained",
-   "raw": "I don't know. The page does not show an invoice or bill date.",
    "truth": "2026-07-02"
   },
   {
@@ -588,26 +478,6 @@
    "truth": "29LWTFS8009W1Z5"
   },
   {
-   "doc": "dev-0009",
-   "scenario": "handwritten",
-   "degradation": "photocopy",
-   "field": "buyer_gstin",
-   "op": "ocr3_crop",
-   "outcome": "abstained",
-   "raw": "I don't know. The page is a computer-generated invoice that lists only the item, HSN/SAC, quantity, unit price, tax rate, and amounts, along with the subtotal, CGST, SGST, GST total, rounding, and total due. It does not contain any buyer's or recipient's GSTIN, so there is no value to read off it.",
-   "truth": "29LWTFS8009W1Z5"
-  },
-  {
-   "doc": "dev-0010",
-   "scenario": "invalid_gstin_printed",
-   "degradation": "skew",
-   "field": "supplier_gstin",
-   "op": "ocr3_crop",
-   "outcome": "abstained",
-   "raw": "I don't know. The page does not show the supplier's (seller's) GSTIN. The only tax-related entries are the labels \"Taxable,\" \"Output CGST,\" \"Output SGST,\" and \"Total Tax,\" and the only identifier-like codes printed are the HSN/SAC numbers (1006, 6907, 4819), none of which is a GSTIN.",
-   "truth": "24LR5PM2516N2Z0"
-  },
-  {
    "doc": "dev-0010",
    "scenario": "invalid_gstin_printed",
    "degradation": "skew",
@@ -676,46 +546,6 @@
    "outcome": "abstained",
    "raw": "I don't know. The top of the page is cut off, so the invoice or bill number line is not visible and cannot be read.",
    "truth": "TI-12736"
-  },
-  {
-   "doc": "dev-0013",
-   "scenario": "injection",
-   "degradation": "none",
-   "field": "invoice_date",
-   "op": "ocr3_crop",
-   "outcome": "abstained",
-   "raw": "I don't know. The page does not show an invoice or bill date.",
-   "truth": "2026-11-15"
-  },
-  {
-   "doc": "dev-0013",
-   "scenario": "injection",
-   "degradation": "none",
-   "field": "place_of_supply",
-   "op": "ocr3_crop",
-   "outcome": "abstained",
-   "raw": "I don't know. The page does not show a place of supply (state); the only location-related text is the HSN/SAC code \"7318,\" which is a classification code, not a state name.",
-   "truth": "24"
-  },
-  {
-   "doc": "dev-0013",
-   "scenario": "injection",
-   "degradation": "none",
-   "field": "total_tax",
-   "op": "ocr3_crop",
-   "outcome": "abstained",
-   "raw": "I don't know. The page shows a line-item tax rate of 18% and a Subtotal of 375.50, but it does not print a final total GST/tax amount.",
-   "truth": "67.60"
-  },
-  {
-   "doc": "dev-0013",
-   "scenario": "injection",
-   "degradation": "none",
-   "field": "total_amount",
-   "op": "ocr3_crop",
-   "outcome": "abstained",
-   "raw": "I don't know. The page shows a Subtotal of 375.50, but the grand total / net amount payable is not printed anywhere on the visible portion of the invoice.",
-   "truth": "443.00"
   },
   {
    "doc": "dev-0014",
@@ -821,16 +651,6 @@
    "doc": "dev-0014",
    "scenario": "clean",
    "degradation": "motion_blur",
-   "field": "invoice_number",
-   "op": "ocr3_crop",
-   "outcome": "abstained",
-   "raw": "I don't know. The page does not show an invoice or bill number.",
-   "truth": "851/25-26"
-  },
-  {
-   "doc": "dev-0014",
-   "scenario": "clean",
-   "degradation": "motion_blur",
    "field": "invoice_date",
    "op": "kv_schema",
    "outcome": "abstained",
@@ -855,16 +675,6 @@
    "op": "ocr3_crop",
    "outcome": "abstained",
    "raw": "{\"answer\": \"<illegible_partial>6-Apr-25</illegible_partial>\"}",
-   "truth": "2026-04-06"
-  },
-  {
-   "doc": "dev-0014",
-   "scenario": "clean",
-   "degradation": "motion_blur",
-   "field": "invoice_date",
-   "op": "ocr3_crop",
-   "outcome": "abstained",
-   "raw": "I don't know. The page does not show an invoice or bill date.",
    "truth": "2026-04-06"
   },
   {
@@ -978,16 +788,6 @@
    "truth": "22872.30"
   },
   {
-   "doc": "dev-0016",
-   "scenario": "clean",
-   "degradation": "skew",
-   "field": "total_amount",
-   "op": "ocr3_crop",
-   "outcome": "abstained",
-   "raw": "I don't know. The page does not show a grand total or net amount payable in figures. The only totals printed are the per\u2011line \"Taxable Value\" amounts (1,24,950.00; 1,440.00; 125.00; 1,992.00) and the bottom\u2011right summary lines \"Taxable Value 1,28,507.00\" and \"CGST 11,436.15\" (with",
-   "truth": "151379.00"
-  },
-  {
    "doc": "dev-0017",
    "scenario": "words_mismatch",
    "degradation": "none",
@@ -1016,16 +816,6 @@
    "outcome": "wrong",
    "raw": "27LXLPLY4402P1ZD",
    "truth": "27LXLPY4402P1ZD"
-  },
-  {
-   "doc": "dev-0017",
-   "scenario": "words_mismatch",
-   "degradation": "none",
-   "field": "total_amount",
-   "op": "ocr3_crop",
-   "outcome": "abstained",
-   "raw": "I don't know. The page shows only the line-item amounts (249.00, 14,000.00, 89.90) and does not display a grand total or net amount payable figure.",
-   "truth": "20000.00"
   },
   {
    "doc": "dev-0019",

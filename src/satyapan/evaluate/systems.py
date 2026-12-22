@@ -12,7 +12,7 @@ import numpy as np
 
 from satyapan.datagen.invoice import SCORED_FIELDS
 from satyapan.decide.checks import run_checks
-from satyapan.decide.evidence import DocumentEvidence, FieldEvidence, summarise_agreement
+from satyapan.decide.evidence import DocumentEvidence, FieldEvidence, summarise_document
 from satyapan.decide.policy import RiskModel, features, fit_risk_model, gates
 from satyapan.evaluate.stats import select_threshold_docs
 from satyapan.pipeline import pick_words
@@ -103,7 +103,7 @@ def view(doc: DocumentEvidence, var: Variant) -> DocumentEvidence:
         fe.observations = [o for o in fe.observations if o.operation not in var.drop_ops]
         fe.checks, fe.agreement = [], {}
         fe.candidate, fe.candidate_from_best_guess = None, False
-        summarise_agreement(fe)
+    summarise_document(d, prefer_valid_gstin=var.checks)
     if var.checks:
         words = pick_words([Decimal(w) for w in q.get("words_reads", [])], d.fields["total_amount"].candidate)
         lines = q.get("line_items_total")
