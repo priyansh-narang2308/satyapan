@@ -31,6 +31,15 @@ Generation is stratified: every split has exact quotas per scenario and per degr
 
 **Error (unsafe acceptance)**: an ACCEPT whose value ≠ ground truth, *or* any ACCEPT on a field whose expected status is not ACCEPT. Values are compared after canonical normalisation (`decide.evidence.normalise`: Decimal amounts, ISO dates, state codes, GSTIN uppercase).
 
+### CORD receipts (rules fixed 22 Dec, before Patram read any receipt)
+- Data: CORD v2, `naver-clova-ix/cord-v2` at `7f0115a4`, CC-BY-4.0. All 100 `test` receipts. Prompts, parser and checks were designed on the separate `validation` receipts only.
+- Fields: total, subtotal, tax. The amounts are Indonesian, so `28.000` and `28,000` both mean 28000.
+- A labelled field expects ACCEPT with the labelled value. An unlabelled field expects ABSTAIN, and accepting it counts as unsafe. Unlabelled does not always mean not printed, so wrong values and accepted unlabelled fields are also counted separately.
+- A field whose label is a list or cannot be parsed is left out of every system, and the number left out is reported.
+- **Transfer test:** the risk model and every threshold are the frozen GST ones. Nothing is fitted on receipts. The checks are receipt arithmetic: subtotal, service, discount and tax against the total, and cash minus change against the total, both within 100 rupiah.
+- The questions "is this a tax invoice" and "amount in words" do not apply and are not asked.
+- 100 receipts cannot certify 1%: even with no error the 95% upper bound is about 3%. This is a benchmark, not a certification.
+
 ## Systems (all share the same cached Patram responses)
 | ID | System |
 |---|---|
