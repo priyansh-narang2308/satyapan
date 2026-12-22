@@ -13,6 +13,7 @@ Satyapan reads GST tax invoices, and any document question, with **Patram 1.5**.
 calibration split, frozen, and certified once on a separate split with a document-level statistical bound.
 Transfer is then checked on layouts the system never saw.
 
+- Write-up (draft, two pages): [docs/WRITEUP.md](docs/WRITEUP.md) · [PDF](docs/WRITEUP.pdf)
 - Research and decision: [docs/RESEARCH.md](docs/RESEARCH.md) · [docs/TRACK_COMPARISON.md](docs/TRACK_COMPARISON.md) · [docs/DECISION.md](docs/DECISION.md)
 - Design: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · Evaluation protocol (locked before model runs): [docs/EVALUATION_PROTOCOL.md](docs/EVALUATION_PROTOCOL.md) · Plan: [docs/PLAN.md](docs/PLAN.md)
 
