@@ -1,0 +1,82 @@
+"""The review app, on evidence from the labelled TEST DOUBLE of test_runner.py."""
+import json
+
+import pytest
+from fastapi.testclient import TestClient
+
+from app.server import create_app
+from satyapan.datagen.invoice import SCORED_FIELDS
+from satyapan.evaluate.runner import Runner
+from test_runner import DOUBLE, build
+
+
+@pytest.fixture()
+def env(tmp_path):
+    run = Runner(tmp_path, expected_source=DOUBLE)
+    run.read("dev", build(tmp_path, "dev", 3, 5))
+    return run, TestClient(create_app(run))
+
+
+URL = "/api/sets/dev/documents/dev-0000"
+
+
+def test_nothing_is_accepted_before_calibration_and_the_double_is_labelled(env):
+    _, c = env
+    s = c.get("/api/status").json()
+    assert s["splits"] == ["dev"] and not s["calibrated"] and not s["is_patram"]
+    assert {f["status"] for f in c.get(URL).json()["fields"]} == {"SEND_FOR_REVIEW"}
+    e = c.get(URL + "/export").json()
+    assert not e["complete"] and all(v["value"] is None and v["suggestion"] for v in e["fields"].values())
+
+
+def test_once_only_sets_stay_hidden_until_evaluated(env):
+    run, c = env
+    run.read("certify", build(run.root, "certify", 2, 6))
+    assert c.get("/api/status").json()["hidden_splits"] == ["certify"]
+    for tail in ("", "/certify-0000", "/certify-0000/image", "/certify-0000/answers", "/certify-0000/export"):
+        assert c.get("/api/sets/certify/documents" + tail).status_code == 403
+    (run.results / "certify").mkdir()
+    (run.results / "certify/metrics.json").write_text("{}")
+    assert c.get("/api/sets/certify/documents").status_code == 200
+
+
+def test_reviews_complete_a_document_and_history_is_kept(env):
+    run, c = env
+    for f in SCORED_FIELDS:
+        assert c.post(URL + "/reviews", json={"field": f, "action": "confirm"}).status_code == 200
+    r = c.post(URL + "/reviews", json={"field": "total_amount", "action": "correct", "value": "Rs. 1,23,456.5"})
+    assert r.json()["value"] == "123456.50"
+    c.post(URL + "/reviews", json={"field": "buyer_gstin", "action": "not_on_document"})
+    e = c.get(URL + "/export").json()
+    assert e["complete"] and e["fields"]["total_amount"]["value"] == "123456.50"
+    assert e["fields"]["buyer_gstin"] == {"value": None, "decided_by": "person", "action": "not_on_document"}
+    assert len((run.results / "reviews/dev.jsonl").read_text().splitlines()) == len(SCORED_FIELDS) + 2
+    assert c.get("/api/sets/dev/documents").json()[0] == {"doc_id": "dev-0000", "open": 0, "problems": 0}
+
+
+def test_bad_input_is_refused(env):
+    _, c = env
+    post = lambda **b: c.post(URL + "/reviews", json=b)
+    assert post(field="total_amount", action="correct", value="hello").status_code == 422
+    assert post(field="buyer_gstin", action="correct", value="GARBAGE").status_code == 422
+    assert post(field="nope", action="confirm").status_code == 422
+    assert "check digit" in post(field="buyer_gstin", action="correct", value="27AAPFU0939F1ZX").json()["warning"]
+    assert c.get("/api/sets/..%2F..%2Fetc/documents").status_code == 404
+    assert c.get("/api/sets/dev/documents/dev-9999/image").status_code == 404
+    assert c.get("/", headers={"host": "evil.example"}).status_code == 400
+    assert "script-src 'self'" in c.get("/api/status").headers["content-security-policy"]
+
+
+def test_evidence_from_another_model_is_refused(env):
+    run, _ = env
+    r = TestClient(create_app(Runner(run.root))).get("/api/sets/dev/documents")
+    assert r.status_code == 409 and "refusing evidence" in r.json()["detail"]
+
+
+def test_frozen_model_decides_when_it_exists(env):
+    run, c = env
+    from satyapan.decide.policy import features
+    names = sorted(features(run.load("dev")[0][0].fields["total_amount"], run.load("dev")[0][0]))
+    m = {"names": names, "mean": [0] * len(names), "scale": [1] * len(names), "coef": [0] * len(names), "intercept": -9}
+    (run.results / "frozen.json").write_text(json.dumps({"systems": {"S": {"model": m, "threshold": 0.01}}}))
+    assert "ACCEPT" in {f["status"] for f in c.get(URL).json()["fields"]}

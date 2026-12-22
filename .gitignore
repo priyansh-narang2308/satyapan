@@ -8,3 +8,4 @@ data/generated/**/images/
 .DS_Store
 results/raw_cache/*.tmp
 *.zip
+results/reviews/

@@ -19,8 +19,8 @@ the pilot is waiting for a GPU. Patram has only been observed through the Playgr
 | `decide/checks.py` | **Implemented (new)** | `test_decision.py` | 12 deterministic checks. Each gates one primary field; the other fields involved only get a feature. |
 | `decide/policy.py` | **Implemented (new)** | `test_decision.py` | Hard gates → logistic risk model → frozen τ. A best guess is never promoted to ACCEPT. With no calibrated model, the policy never ACCEPTs. |
 | `extract/parse.py` | Implemented | `test_parse.py` | JSON repair and abstention parser. Handles the blur tags and refusals **seen in real Playground outputs**. The open-weight model's format is still **unverified**. |
-| `patram/client.py` | **Implemented, no real call yet** | `test_client.py` | OpenAI-style client and response cache. Sends no system message, because Patram's template rejects one. |
-| `patram/prompts.py` | **Unverified** | none | v0 prompts. R0 probes and R2 targeted reads are defined, but no pipeline uses them yet. That is the pending `pipeline.py`. |
+| `patram/client.py` | **Used in the pilot** | `test_client.py` | OpenAI-style client and response cache. Sends no system message, because Patram's template rejects one. |
+| `patram/prompts.py` | **v1 used in the pilot** | none | Schema read, targeted reads and page probes. |
 | `serving/modal_app.py`, `scripts/pilot.py` | **Written against the official example, GPU part not run** | none | Transformers server with token logprobs, no public URL, and a spending guard. |
 | `pipeline.py` (R0 probes, R1 schema, R2 OCR 3.0 targeted, checks, R3 adaptive 2× crop re-read, decision) | **Implemented, unverified** | `test_pipeline_plumbing.py` (stub client only) | Wiring tested with a labelled test double; real Patram behaviour unknown. |
 | `playground/registry_v2.py` | **Implemented, mostly executed** | asserts in `__main__` | 910 of 1,000 credits used. One chat and the Parse probe were not run. v1 (`registry.py`) is superseded. |
@@ -28,8 +28,8 @@ the pilot is waiting for a GPU. Patram has only been observed through the Playgr
 | `evaluate/systems.py` (B0–B3, S, 5 ablations) | **Implemented, no real run** | `test_runner.py` (test double) | All systems share one stored evidence file. |
 | `playground/analyse.py` | **Implemented** | `test_playground_analysis.py` | Scores the logged reads and replays them through the checks. |
 | Splits `calib`, `certify`, `test_heldout`, `stress` | **Generated 22 Dec, no Patram read yet** | `datagen/verify.py` passes | 300, 400, 250 and 140 documents. No document image or answer of these splits has been looked at. |
-| FastAPI backend and frontend | **Missing** | — | Deferred until inference works (directive priority). |
-| Results / metrics | **Playground observations only** | `test_playground_analysis.py` | 87 logged rows on small dev samples (PLAYGROUND_PLAN.md). **No coverage, risk or certification result exists.** |
+| `app/` review app | **Implemented** | `test_app.py`, manual browser check | Shows stored evidence, records reviews, exports a result. **No upload:** reading a new document needs a live Patram server. |
+| Results / metrics | **Pilot and Playground observations only** | `test_playground_analysis.py`, `test_runner.py` | 20 dev documents on the open weights (`results/pilot_dev.json`) and 87 Playground rows. **No coverage, risk or certification result exists.** |
 
 ## Corrections made to the documentation
 1. Serving: earlier docs said "vLLM on Modal". The code is a **Transformers** server. Decision: Transformers on Modal is primary, because it lets us return per-token logprobs and needs no Docker-in-Modal. The official vLLM patch is a secondary path, evaluated only after access. ARCHITECTURE, RESEARCH and DECISION are updated.
