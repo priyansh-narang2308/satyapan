@@ -12,42 +12,20 @@ import sys
 import time
 from pathlib import Path
 
-import httpx
-import modal
-
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "serving"))
+sys.path[:0] = [str(ROOT / "serving"), str(ROOT / "scripts")]
 import modal_app as M  # noqa: E402
+from hf_links import signed_files  # noqa: E402
 
 RATE = 1.20  # $/h: L4 $0.80 plus CPU and memory, rounded up (rates read from `modal billing rates`, 22 Dec 2026)
 
 
-def signed_files() -> list[dict]:
-    token = (Path.home() / ".cache/huggingface/token").read_text().strip()
-    base, out = f"https://huggingface.co/{M.MODEL_ID}", []
-    with httpx.Client(headers={"Authorization": f"Bearer {token}"}, timeout=60) as c:
-        tree = c.get(f"https://huggingface.co/api/models/{M.MODEL_ID}/tree/{M.REVISION}?recursive=true").json()
-        for f in tree:
-            p = f["path"]
-            if f["type"] != "file" or p.startswith(("assets/", "examples/", "vllm_patch/", ".git")):
-                continue
-            r = c.head(f"{base}/resolve/{M.REVISION}/{p}")
-            if f.get("lfs"):
-                out.append({"path": p, "size": f["size"], "sha256": f["lfs"]["oid"], "url": r.headers["location"]})
-            else:
-                out.append({"path": p, "size": f["size"], "sha256": None, "url": None,
-                            "body": c.get(f"{base}/resolve/{M.REVISION}/{p}", follow_redirects=True).content})
-    return out
-
-
 def download() -> None:
-    files = signed_files()
-    small, big = [f for f in files if f["url"] is None], [f for f in files if f["url"]]
-    assert all(len(f["body"]) == f["size"] for f in small)
+    import io
+    big, small = signed_files()
     with M.vol.batch_upload(force=True) as b:
-        import io
-        for f in small:
-            b.put_file(io.BytesIO(f["body"]), f"/{M.REVISION}/{f['path']}")
+        for path, body in small.items():
+            b.put_file(io.BytesIO(body), f"/{M.REVISION}/{path}")
     print(f"{len(small)} small files uploaded; fetching {len(big)} large ones", flush=True)
     with M.download_app.run():
         print("\n".join(M.download.remote(big)))

@@ -136,3 +136,12 @@ def test_threshold_is_selected_on_documents_not_fields():
     assert select_threshold(scores, wrong) == 0.59                # field rule: 10 unsafe documents, far over 1%
     assert select_threshold_docs(ids, scores, wrong, 300) == 0.1  # document rule: none
     assert select_threshold_docs(ids[:800], scores[:800], [0] * 800, 100) is None  # 100 documents cannot support 1%
+
+
+def test_pilot_report_counts_every_read(ran):
+    from satyapan.evaluate.pilot_report import report
+    docs, recs, _ = ran[0].load("certify")
+    r = report(docs, recs)
+    n = 40 * len(SCORED_FIELDS)
+    assert sum(r["channels"]["kv_schema"].values()) == sum(r["gates"].values()) == n
+    assert r["logprobs_present"] and r["doc_type_right"] == 40
