@@ -124,6 +124,7 @@ def state_from_text(text: str | None) -> str | None:
     m = re.search(r"(?<!\d)(\d{2})(?!\d)", t)
     if m and m.group(1) in STATE_CODES:
         return m.group(1)
+    t = re.sub(r"\(\s*[A-Za-z]{2}\s*\)", " ", t)  # "Tamil Nadu (TN)": the letter code is redundant
     tl = re.sub(r"\s+", " ", re.sub(r"[^a-z ]", " ", t.lower())).strip()
     if not tl:
         return None

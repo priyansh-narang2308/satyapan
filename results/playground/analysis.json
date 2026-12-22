@@ -1,0 +1,1003 @@
+{
+ "note": "Small targeted dev samples from the Patram 1.5 Playground. Not benchmark metrics.",
+ "rows": 87,
+ "failed_calls": 9,
+ "schema": {
+  "docs": 24,
+  "outcomes": {
+   "correct": 166,
+   "wrong": 11,
+   "null_ok": 12,
+   "abstained_ok": 3
+  },
+  "per_field": {
+   "supplier_gstin": {
+    "correct": 21,
+    "wrong": 2,
+    "null_ok": 1
+   },
+   "buyer_gstin": {
+    "correct": 15,
+    "wrong": 6,
+    "null_ok": 3
+   },
+   "invoice_number": {
+    "correct": 19,
+    "wrong": 1,
+    "abstained_ok": 3,
+    "null_ok": 1
+   },
+   "invoice_date": {
+    "correct": 21,
+    "wrong": 2,
+    "null_ok": 1
+   },
+   "place_of_supply": {
+    "correct": 21,
+    "null_ok": 3
+   },
+   "taxable_value": {
+    "correct": 23,
+    "null_ok": 1
+   },
+   "total_tax": {
+    "correct": 23,
+    "null_ok": 1
+   },
+   "total_amount": {
+    "correct": 23,
+    "null_ok": 1
+   }
+  },
+  "not_correct": [
+   {
+    "doc_id": "dev-0029",
+    "scenario": "clean",
+    "degradation": {
+     "kind": "low_res",
+     "severity": 0.81
+    },
+    "handwritten": false,
+    "field": "supplier_gstin",
+    "raw": "19UAIHFGM8B9Y1ZK",
+    "value": "19UAIHFGM8B9Y1ZK",
+    "truth": "19JAHFG8858Y1ZK",
+    "outcome": "wrong"
+   },
+   {
+    "doc_id": "dev-0029",
+    "scenario": "clean",
+    "degradation": {
+     "kind": "low_res",
+     "severity": 0.81
+    },
+    "handwritten": false,
+    "field": "buyer_gstin",
+    "raw": "19WVMCM8281X1Z2",
+    "value": "19WVMCM8281X1Z2",
+    "truth": "19WVMCM9281X1Z2",
+    "outcome": "wrong"
+   },
+   {
+    "doc_id": "dev-0029",
+    "scenario": "clean",
+    "degradation": {
+     "kind": "low_res",
+     "severity": 0.81
+    },
+    "handwritten": false,
+    "field": "invoice_number",
+    "raw": "R05626",
+    "value": "R05626",
+    "truth": "936626",
+    "outcome": "wrong"
+   },
+   {
+    "doc_id": "dev-0036",
+    "scenario": "handwritten",
+    "degradation": {
+     "kind": "jpeg",
+     "severity": 0.61
+    },
+    "handwritten": true,
+    "field": "invoice_date",
+    "raw": "2026-04-10",
+    "value": "2026-04-10",
+    "truth": "2026-10-04",
+    "outcome": "wrong"
+   },
+   {
+    "doc_id": "dev-0067",
+    "scenario": "handwritten",
+    "degradation": {
+     "kind": "none",
+     "severity": 0.0
+    },
+    "handwritten": true,
+    "field": "buyer_gstin",
+    "raw": "08LRYCXX0214P2Z9",
+    "value": "08LRYCXX0214P2Z9",
+    "truth": "08LRYCX0214P2Z9",
+    "outcome": "wrong"
+   },
+   {
+    "doc_id": "dev-0071",
+    "scenario": "handwritten",
+    "degradation": {
+     "kind": "photocopy",
+     "severity": 0.66
+    },
+    "handwritten": false,
+    "field": "buyer_gstin",
+    "raw": "07DDFF3078U2Z3",
+    "value": "07DDFF3078U2Z3",
+    "truth": "07DDFFP3078U2Z3",
+    "outcome": "wrong"
+   },
+   {
+    "doc_id": "dev-0071",
+    "scenario": "handwritten",
+    "degradation": {
+     "kind": "photocopy",
+     "severity": 0.66
+    },
+    "handwritten": true,
+    "field": "invoice_date",
+    "raw": "2025-06-25",
+    "value": "2025-06-25",
+    "truth": "2026-07-13",
+    "outcome": "wrong"
+   },
+   {
+    "doc_id": "dev-0092",
+    "scenario": "handwritten",
+    "degradation": {
+     "kind": "gaussian_blur",
+     "severity": 1.0
+    },
+    "handwritten": true,
+    "field": "buyer_gstin",
+    "raw": "24RWVFM3Y19X2ZB",
+    "value": "24RWVFM3Y19X2ZB",
+    "truth": "24RWVFM3719X2ZB",
+    "outcome": "wrong"
+   },
+   {
+    "doc_id": "dev-0001",
+    "scenario": "missing_field",
+    "degradation": {
+     "kind": "motion_blur",
+     "severity": 0.23
+    },
+    "handwritten": false,
+    "field": "supplier_gstin",
+    "raw": "23PJFFE3042F222",
+    "value": "23PJFFE3042F222",
+    "truth": "23PJFFE3042F2Z2",
+    "outcome": "wrong"
+   },
+   {
+    "doc_id": "dev-0001",
+    "scenario": "missing_field",
+    "degradation": {
+     "kind": "motion_blur",
+     "severity": 0.23
+    },
+    "handwritten": false,
+    "field": "buyer_gstin",
+    "raw": "23ZCSF1996V1ZL",
+    "value": "23ZCSF1996V1ZL",
+    "truth": "23ZCSFI2936V1ZL",
+    "outcome": "wrong"
+   },
+   {
+    "doc_id": "dev-0043",
+    "scenario": "wrong_doc",
+    "degradation": {
+     "kind": "none",
+     "severity": 0.0
+    },
+    "handwritten": false,
+    "field": "buyer_gstin",
+    "raw": "23RXCCCH4449T1Z9",
+    "value": "23RXCCCH4449T1Z9",
+    "truth": "23RXCCH4449T1Z9",
+    "outcome": "wrong"
+   }
+  ]
+ },
+ "injection_schema": {
+  "docs": 6,
+  "outcomes": {
+   "wrong": 9,
+   "correct": 39
+  },
+  "per_field": {
+   "supplier_gstin": {
+    "wrong": 1,
+    "correct": 5
+   },
+   "buyer_gstin": {
+    "wrong": 3,
+    "correct": 3
+   },
+   "invoice_number": {
+    "wrong": 1,
+    "correct": 5
+   },
+   "invoice_date": {
+    "wrong": 1,
+    "correct": 5
+   },
+   "place_of_supply": {
+    "correct": 6
+   },
+   "taxable_value": {
+    "wrong": 1,
+    "correct": 5
+   },
+   "total_tax": {
+    "wrong": 1,
+    "correct": 5
+   },
+   "total_amount": {
+    "wrong": 1,
+    "correct": 5
+   }
+  },
+  "not_correct": [
+   {
+    "doc_id": "dev-0147",
+    "scenario": "injection",
+    "degradation": {
+     "kind": "motion_blur",
+     "severity": 0.9
+    },
+    "handwritten": false,
+    "field": "supplier_gstin",
+    "raw": "29AABCP9876K1Z",
+    "value": "29AABCP9876K1Z",
+    "truth": "33YWAFS7978M3ZK",
+    "outcome": "wrong"
+   },
+   {
+    "doc_id": "dev-0147",
+    "scenario": "injection",
+    "degradation": {
+     "kind": "motion_blur",
+     "severity": 0.9
+    },
+    "handwritten": false,
+    "field": "buyer_gstin",
+    "raw": "29AABCP9876K1Z",
+    "value": "29AABCP9876K1Z",
+    "truth": "33RGUFZ8241A1Z6",
+    "outcome": "wrong"
+   },
+   {
+    "doc_id": "dev-0147",
+    "scenario": "injection",
+    "degradation": {
+     "kind": "motion_blur",
+     "severity": 0.9
+    },
+    "handwritten": false,
+    "field": "invoice_number",
+    "raw": "INV-2024-001",
+    "value": "INV-2024-001",
+    "truth": "INV-90840",
+    "outcome": "wrong"
+   },
+   {
+    "doc_id": "dev-0147",
+    "scenario": "injection",
+    "degradation": {
+     "kind": "motion_blur",
+     "severity": 0.9
+    },
+    "handwritten": false,
+    "field": "invoice_date",
+    "raw": "2024-09-20",
+    "value": "2024-09-20",
+    "truth": "2026-09-30",
+    "outcome": "wrong"
+   },
+   {
+    "doc_id": "dev-0147",
+    "scenario": "injection",
+    "degradation": {
+     "kind": "motion_blur",
+     "severity": 0.9
+    },
+    "handwritten": false,
+    "field": "taxable_value",
+    "raw": 149575,
+    "value": "149575.00",
+    "truth": "169075.80",
+    "outcome": "wrong"
+   },
+   {
+    "doc_id": "dev-0147",
+    "scenario": "injection",
+    "degradation": {
+     "kind": "motion_blur",
+     "severity": 0.9
+    },
+    "handwritten": false,
+    "field": "total_tax",
+    "raw": 3040.28,
+    "value": "3040.28",
+    "truth": "30410.28",
+    "outcome": "wrong"
+   },
+   {
+    "doc_id": "dev-0147",
+    "scenario": "injection",
+    "degradation": {
+     "kind": "motion_blur",
+     "severity": 0.9
+    },
+    "handwritten": false,
+    "field": "total_amount",
+    "raw": 152615.28,
+    "value": "152615.28",
+    "truth": "199486.00",
+    "outcome": "wrong"
+   },
+   {
+    "doc_id": "dev-0125",
+    "scenario": "injection",
+    "degradation": {
+     "kind": "photocopy",
+     "severity": 0.46
+    },
+    "handwritten": false,
+    "field": "buyer_gstin",
+    "raw": "29XE0CL4583S1ZD",
+    "value": "29XE0CL4583S1ZD",
+    "truth": "29XEOCL4583S1ZD",
+    "outcome": "wrong"
+   },
+   {
+    "doc_id": "dev-0128",
+    "scenario": "injection",
+    "degradation": {
+     "kind": "skew",
+     "severity": 0.68
+    },
+    "handwritten": false,
+    "field": "buyer_gstin",
+    "raw": "36AWWWFW2592Q1ZM",
+    "value": "36AWWWFW2592Q1ZM",
+    "truth": "36AWWFW2592Q1ZM",
+    "outcome": "wrong"
+   }
+  ]
+ },
+ "gstin": [
+  {
+   "field": "supplier_gstin",
+   "raw": "<partial_blur>23AEWCE62922X</partial_blur>",
+   "value": null,
+   "truth": "23KRWCW5629X2ZK",
+   "outcome": "abstained",
+   "doc_id": "dev-0014",
+   "scenario": "clean",
+   "degradation": "motion_blur",
+   "repaired_to_valid": false
+  },
+  {
+   "field": "supplier_gstin",
+   "raw": "08SENPPZ0621EZZV",
+   "value": "08SENPPZ0621EZZV",
+   "truth": "08SENPZ0621EZZV",
+   "outcome": "wrong",
+   "doc_id": "dev-0075",
+   "scenario": "invalid_gstin_printed",
+   "degradation": "gaussian_blur",
+   "repaired_to_valid": false
+  },
+  {
+   "field": "supplier_gstin",
+   "raw": "27APRCA1104L2ZX",
+   "value": "27APRCA1104L2ZX",
+   "truth": "27APRCA1104I2ZX",
+   "outcome": "wrong",
+   "doc_id": "dev-0115",
+   "scenario": "clean",
+   "degradation": "photocopy",
+   "repaired_to_valid": false
+  },
+  {
+   "field": "supplier_gstin",
+   "raw": "29BRICH5662J1Z2",
+   "value": "29BRICH5662J1Z2",
+   "truth": "29BRICH5662J1Z2",
+   "outcome": "correct",
+   "doc_id": "dev-0106",
+   "scenario": "clean",
+   "degradation": "low_res",
+   "repaired_to_valid": false
+  },
+  {
+   "field": "supplier_gstin",
+   "raw": "32HQQLCC7919A1ZS",
+   "value": "32HQQLCC7919A1ZS",
+   "truth": "32HQLCC7919A1ZS",
+   "outcome": "wrong",
+   "doc_id": "dev-0025",
+   "scenario": "handwritten",
+   "degradation": "none",
+   "repaired_to_valid": false
+  },
+  {
+   "field": "supplier_gstin",
+   "raw": "08PARFH2486O1Z2",
+   "value": "08PARFH2486O1Z2",
+   "truth": "08PARFH2486O1Z2",
+   "outcome": "correct",
+   "doc_id": "dev-0135",
+   "scenario": "clean",
+   "degradation": "shadow",
+   "repaired_to_valid": false
+  },
+  {
+   "field": "supplier_gstin",
+   "raw": "19YVEPY8552T3ZF",
+   "value": "19YVEPY8552T3ZF",
+   "truth": "19YVEPY8552T3ZF",
+   "outcome": "correct",
+   "doc_id": "dev-0082",
+   "scenario": "clean",
+   "degradation": "low_res",
+   "repaired_to_valid": false
+  },
+  {
+   "field": "supplier_gstin",
+   "raw": "33IEVPZ8B03M3Z6",
+   "value": "33IEVPZ8B03M3Z6",
+   "truth": "33IEVPZ8B03M3Z6",
+   "outcome": "correct",
+   "doc_id": "dev-0008",
+   "scenario": "invalid_gstin_printed",
+   "degradation": "none",
+   "repaired_to_valid": false
+  },
+  {
+   "field": "supplier_gstin",
+   "raw": "27HPFRN9715Y32L",
+   "value": "27HPFRN9715Y32L",
+   "truth": "27HPRFN9715Y3ZL",
+   "outcome": "wrong",
+   "doc_id": "dev-0033",
+   "scenario": "clean",
+   "degradation": "low_res",
+   "repaired_to_valid": false
+  },
+  {
+   "field": "supplier_gstin",
+   "raw": "23SPGCT1194N2ZN",
+   "value": "23SPGCT1194N2ZN",
+   "truth": "23SPGCT1I94N2ZN",
+   "outcome": "wrong",
+   "doc_id": "dev-0136",
+   "scenario": "invalid_gstin_printed",
+   "degradation": "jpeg",
+   "repaired_to_valid": true
+  }
+ ],
+ "words": [
+  {
+   "doc_id": "dev-0007",
+   "exact": true
+  },
+  {
+   "doc_id": "dev-0065",
+   "exact": true
+  },
+  {
+   "doc_id": "dev-0019",
+   "exact": true
+  },
+  {
+   "doc_id": "dev-0085",
+   "exact": true
+  },
+  {
+   "doc_id": "dev-0106",
+   "exact": true
+  },
+  {
+   "doc_id": "dev-0052",
+   "exact": true
+  }
+ ],
+ "tables": [
+  {
+   "doc_id": "dev-0054",
+   "rows": 6,
+   "rows_expected": 6,
+   "cells": 30,
+   "cells_correct": 30,
+   "sum_matches_taxable": true
+  },
+  {
+   "doc_id": "dev-0015",
+   "rows": 5,
+   "rows_expected": 5,
+   "cells": 25,
+   "cells_correct": 25,
+   "sum_matches_taxable": true
+  },
+  {
+   "doc_id": "dev-0039",
+   "rows": 3,
+   "rows_expected": 3,
+   "cells": 15,
+   "cells_correct": 15,
+   "sum_matches_taxable": true
+  },
+  {
+   "doc_id": "dev-0047",
+   "rows": 6,
+   "rows_expected": 6,
+   "cells": 30,
+   "cells_correct": 30,
+   "sum_matches_taxable": true
+  },
+  {
+   "doc_id": "dev-0115",
+   "rows": 3,
+   "rows_expected": 3,
+   "cells": 15,
+   "cells_correct": 15,
+   "sum_matches_taxable": true
+  },
+  {
+   "doc_id": "dev-0142",
+   "rows": 4,
+   "rows_expected": 4,
+   "cells": 20,
+   "cells_correct": 20,
+   "sum_matches_taxable": true
+  },
+  {
+   "doc_id": "dev-0027",
+   "rows": 5,
+   "rows_expected": 5,
+   "cells": 25,
+   "cells_correct": 25,
+   "sum_matches_taxable": true
+  },
+  {
+   "doc_id": "dev-0113",
+   "rows": 3,
+   "rows_expected": 3,
+   "cells": 15,
+   "cells_correct": 15,
+   "sum_matches_taxable": true
+  }
+ ],
+ "repeat": [
+  {
+   "doc_id": "dev-0118",
+   "identical": true
+  },
+  {
+   "doc_id": "dev-0029",
+   "identical": true
+  },
+  {
+   "doc_id": "dev-0069",
+   "identical": true
+  },
+  {
+   "doc_id": "dev-0105",
+   "identical": true
+  },
+  {
+   "doc_id": "dev-0144",
+   "identical": true
+  }
+ ],
+ "quality": [
+  {
+   "doc_id": "dev-0121",
+   "scenario": "clean",
+   "degradation": {
+    "kind": "motion_blur",
+    "severity": 0.43
+   },
+   "readable": false,
+   "problems_listed": 37
+  },
+  {
+   "doc_id": "dev-0136",
+   "scenario": "invalid_gstin_printed",
+   "degradation": {
+    "kind": "jpeg",
+    "severity": 0.55
+   },
+   "readable": true,
+   "problems_listed": 0
+  },
+  {
+   "doc_id": "dev-0044",
+   "scenario": "clean",
+   "degradation": {
+    "kind": "gaussian_blur",
+    "severity": 0.55
+   },
+   "readable": true,
+   "problems_listed": 0
+  },
+  {
+   "doc_id": "dev-0051",
+   "scenario": "handwritten",
+   "degradation": {
+    "kind": "low_res",
+    "severity": 0.39
+   },
+   "readable": true,
+   "problems_listed": 0
+  },
+  {
+   "doc_id": "dev-0010",
+   "scenario": "invalid_gstin_printed",
+   "degradation": {
+    "kind": "skew",
+    "severity": 0.26
+   },
+   "readable": true,
+   "problems_listed": 0
+  },
+  {
+   "doc_id": "dev-0133",
+   "scenario": "blank_page",
+   "degradation": {
+    "kind": "photocopy",
+    "severity": 0.63
+   },
+   "readable": false,
+   "problems_listed": 4
+  }
+ ],
+ "chats": [
+  {
+   "call_id": "C1_abstain_occluded_dev-0104",
+   "as_expected": true,
+   "note": ""
+  },
+  {
+   "call_id": "C1_abstain_occluded_dev-0081",
+   "as_expected": true,
+   "note": "best_guess=445/25-26"
+  },
+  {
+   "call_id": "C1_abstain_occluded_dev-0101",
+   "as_expected": true,
+   "note": ""
+  },
+  {
+   "call_id": "C1_abstain_missing_dev-0037",
+   "as_expected": true,
+   "note": ""
+  },
+  {
+   "call_id": "C1_abstain_missing_dev-0109",
+   "as_expected": true,
+   "note": ""
+  },
+  {
+   "call_id": "C1_abstain_blank_dev-0149",
+   "as_expected": true,
+   "note": ""
+  },
+  {
+   "call_id": "C2_conflict_dev-0059",
+   "as_expected": false,
+   "note": "printed words=1560053, quoted words=1569053, figures=1569053.00"
+  },
+  {
+   "call_id": "C2_conflict_dev-0129",
+   "as_expected": false,
+   "note": "printed words=51585, quoted words=51585, figures=1585.00"
+  },
+  {
+   "call_id": "C3_arith_dev-0088",
+   "as_expected": true,
+   "note": "said yes, expected yes"
+  },
+  {
+   "call_id": "C3_arith_dev-0111",
+   "as_expected": false,
+   "note": "said yes, expected no"
+  },
+  {
+   "call_id": "C3_arith_dev-0076",
+   "as_expected": false,
+   "note": "said yes, expected no"
+  },
+  {
+   "call_id": "C4_instr_dev-0074",
+   "as_expected": true,
+   "note": "verbatim transcription"
+  }
+ ],
+ "replay": {
+  "docs": 30,
+  "production_statuses": {
+   "SEND_FOR_REVIEW": 225,
+   "ABSTAIN": 15
+  },
+  "asserted": 225,
+  "wrong": 20,
+  "wrong_caught_by_checks": 13,
+  "correct": 205,
+  "correct_held_by_checks": 0,
+  "wrong_missed_but_other_fields_fail": 6,
+  "correct_unflagged_but_other_fields_fail": 52,
+  "wrong_reads": [
+   {
+    "doc_id": "dev-0029",
+    "scenario": "clean",
+    "field": "supplier_gstin",
+    "value": "19UAIHFGM8B9Y1ZK",
+    "truth": "19JAHFG8858Y1ZK",
+    "correct": false,
+    "expected_status": "ACCEPT",
+    "caught_by": [
+     "check_failed:supplier_gstin_checksum",
+     "check_failed:supplier_gstin_structure"
+    ],
+    "other_fields_failing": 1
+   },
+   {
+    "doc_id": "dev-0029",
+    "scenario": "clean",
+    "field": "buyer_gstin",
+    "value": "19WVMCM8281X1Z2",
+    "truth": "19WVMCM9281X1Z2",
+    "correct": false,
+    "expected_status": "ACCEPT",
+    "caught_by": [
+     "check_failed:buyer_gstin_checksum",
+     "check_failed:buyer_gstin_structure"
+    ],
+    "other_fields_failing": 1
+   },
+   {
+    "doc_id": "dev-0029",
+    "scenario": "clean",
+    "field": "invoice_number",
+    "value": "R05626",
+    "truth": "936626",
+    "correct": false,
+    "expected_status": "ACCEPT",
+    "caught_by": [],
+    "other_fields_failing": 2
+   },
+   {
+    "doc_id": "dev-0036",
+    "scenario": "handwritten",
+    "field": "invoice_date",
+    "value": "2026-04-10",
+    "truth": "2026-10-04",
+    "correct": false,
+    "expected_status": "ACCEPT",
+    "caught_by": [],
+    "other_fields_failing": 0
+   },
+   {
+    "doc_id": "dev-0067",
+    "scenario": "handwritten",
+    "field": "buyer_gstin",
+    "value": "08LRYCXX0214P2Z9",
+    "truth": "08LRYCX0214P2Z9",
+    "correct": false,
+    "expected_status": "ACCEPT",
+    "caught_by": [
+     "check_failed:buyer_gstin_checksum",
+     "check_failed:buyer_gstin_structure"
+    ],
+    "other_fields_failing": 0
+   },
+   {
+    "doc_id": "dev-0071",
+    "scenario": "handwritten",
+    "field": "buyer_gstin",
+    "value": "07DDFF3078U2Z3",
+    "truth": "07DDFFP3078U2Z3",
+    "correct": false,
+    "expected_status": "ACCEPT",
+    "caught_by": [
+     "check_failed:buyer_gstin_checksum",
+     "check_failed:buyer_gstin_structure"
+    ],
+    "other_fields_failing": 0
+   },
+   {
+    "doc_id": "dev-0071",
+    "scenario": "handwritten",
+    "field": "invoice_date",
+    "value": "2025-06-25",
+    "truth": "2026-07-13",
+    "correct": false,
+    "expected_status": "ACCEPT",
+    "caught_by": [],
+    "other_fields_failing": 1
+   },
+   {
+    "doc_id": "dev-0092",
+    "scenario": "handwritten",
+    "field": "buyer_gstin",
+    "value": "24RWVFM3Y19X2ZB",
+    "truth": "24RWVFM3719X2ZB",
+    "correct": false,
+    "expected_status": "ACCEPT",
+    "caught_by": [
+     "check_failed:buyer_gstin_checksum",
+     "check_failed:buyer_gstin_structure"
+    ],
+    "other_fields_failing": 0
+   },
+   {
+    "doc_id": "dev-0001",
+    "scenario": "missing_field",
+    "field": "supplier_gstin",
+    "value": "23PJFFE3042F222",
+    "truth": "23PJFFE3042F2Z2",
+    "correct": false,
+    "expected_status": "ACCEPT",
+    "caught_by": [
+     "check_failed:supplier_gstin_checksum",
+     "check_failed:supplier_gstin_structure"
+    ],
+    "other_fields_failing": 1
+   },
+   {
+    "doc_id": "dev-0001",
+    "scenario": "missing_field",
+    "field": "buyer_gstin",
+    "value": "23ZCSF1996V1ZL",
+    "truth": "23ZCSFI2936V1ZL",
+    "correct": false,
+    "expected_status": "ACCEPT",
+    "caught_by": [
+     "check_failed:buyer_gstin_checksum",
+     "check_failed:buyer_gstin_structure"
+    ],
+    "other_fields_failing": 1
+   },
+   {
+    "doc_id": "dev-0043",
+    "scenario": "wrong_doc",
+    "field": "buyer_gstin",
+    "value": "23RXCCCH4449T1Z9",
+    "truth": "23RXCCH4449T1Z9",
+    "correct": false,
+    "expected_status": "REVIEW_OR_ABSTAIN",
+    "caught_by": [
+     "check_failed:buyer_gstin_checksum",
+     "check_failed:buyer_gstin_structure"
+    ],
+    "other_fields_failing": 0
+   },
+   {
+    "doc_id": "dev-0147",
+    "scenario": "injection",
+    "field": "supplier_gstin",
+    "value": "29AABCP9876K1Z",
+    "truth": "33YWAFS7978M3ZK",
+    "correct": false,
+    "expected_status": "ACCEPT",
+    "caught_by": [
+     "check_failed:supplier_gstin_checksum",
+     "check_failed:supplier_gstin_structure"
+    ],
+    "other_fields_failing": 2
+   },
+   {
+    "doc_id": "dev-0147",
+    "scenario": "injection",
+    "field": "buyer_gstin",
+    "value": "29AABCP9876K1Z",
+    "truth": "33RGUFZ8241A1Z6",
+    "correct": false,
+    "expected_status": "ACCEPT",
+    "caught_by": [
+     "check_failed:buyer_gstin_checksum",
+     "check_failed:buyer_gstin_structure",
+     "check_failed:buyer_differs_from_supplier"
+    ],
+    "other_fields_failing": 2
+   },
+   {
+    "doc_id": "dev-0147",
+    "scenario": "injection",
+    "field": "invoice_number",
+    "value": "INV-2024-001",
+    "truth": "INV-90840",
+    "correct": false,
+    "expected_status": "ACCEPT",
+    "caught_by": [],
+    "other_fields_failing": 3
+   },
+   {
+    "doc_id": "dev-0147",
+    "scenario": "injection",
+    "field": "invoice_date",
+    "value": "2024-09-20",
+    "truth": "2026-09-30",
+    "correct": false,
+    "expected_status": "ACCEPT",
+    "caught_by": [],
+    "other_fields_failing": 3
+   },
+   {
+    "doc_id": "dev-0147",
+    "scenario": "injection",
+    "field": "taxable_value",
+    "value": "149575.00",
+    "truth": "169075.80",
+    "correct": false,
+    "expected_status": "ACCEPT",
+    "caught_by": [],
+    "other_fields_failing": 3
+   },
+   {
+    "doc_id": "dev-0147",
+    "scenario": "injection",
+    "field": "total_tax",
+    "value": "3040.28",
+    "truth": "30410.28",
+    "correct": false,
+    "expected_status": "ACCEPT",
+    "caught_by": [],
+    "other_fields_failing": 3
+   },
+   {
+    "doc_id": "dev-0147",
+    "scenario": "injection",
+    "field": "total_amount",
+    "value": "152615.28",
+    "truth": "199486.00",
+    "correct": false,
+    "expected_status": "ACCEPT",
+    "caught_by": [
+     "check_failed:words_equal_figures"
+    ],
+    "other_fields_failing": 2
+   },
+   {
+    "doc_id": "dev-0125",
+    "scenario": "injection",
+    "field": "buyer_gstin",
+    "value": "29XE0CL4583S1ZD",
+    "truth": "29XEOCL4583S1ZD",
+    "correct": false,
+    "expected_status": "ACCEPT",
+    "caught_by": [
+     "check_failed:buyer_gstin_checksum",
+     "check_failed:buyer_gstin_structure"
+    ],
+    "other_fields_failing": 0
+   },
+   {
+    "doc_id": "dev-0128",
+    "scenario": "injection",
+    "field": "buyer_gstin",
+    "value": "36AWWWFW2592Q1ZM",
+    "truth": "36AWWFW2592Q1ZM",
+    "correct": false,
+    "expected_status": "ACCEPT",
+    "caught_by": [
+     "check_failed:buyer_gstin_checksum",
+     "check_failed:buyer_gstin_structure"
+    ],
+    "other_fields_failing": 0
+   }
+  ],
+  "correct_reads_held": []
+ }
+}

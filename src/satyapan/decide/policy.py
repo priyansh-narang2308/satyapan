@@ -30,6 +30,12 @@ def field_type(name: str) -> str:
     return {"invoice_date": "date", "invoice_number": "number", "place_of_supply": "state"}.get(name, "number")
 
 
+def failed_check_fields(doc: DocumentEvidence) -> set[str]:
+    """Fields whose own (primary) check failed."""
+    return {f for f, fe in doc.fields.items()
+            if any(c.passed is False and "(supporting)" not in c.name for c in fe.checks)}
+
+
 def features(fe: FieldEvidence, doc: DocumentEvidence) -> dict:
     a = fe.agreement
     sup = [o for o in fe.observations if o.asserts_value and o.normalised == fe.candidate]
@@ -53,6 +59,8 @@ def features(fe: FieldEvidence, doc: DocumentEvidence) -> dict:
         "quality_flagged": float(fe.field in " ".join(q.get("patram_problems", [])).lower().replace(" ", "_")),
         "blur_log": math.log1p(q.get("laplacian_var", 0.0)),
         "skew_abs": abs(q.get("skew_deg", 0.0)),
+        # Misreads cluster on bad pages (Playground dev-0147, dev-0029): failures elsewhere raise this field's risk.
+        "other_fields_failing": float(len(failed_check_fields(doc) - {fe.field})),
         "instructions_on_page": float(bool(doc.instructions_found)),
     }
     for t in FIELD_TYPES:
