@@ -14,7 +14,7 @@ At a fixed budget for unsafe automation, how much invoice data-entry work can Sa
 | `test_heldout` | Synthetic GST, **T5–T6 (unseen layouts)** | 250 | Transfer to unseen templates | Once, after freeze |
 | `stress` | Adversarial scenarios only, T1–T6, 85% degraded | 140 | Failure analysis by category | Once, after freeze |
 | `cord_test` | CORD v2 test (CC-BY-4.0, real receipts) | 100 | Public extraction benchmark (total, subtotal, tax) | Once, after freeze |
-| `dude_val` | DUDE val subset incl. unanswerable (CC-BY-4.0) | 300 Q | Public abstention benchmark (generic layer) | Once, after freeze |
+| `dude_val` | DUDE val subset incl. unanswerable (CC-BY-4.0) | 300 Q | Public abstention benchmark (generic layer) | *Dropped 22 Dec before any read; not evaluated* |
 
 Generation is stratified: every split has exact quotas per scenario and per degradation kind. Seeds are disjoint. Images are sha256-hashed into `data/manifests/<split>.jsonl` at generation. Ground truth and the expected status per field are written by the generator before any model call, and every scenario's expectations are unit-tested (`tests/test_generator.py`).
 

@@ -1,43 +1,100 @@
-# Satyapan — zero silent errors for Patram 1.5 document reading
+# Satyapan: zero silent errors on GST invoices
 
-**Track 3, "Zero silent errors"** (Patram Innovision Hackathon by BharatGen).
+Satyapan (सत्यापन, "verification") reads GST invoices with [Patram 1.5](https://huggingface.co/bharatgenai/Patram1.5-7B).
+It reads every field more than once, checks the values against each other, and shows a person the ones it can't back up.
 
-> **Status (22 Dec):** validators, synthetic data generator, evidence graph, decision policy and evaluation runner are
-> implemented and unit-tested. The open weights of Patram 1.5 have
-> read a 20-document pilot of the development set. That pilot is for finding problems. **There is no coverage, risk or
-> certification result yet.** See [docs/AUDIT.md](docs/AUDIT.md) for
-> per-module status.
+Built for the Patram Innovision Hackathon by BharatGen, Track 3, "Zero silent errors".
 
-Satyapan reads GST tax invoices with **Patram 1.5**. Every field comes back as
-`ACCEPT`, `SEND_FOR_REVIEW` or `ABSTAIN`, together with its evidence. The accept threshold is selected on a
-calibration split, frozen, and certified once on a separate split with a document-level statistical bound.
-Transfer is then checked on layouts the system never saw.
+![A synthetic GST invoice from the pilot. Two of Patram's three reads turned the letter O in the buyer's GSTIN into a zero.](app/static/site/invoice.webp)
 
-- Write-up (draft, two pages): [docs/WRITEUP.md](docs/WRITEUP.md) · [PDF](docs/WRITEUP.pdf)
-- Research and decision: [docs/RESEARCH.md](docs/RESEARCH.md) · [docs/TRACK_COMPARISON.md](docs/TRACK_COMPARISON.md) · [docs/DECISION.md](docs/DECISION.md)
-- Design: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · Evaluation protocol (locked before model runs): [docs/EVALUATION_PROTOCOL.md](docs/EVALUATION_PROTOCOL.md) · Plan: [docs/PLAN.md](docs/PLAN.md)
+On this invoice, two of Patram's three reads turned the letter O in the buyer's GSTIN into a zero, so a majority vote picks
+the wrong one. The GSTIN's check digit fails for the zero and passes for the O. Satyapan suggests the O and asks a person.
+The figures also say ₹76,700 while the words say twenty six thousand seven hundred. Only a person can settle that.
 
-## Review app
+## Status
+
+**Calibration is running. There is no coverage, risk or certification result yet,** and until there is, the system accepts
+nothing automatically. What exists today is a pilot on 20 synthetic development invoices (160 fields):
+
+| System | Fields let through | Unsafe | Invoices affected |
+|---|---:|---:|---:|
+| Raw Patram | 157 | 22 | 11 |
+| Patram, respecting its own "I don't know" | 152 | 18 | 11 |
+| Two reads agree | 135 | 8 | 7 |
+| Satyapan's checks, before the risk model | 124 | 0 | 0 |
+
+This shows how the system behaves. It is not an accuracy claim: the sample is small, and two rules were improved after
+seeing these invoices. Known failures are in the [write-up](docs/WRITEUP.md), and per-module status is in the
+[audit](docs/AUDIT.md).
+
+## Try it
+
+Needs Python 3.12 and [uv](https://docs.astral.sh/uv/). No GPU and no model download.
+
 ```bash
+uv venv .venv --python 3.12
+uv pip install --python .venv/bin/python -r requirements.txt
 PYTHONPATH=src:. .venv/bin/python -m uvicorn app.server:app --port 8321
 ```
-Open http://localhost:8321 for the introduction and http://localhost:8321/review for the review desk. The desk shows stored Patram reads, the checks behind each field, and records a person's
-decision. It does not call the model, so it needs no GPU and cannot read a new upload. Test sets stay hidden until evaluated.
 
-## Quick start (development)
+Open http://localhost:8321 for the introduction and http://localhost:8321/review for the review desk. The desk shows the
+stored Patram reads of the 20 pilot invoices. It does not call the model, so it can't read a new upload.
+
+## Reproduce the numbers
+
+Every raw Patram answer is stored in `results/`, so nothing here needs a GPU.
+
 ```bash
-uv venv .venv --python 3.12 && uv pip install --python .venv/bin/python -r requirements.txt
-.venv/bin/python -m playwright install chromium
-PYTHONPATH=src .venv/bin/python -m pytest -q
+.venv/bin/python -m playwright install chromium                          # the layout tests need a browser
+PYTHONPATH=src:. .venv/bin/python -m pytest -q tests                     # all tests
+PYTHONPATH=src .venv/bin/python scripts/build_site_data.py               # recompute the pilot table from stored reads
+PYTHONPATH=src .venv/bin/python -m satyapan.playground.analyse           # rescore the Playground sample
+```
+
+`bash scripts/run_evaluation.sh` runs the full evaluation from stored evidence. It stops with a message until the
+calibration evidence is added.
+
+To read invoices with the model you need a GPU setup with room for about 16 GB of weights, and access to them on Hugging
+Face. We use Kaggle's free 2x T4: see [scripts/kaggle_run.py](scripts/kaggle_run.py) and
+[serving/patram_server.py](serving/patram_server.py).
+
+## How it works
+
+1. Patram reads the whole invoice, then each field on its own. Fields still in doubt get a third, enlarged read.
+2. Ordinary code checks what an invoice says twice: GSTIN check digit, line items, tax plus taxable value, words against figures.
+3. Any failed check, disagreement or "I don't know" sends the field to a person.
+4. For the rest, a small logistic model estimates the risk of error. Only fields below a frozen threshold are accepted.
+
+The threshold is chosen on 300 calibration invoices, then tested once on 400 others, counting invoices with any wrongly
+accepted field. The protocol was fixed before any calibration data existed, and later changes are logged.
+
+| Read more | |
+|---|---|
+| [Write-up](docs/WRITEUP.md) ([PDF](docs/WRITEUP.pdf)) | Problem, approach, results so far, failures |
+| [Evaluation protocol](docs/EVALUATION_PROTOCOL.md) | Splits, statistics and success criteria |
+| [Experiment log](docs/EXPERIMENTS.md) | Every run, bug and protocol change |
+| [Architecture](docs/ARCHITECTURE.md) | Modules, hard gates and security |
+| [Research](docs/RESEARCH.md), [decision](docs/DECISION.md) | Notes from the first day, kept as written apart from marked updates |
+
+## Data
+
+All invoices are synthetic. No real Aadhaar, PAN, bank or medical records are used. The repository holds every split's
+answers and image hashes, and the images of the 20 pilot invoices. To generate a small sample set:
+
+```bash
 PYTHONPATH=src .venv/bin/python -m satyapan.datagen.build --split sample
 ```
-All data is synthetic, or public under CC-BY-4.0. No real Aadhaar, PAN, bank or medical records are used.
 
-## Public benchmark data
-Receipts come from [CORD v2](https://huggingface.co/datasets/naver-clova-ix/cord-v2) by NAVER CLOVA (Park et al., 2019),
-[CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/). `data/manifests/cord_test.jsonl` holds three of its labels per
-receipt, converted to our format. The images are not in this repository. Rebuild them (about 240 MB):
+Handwriting uses macOS fonts, so those images differ on other systems.
+
+A benchmark on real receipts is built but not yet run. It uses [CORD v2](https://huggingface.co/datasets/naver-clova-ix/cord-v2)
+by NAVER CLOVA (Park et al., 2019), [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/). Its images are not in this
+repository. Rebuild them (about 240 MB) with:
 
 ```bash
 uv run --no-project --with pyarrow python scripts/build_cord.py test
 ```
+
+## Licence
+
+[Apache-2.0](LICENSE). Third-party fonts, code and labels are listed in [NOTICE](NOTICE).

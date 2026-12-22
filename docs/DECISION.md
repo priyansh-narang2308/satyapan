@@ -1,11 +1,13 @@
-# 6. Final Track and Product Decision
+# Track and product decision, 21 Dec 2026
+
+> Written before Patram had been run. Updates are marked.
 
 ## Decision
 **Track 3, "Zero silent errors". Product: Satyapan (सत्यापन, "verification"), a risk-controlled document
 reader that returns every field as `ACCEPT`, `SEND_FOR_REVIEW` or `ABSTAIN`, with evidence.**
 
 - **Primary domain:** GST tax invoices, read for input-tax-credit (ITC) bookkeeping by MSME accountants and CA firms.
-- **Generic layer:** the same trust machinery is applied to arbitrary document questions. It is evaluated on DUDE (unanswerables) and CORD (receipts). Judges' unseen documents therefore get the generic signals even when no domain rule applies.
+- **Generic layer:** the same trust machinery is applied to arbitrary document questions. *Update 22 Dec: not built. DUDE was dropped; CORD receipts have their own checks and have not been read yet.*
 
 ## The technical innovation we own
 **Redundancy-fused selective extraction with a statistically bounded accepted-error rate.**
@@ -25,8 +27,6 @@ reader that returns every field as `ACCEPT`, `SEND_FOR_REVIEW` or `ABSTAIN`, wit
 3. Patram's own **abstention output** (`I don't know: <reason>. Best guess <x>`) is parsed into a reason category and a best guess. A best guess that independent redundancy confirms is *recovered* rather than discarded. This is our answer to the rubric's "clever ways around the model's limits".
 4. Every signal is turned into a feature vector per field. A small calibrated model (logistic regression; the rubric rewards explainability, not size) estimates P(wrong).
 5. The accept threshold is **selected** on a calibration split (`calib`), frozen, and then **certified once** on an independent 400-document `certify` split. The certified quantity is the document-level unsafe-automation rate, with a one-sided 95% Clopper–Pearson bound; 1% is claimed only if the bound supports it. Transfer is then measured on unseen layouts and adversarial documents (protocol v2).
-
-Why this beats the alternatives: Track 3's winning sentence is *"most answers accepted, very few wrong ones among them, and the trade-off shown clearly"*. A risk–coverage curve with a guarantee is that sentence, measured.
 
 ## Why not the others
 - **T1**: the no-code surface caps differentiation. It also depends on credits and Playground terms.
@@ -49,9 +49,11 @@ Why this beats the alternatives: Track 3's winning sentence is *"most answers ac
 ## Decision log
 | Date | Decision | Reason |
 |---|---|---|
-| 21 Dec | Track 3 / Satyapan | Rubric-weighted score 87 vs 76/74/67 (TRACK_COMPARISON.md) |
+| 21 Dec | Track 3 / Satyapan | Abstention and targeted reads are the core mechanism; exact ground truth is available |
 | 21 Dec | Modal (Transformers, L4/A10G) as primary inference, Kaggle as fallback; vLLM patch optional | Mac has 16 GB; HF Jobs unavailable; Modal authenticated |
 | 21 Dec | Logistic regression + Clopper–Pearson threshold, not an LLM judge | Explainable, cheap, statistically defensible, reproducible |
 | 21 Dec | Exclude FUNSD/SROIE/ChartQA | Licence ambiguity or GPL; not needed |
+| 22 Dec | DUDE and the generic question layer dropped | Time goes to calibration and certification on invoices |
+| 22 Dec | Kaggle 2x T4 used for all reads | Modal needs a payment method |
 | 21 Dec (v2) | Protocol v2: separate `certify` split, document-level certification, clustered field-level intervals | v1 stated its guarantee on the same data used to choose τ (invalid) |
 | 21 Dec (v2) | Best guesses are never promoted to ACCEPT, even when several reads agree | Directive; agreeing best guesses are not independent evidence |

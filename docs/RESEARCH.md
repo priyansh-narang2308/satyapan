@@ -1,4 +1,6 @@
-# Research Report — Patram Innovision Hackathon
+# Research notes, 21 Dec 2026
+
+> Written on the first day, before Patram had been run. Updates are marked. Results are in the write-up and experiment log.
 
 Compiled 21 Dec 2026. Every statement below is tagged with its source. **[verified]** = read directly
 from the source during this session. **[pending]** = could not be inspected yet (blocked) and must be
@@ -40,16 +42,12 @@ confirmed before we rely on it.
 - T3: *"Most answers accepted, very few wrong ones among them, and the trade-off between the two shown clearly."*
 - T4: *"A real, specific problem solved, proven with numbers, at a cost users could pay."* User feedback adds weight.
 
-### 1.5 Competitive read
-- The field is broad: 165 teams, many of them single-person, and the event is explicitly beginner-friendly. Most teams will build T1 Playground flows or a T2 RAG over PDFs, which is the path of least resistance.
-- Few teams will produce a **statistically controlled** evaluation with held-out templates, degradation sweeps and reproducible cached runs. That gap is our opportunity. Half the rubric (Evaluation and Results) rewards exactly this.
-
 ---
 
 ## 2. Patram 1.5 Technical Deep Dive
 
 ### 2.1 Repository facts [verified via HF API, revision `02bef1fe7f87ee19288aacca852a7314567e3d96`, last modified 2026-11-26]
-- The repository is **gated** with auto-approval ("Access is granted straight away") after a form that asks for name, organisation, country, role and intended use. **Our HF account `priyansh2308` is not yet approved.** README.md is readable, but every other file returns HTTP 403. **Blocker:** the user must submit the access form.
+- The repository is **gated** with auto-approval ("Access is granted straight away") after a form that asks for name, organisation, country, role and intended use. *Update 22 Dec: access was granted and the code was read before use.*
 - Files present: `configuration_patram15.py`, `modeling_patram15.py`, `processing_patram15.py`, `image_processing_patram15.py`, `video_processing_patram15.py`, `vision_ops_patram15.py`, `chat_template.jinja`, `examples/{hf_examples.py, inference_hf.py, vllm_examples.py}`, `examples/assets/{budget-*.png, electricity-bill.png, lab-report.png, ncert-contents.png, uidai-form.png, lecture.mp4}`, `vllm_patch/{launch_vllm.sh, register_arch.py, patram15_vllm0.30.0_patched.py, chat_template_trained.jinja}`.
 - The presence of `video_processing_patram15.py` and `lecture.mp4` shows the processor also accepts **video** input. This is not advertised in the capability table.
 - Weight shards: 5.35 GB + 5.36 GB + 4.81 GB = **15.52 GB** in BF16. With activations and KV cache, the full model needs about 18–20 GB, which matches the organisers' "20 GB+ GPU".
@@ -89,9 +87,8 @@ Benchmarks [verified: blog via fetch]: overall 83, PatramBench 85 among models o
 | Option | Status | Verdict |
 |---|---|---|
 | Local Mac M4, 16 GB unified memory, 44 GB free disk | 15.5 GB of BF16 weights do not fit alongside the OS. bitsandbytes does not run on MPS. Custom architecture, so no llama.cpp/MLX conversion exists. | **Not viable** for the model. Use the Mac for the app, the data generator and evaluation. |
-| **Modal** (account `priyansh-narang2308` authenticated; CLI works) | L4 or A10G (24 GB) runs BF16 (Transformers server in `serving/modal_app.py`; vLLM patch optional). The Starter plan normally includes $30/month of free credit, about 35–40 L4-hours. | **Primary.** Transformers server behind an OpenAI-style route (decision 21 Dec; see AUDIT.md). |
-| Kaggle (`kaggle.json` present) | 2 × T4 at 16 GB each, about 30 h/week free. Model splits across both GPUs with FP16 (T4 has no BF16). | **Fallback.** Batch evaluation only; no live demo. |
-| HF Jobs | Account is not Pro and `canPay=False`. | Not available. |
+| **Modal** *(update 22 Dec: refused a GPU without a payment method, so not used)* | L4 or A10G (24 GB) runs BF16 (Transformers server in `serving/modal_app.py`; vLLM patch optional). The Starter plan normally includes $30/month of free credit, about 35–40 L4-hours. | Planned as primary. Transformers server behind an OpenAI-style route (decision 21 Dec; see AUDIT.md). |
+| Kaggle | 2 × T4 at 16 GB each, about 30 h/week free. Model splits across both GPUs. | *Update 22 Dec: used for every read, in BF16.* Batch evaluation only; no live demo. |
 | Playground | Needs sign-in and agreement that uploads train BharatGen models. 5 credits per model step. | Only for Track 1, or as a manual sanity check. |
 
 ---
@@ -100,7 +97,7 @@ Benchmarks [verified: blog via fetch]: overall 83, PatramBench 85 among models o
 | Dataset | Licence | Use |
 |---|---|---|
 | CORD v2 (naver-clova-ix/cord-v2) | CC-BY-4.0 | Public receipt key-value extraction: menu, subtotal and total. Selective-extraction benchmark. |
-| DUDE (jordyvl/DUDE_loader) | CC-BY-4.0 | DocVQA with **unanswerable** questions. Public abstention benchmark. |
+| DUDE (jordyvl/DUDE_loader) | CC-BY-4.0 | DocVQA with **unanswerable** questions. Public abstention benchmark. *Dropped 22 Dec, not evaluated.* |
 | DocVQA (validation split) | RRC research terms | Generic single-page QA, ANLS. Validation split only; test answers are hidden. |
 | FUNSD, SROIE | No licence on HF mirror; originals are research-only | Not needed. Excluded to avoid licence doubt. |
 | ChartQA | GPL-3.0 | Out of scope for the chosen track. |

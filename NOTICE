@@ -1,0 +1,15 @@
+Satyapan
+Copyright 2026 Priyansh Narang
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-party material in this repository, under its own licence:
+
+- app/static/scene.js bundles three.js (MIT). Licence: app/web/licenses/three.txt
+- app/static/fonts/ holds Anek Latin, Anek Devanagari and JetBrains Mono (SIL Open Font License 1.1).
+  Licences: app/web/licenses/
+- data/manifests/cord_test.jsonl and cord_val.jsonl hold labels converted from CORD v2 by NAVER CLOVA
+  (Park et al., 2019), CC-BY-4.0: https://creativecommons.org/licenses/by/4.0/
+  Changes: three amounts kept per receipt, converted to our format. The images are not included.
+
+Not included: the Patram 1.5 weights and code (bharatgenai/Patram1.5-7B, Apache-2.0), which are downloaded from
+Hugging Face. results/ and data/playground/ hold text that Patram produced.

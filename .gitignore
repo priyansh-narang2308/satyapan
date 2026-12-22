@@ -9,3 +9,4 @@ data/generated/**/images/
 results/raw_cache/*.tmp
 *.zip
 results/reviews/
+internal/
