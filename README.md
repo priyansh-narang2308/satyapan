@@ -32,3 +32,12 @@ PYTHONPATH=src .venv/bin/python -m pytest -q
 PYTHONPATH=src .venv/bin/python -m satyapan.datagen.build --split sample
 ```
 All data is synthetic, or public under CC-BY-4.0. No real Aadhaar, PAN, bank or medical records are used.
+
+## Public benchmark data
+Receipts come from [CORD v2](https://huggingface.co/datasets/naver-clova-ix/cord-v2) by NAVER CLOVA (Park et al., 2019),
+[CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/). `data/manifests/cord_test.jsonl` holds three of its labels per
+receipt, converted to our format. The images are not in this repository. Rebuild them (about 240 MB):
+
+```bash
+uv run --no-project --with pyarrow python scripts/build_cord.py test
+```

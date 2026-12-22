@@ -10,7 +10,7 @@ usage: python -m satyapan.evaluate.runner {read,fit,evaluate} [--split dev] [--l
 Rules enforced in code, not by convention:
   - images must match the hashes in the manifest;
   - `fit` reads `calib` and nothing else;
-  - certify, test_heldout and stress can be evaluated with ONE frozen configuration. A second, different one is
+  - certify, test_heldout, stress and cord_test can be evaluated with ONE frozen configuration. A second, different one is
     refused, because it would turn the split into tuning data;
   - evidence records which model produced it. Evidence that is not from the pinned Patram revision is refused.
 """
@@ -35,7 +35,7 @@ from satyapan.patram.client import MODEL_ID, MODEL_REVISION, PatramClient
 from satyapan.patram.prompts import VERSION as PROMPT_VERSION
 
 ROOT = Path(__file__).resolve().parents[3]
-ONCE_ONLY = {"certify", "test_heldout", "stress"}
+ONCE_ONLY = {"certify", "test_heldout", "stress", "cord_test"}
 PATRAM = {"model": MODEL_ID, "revision": MODEL_REVISION}
 
 
@@ -51,7 +51,7 @@ class Runner:
     def manifest(self, split: str) -> dict[str, dict]:
         p = self.root / "data" / "manifests" / f"{split}.jsonl"
         if not p.exists():
-            raise SystemExit(f"{p} is missing. Build it: python -m satyapan.datagen.build --split {split}")
+            raise SystemExit(f"{p} is missing. Build it with satyapan.datagen.build, or scripts/build_cord.py")
         return {r["doc_id"]: r for r in map(json.loads, p.read_text().splitlines())}
 
     def evidence_path(self, split: str) -> Path:
@@ -59,7 +59,7 @@ class Runner:
 
     def read(self, split: str, client, limit: int | None = None) -> int:
         """Resumable: documents already in the evidence file are skipped."""
-        from satyapan.pipeline import read_document
+        from satyapan.pipeline import read_document, read_receipt
         recs, path = self.manifest(split), self.evidence_path(split)
         self._check_source(client.provenance)
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -72,7 +72,7 @@ class Runner:
                 img = (self.root / rec["image"]).read_bytes()
                 if sha(img) != rec["sha256"]:
                     raise SystemExit(f"{doc_id}: the image does not match the hash in the manifest")
-                doc = read_document(client, img, doc_id, model=None)
+                doc = (read_receipt if rec.get("domain") == "receipt" else read_document)(client, img, doc_id, model=None)
                 f.write(json.dumps({"source": client.provenance, "prompt_version": PROMPT_VERSION,
                                     "evidence": doc.to_dict()}, default=str) + "\n")
                 f.flush()
@@ -137,6 +137,7 @@ class Runner:
             self._claim_once(split, frozen["frozen_sha256"])
         systems = apply(docs, recs, frozen["systems"])
         report = {"split": split, "n_docs": len(docs), "n_docs_in_split": len(recs), "source": frozen["source"],
+                  "n_fields_left_out": sum(len(r.get("fields_left_out", [])) for r in recs.values()),
                   "frozen_sha256": frozen["frozen_sha256"],
                   "systems": {n: self._metrics(rows, recs, frozen["alpha"]) for n, rows in systems.items()},
                   "S_minus_baseline": {b: self._paired(systems["S"], systems[b]) for b in ("B0", "B1", "B2", "B3")}}
@@ -166,6 +167,9 @@ class Runner:
         able = [r for r in rows if recs[r.doc_id]["expected"][r.field] == "ACCEPT"]
         m["acceptable_fields"] = len(able)
         m["acceptable_fields_accepted_correctly"] = sum(r.accepted and not r.wrong for r in able)
+        bad = [r for r in rows if r.accepted and r.wrong]
+        m["wrong_accepted_by_expected"] = {e: sum(recs[r.doc_id]["expected"][r.field] == e for r in bad)
+                                           for e in sorted({recs[r.doc_id]["expected"][r.field] for r in rows})}
         scored = [r for r in rows if r.eligible and r.score is not None]
         if len({r.score for r in scored}) > 1:
             rc = risk_coverage([r.score for r in scored], [r.wrong for r in scored])

@@ -6,16 +6,14 @@ from __future__ import annotations
 
 import copy
 from dataclasses import dataclass
-from decimal import Decimal
 
 import numpy as np
 
 from satyapan.datagen.invoice import SCORED_FIELDS
-from satyapan.decide.checks import run_checks
-from satyapan.decide.evidence import DocumentEvidence, FieldEvidence, summarise_document
+from satyapan.decide.evidence import DocumentEvidence, FieldEvidence
 from satyapan.decide.policy import RiskModel, features, fit_risk_model, gates
 from satyapan.evaluate.stats import select_threshold_docs
-from satyapan.pipeline import pick_words
+from satyapan.pipeline import derive
 
 SCHEMA, TARGETED, CROP = "kv_schema", "ocr3_targeted", "ocr3_crop"
 LOGPROB_FEATURES = ("lp_mean", "lp_min", "lp_missing")
@@ -31,6 +29,11 @@ class Row:
     wrong: bool           # accepting this value would be an unsafe acceptance (protocol definition)
     feats: dict | None = None
     accepted: bool = False
+
+
+def fields_of(rec: dict) -> list[str]:
+    """The fields scored on this document. Receipts list their own."""
+    return rec.get("fields", SCORED_FIELDS)
 
 
 def is_wrong(field: str, value, rec: dict) -> bool:
@@ -101,13 +104,7 @@ def view(doc: DocumentEvidence, var: Variant) -> DocumentEvidence:
         q.pop("patram_problems", None)
     for fe in d.fields.values():
         fe.observations = [o for o in fe.observations if o.operation not in var.drop_ops]
-        fe.checks, fe.agreement = [], {}
-        fe.candidate, fe.candidate_from_best_guess = None, False
-    summarise_document(d, prefer_valid_gstin=var.checks)
-    if var.checks:
-        words = pick_words([Decimal(w) for w in q.get("words_reads", [])], d.fields["total_amount"].candidate)
-        lines = q.get("line_items_total")
-        run_checks(d, words_amount=words, line_items_total=None if lines is None else Decimal(lines))
+    derive(d, checks=var.checks)
     return d
 
 
@@ -115,7 +112,7 @@ def satyapan_rows(docs, recs, var: Variant) -> list[Row]:
     rows = []
     for doc in docs:
         d = view(doc, var)
-        for f in SCORED_FIELDS:
+        for f in fields_of(recs[doc.doc_id]):
             fe = d.field(f)
             feats = {k: v for k, v in features(fe, d).items() if k not in var.drop_features}
             ok = fe.candidate is not None and not gates(fe, d, var.min_support)
@@ -126,7 +123,7 @@ def satyapan_rows(docs, recs, var: Variant) -> list[Row]:
 def baseline_rows(docs, recs, fn) -> list[Row]:
     rows = []
     for doc in docs:
-        for f in SCORED_FIELDS:
+        for f in fields_of(recs[doc.doc_id]):
             ok, v, s = fn(doc.field(f))
             rows.append(Row(doc.doc_id, f, ok, v, s, is_wrong(f, v, recs[doc.doc_id])))
     return rows

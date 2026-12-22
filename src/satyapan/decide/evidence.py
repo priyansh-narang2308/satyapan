@@ -11,9 +11,11 @@ from dataclasses import asdict, dataclass, field
 from decimal import Decimal
 
 from satyapan.validate.amounts import parse_figure, parse_words, q2
+from satyapan.validate.receipts import parse_receipt_amount
 from satyapan.validate.gst import gstin_ok, normalise_gstin, parse_date, state_from_text
 
 NULL_TOKENS = {"", "null", "none", "n/a", "na", "nil", "-", "not available", "not mentioned", "not found"}
+RECEIPT_FIELDS = ["receipt_total", "receipt_subtotal", "receipt_tax"]
 AMOUNT_FIELDS = {"taxable_value", "total_tax", "total_amount", "cgst", "sgst", "igst"}
 
 # Patram operations (capability family in brackets)
@@ -36,6 +38,9 @@ def normalise(field_name: str, value) -> str | None:
         return None
     if str(value).strip().strip('"').lower() in NULL_TOKENS:
         return None
+    if field_name in RECEIPT_FIELDS:
+        v = parse_receipt_amount(value)
+        return None if v is None else str(q2(v))
     if field_name in AMOUNT_FIELDS:
         v = parse_figure(value)
         return None if v is None else str(q2(v))

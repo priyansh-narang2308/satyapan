@@ -41,5 +41,6 @@ The repository is the source of truth. **Implemented** means code exists *and* t
 - For the open weights, the abstention format, native per-value confidence, logprob availability, multi-image syntax, image resolution and token budget are **all unverified**.
 - Synthetic handwriting is font-based. Real handwriting data with a clear licence has not been found yet.
 - Degradation severity is not calibrated to human legibility. Occlusion legibility is assumed from the overlay design and has not been verified by a human check.
-- CORD and DUDE loaders are not yet written.
+- CORD receipts: loader, receipt reading, checks and scoring are built and tested (`test_receipts.py`). **Patram has not read any receipt yet**, so there is no result.
+- The DUDE loader is not written.
 - A GSTIN misread that lands on another valid GSTIN passes the checksum (seen on dev-0136).

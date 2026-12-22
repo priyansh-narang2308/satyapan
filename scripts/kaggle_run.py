@@ -49,7 +49,7 @@ def main() -> None:
         man = (ROOT / f"data/manifests/{a.split}.jsonl").read_text().splitlines()[a.skip:][: a.limit]
         (src / f"data/manifests/{a.split}.jsonl").write_text("\n".join(man) + "\n")
         for r in map(json.loads, man):
-            assert r["source"] == "synthetic", "only synthetic documents may be uploaded"
+            assert r["source"] in ("synthetic", "CORD v2 (CC-BY-4.0)"), "only synthetic or openly licensed documents"
             (src / r["image"]).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(ROOT / r["image"], src / r["image"])
         big, small = signed_files()

@@ -16,7 +16,7 @@ from pathlib import Path
 
 import numpy as np
 
-from satyapan.decide.evidence import DocumentEvidence, FieldEvidence, summarise_agreement
+from satyapan.decide.evidence import RECEIPT_FIELDS, DocumentEvidence, FieldEvidence, summarise_agreement
 
 ACCEPT, REVIEW, ABSTAIN = "ACCEPT", "SEND_FOR_REVIEW", "ABSTAIN"
 FIELD_TYPES = ["gstin", "amount", "date", "number", "state"]
@@ -25,7 +25,7 @@ FIELD_TYPES = ["gstin", "amount", "date", "number", "state"]
 def field_type(name: str) -> str:
     if name.endswith("gstin"):
         return "gstin"
-    if name in {"taxable_value", "total_tax", "total_amount"}:
+    if name in {"taxable_value", "total_tax", "total_amount", *RECEIPT_FIELDS}:
         return "amount"
     return {"invoice_date": "date", "invoice_number": "number", "place_of_supply": "state"}.get(name, "number")
 

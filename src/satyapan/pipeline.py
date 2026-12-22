@@ -19,12 +19,14 @@ import cv2
 import numpy as np
 
 from satyapan.datagen.invoice import SCORED_FIELDS
-from satyapan.decide.checks import run_checks
-from satyapan.decide.evidence import DocumentEvidence, Observation, normalise, summarise_document
+from satyapan.decide.checks import run_checks, run_receipt_checks
+from satyapan.decide.evidence import RECEIPT_FIELDS, DocumentEvidence, Observation, normalise, summarise_document
 from satyapan.decide.policy import RiskModel, decide_document, gates
 from satyapan.extract.parse import extract_json, parse_abstention
 from satyapan.patram import prompts as P
+from satyapan.patram import receipt_prompts as RP
 from satyapan.validate.amounts import parse_figure, parse_words
+from satyapan.validate.receipts import parse_receipt_amount
 
 EXTRA_FIELDS = ["cgst", "sgst", "igst"]
 
@@ -89,14 +91,7 @@ def read_document(client, img_bytes: bytes, doc_id: str, model: RiskModel | None
     r = client.ask(imgs, P.R0_DOCTYPE, P.PROMPT_IDS["R0_doctype"], max_tokens=128)
     j = extract_json(r.text) or {}
     doc.doc_type = {"title": j.get("title"), "is_tax_invoice": j.get("is_tax_invoice"), "raw": r.text}
-    r = client.ask(imgs, P.R0_QUALITY, P.PROMPT_IDS["R0_quality"], max_tokens=256)
-    j = extract_json(r.text) or {}
-    doc.quality["patram_readable"] = j.get("readable")
-    doc.quality["patram_problems"] = [str(x) for x in (j.get("problems") or [])]
-    r = client.ask(imgs, P.R0_INSTRUCTIONS, P.PROMPT_IDS["R0_instr"], max_tokens=256)
-    if r.text.strip().upper().rstrip(".") not in {"NONE", ""}:
-        doc.instructions_found = [r.text.strip()]
-        doc.flags.append("instruction_like_text_on_page")
+    _page_probes(client, imgs, doc)
 
     # R1 schema extraction
     r1 = client.ask(imgs, P.R1_SCHEMA, P.PROMPT_IDS["R1"], max_tokens=2048)
@@ -137,17 +132,64 @@ def read_document(client, img_bytes: bytes, doc_id: str, model: RiskModel | None
         gated = [f for f in SCORED_FIELDS if doc.fields[f].candidate is not None and gates(doc.fields[f], doc)
                  and doc.doc_type.get("is_tax_invoice") is not False]
         if gated:
-            crops = halves_2x(img_bytes)
-            for f in gated:
-                found = []
-                for name, cb in crops:
-                    pid = f"r3_{f}_{P.VERSION}"
-                    r = client.ask([cb], P.R2_TARGETED[f] + P.R2_SUFFIX, pid, max_tokens=96,
-                                   image_ids=[f"{doc.sha256}:{name}_half_2x"])
-                    found.append(_obs(f, "ocr3_crop", pid, r.text, r, region=f"{name}_half_2x"))
-                doc.fields[f].observations += keep_crops(found)
+            _reread(client, img_bytes, doc, gated, P.R2_TARGETED, P.VERSION)
             derive(doc)
     return decide_document(doc, model)
+
+
+def _page_probes(client, imgs: list[bytes], doc: DocumentEvidence) -> None:
+    r = client.ask(imgs, P.R0_QUALITY, P.PROMPT_IDS["R0_quality"], max_tokens=256)
+    j = extract_json(r.text) or {}
+    doc.quality["patram_readable"] = j.get("readable")
+    doc.quality["patram_problems"] = [str(x) for x in (j.get("problems") or [])]
+    r = client.ask(imgs, P.R0_INSTRUCTIONS, P.PROMPT_IDS["R0_instr"], max_tokens=256)
+    if r.text.strip().upper().rstrip(".") not in {"NONE", ""}:
+        doc.instructions_found = [r.text.strip()]
+        doc.flags.append("instruction_like_text_on_page")
+
+
+def _reread(client, img_bytes: bytes, doc: DocumentEvidence, fields: list[str], prompts: dict, version: str) -> None:
+    crops = halves_2x(img_bytes)
+    for f in fields:
+        found = []
+        for name, cb in crops:
+            pid = f"r3_{f}_{version}"
+            r = client.ask([cb], prompts[f] + P.R2_SUFFIX, pid, max_tokens=96,
+                           image_ids=[f"{doc.sha256}:{name}_half_2x"])
+            found.append(_obs(f, "ocr3_crop", pid, r.text, r, region=f"{name}_half_2x"))
+        doc.fields[f].observations += keep_crops(found)
+
+
+def read_receipt(client, img_bytes: bytes, doc_id: str, model: RiskModel | None = None) -> DocumentEvidence:
+    """The same reads, evidence and decision as an invoice, with receipt fields and receipt arithmetic."""
+    doc = DocumentEvidence(doc_id=doc_id, sha256=hashlib.sha256(img_bytes).hexdigest())
+    doc.quality = image_quality(img_bytes)
+    _page_probes(client, [img_bytes], doc)
+    pid = f"r1_receipt_{RP.VERSION}"
+    r = client.ask([img_bytes], RP.SCHEMA, pid, max_tokens=512)
+    j = extract_json(r.text, numbers_as_text=True)
+    if not isinstance(j, dict):
+        doc.flags.append("schema_extraction_unparseable")
+        j = {}
+    doc.quality["receipt_parts"] = {k: None if j.get(k) is None else str(j[k])
+                                    for k in ("service", "discount", "cash", "change")}
+    for f in RECEIPT_FIELDS:
+        doc.field(f).observations.append(_obs(f, "kv_schema", pid, j.get(f), r))
+    for f in RECEIPT_FIELDS:
+        pid = f"r2_{f}_{RP.VERSION}"
+        r = client.ask([img_bytes], RP.TARGETED[f] + P.R2_SUFFIX, pid, max_tokens=96)
+        doc.field(f).observations.append(_obs(f, "ocr3_targeted", pid, r.text, r))
+    derive(doc)
+    gated = [f for f in RECEIPT_FIELDS if doc.fields[f].candidate is not None and gates(doc.fields[f], doc)]
+    if gated:
+        _reread(client, img_bytes, doc, gated, RP.TARGETED, RP.VERSION)
+        derive(doc)
+    return decide_document(doc, model)
+
+
+def _part(raw: str | None) -> Decimal | None:
+    rd = parse_abstention(raw)
+    return None if rd.abstained else parse_receipt_amount(rd.value)
 
 
 def keep_crops(found: list[Observation]) -> list[Observation]:
@@ -157,14 +199,20 @@ def keep_crops(found: list[Observation]) -> list[Observation]:
     return seen or found
 
 
-def derive(doc: DocumentEvidence) -> None:
-    """Candidates and checks, from the observations alone."""
+def derive(doc: DocumentEvidence, checks: bool = True) -> None:
+    """Candidates and checks, from the observations alone. checks=False is the ablation without them."""
     for fe in doc.fields.values():
         fe.checks, fe.agreement, fe.candidate, fe.candidate_from_best_guess = [], {}, None, False
-    summarise_document(doc)
-    words = pick_words([Decimal(w) for w in doc.quality["words_reads"]], doc.fields["total_amount"].candidate)
-    doc.quality["words_amount"] = None if words is None else str(words)
-    lines = doc.quality["line_items_total"]
+    summarise_document(doc, prefer_valid_gstin=checks)
+    if not checks:
+        return
+    q = doc.quality
+    if RECEIPT_FIELDS[0] in doc.fields:
+        run_receipt_checks(doc, {k: _part(v) for k, v in q["receipt_parts"].items()})
+        return
+    words = pick_words([Decimal(w) for w in q.get("words_reads", [])], doc.fields["total_amount"].candidate)
+    q["words_amount"] = None if words is None else str(words)
+    lines = q.get("line_items_total")
     run_checks(doc, words_amount=words, line_items_total=None if lines is None else Decimal(lines))
 
 

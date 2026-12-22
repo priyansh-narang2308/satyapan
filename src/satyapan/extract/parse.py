@@ -64,8 +64,9 @@ def parse_abstention(text: str | None) -> Read:
     return Read(None, True, cat, reason or None, guess, raw)
 
 
-def extract_json(text: str) -> dict | list | None:
-    """Find and parse the first JSON object/array in text, repairing common issues."""
+def extract_json(text: str, numbers_as_text: bool = False) -> dict | list | None:
+    """Find and parse the first JSON object/array in text, repairing common issues.
+    numbers_as_text keeps 28.000 as "28.000" (on a receipt that is 28000, not 28)."""
     if not text:
         return None
     t = re.sub(r"```(?:json)?", "", text).strip()
@@ -96,7 +97,7 @@ def extract_json(text: str) -> dict | list | None:
     cand = t[start:end + 1] if end > 0 else t[start:] + closer * max(depth, 1)
     for attempt in (cand, re.sub(r",\s*([}\]])", r"\1", cand), cand.replace("'", '"')):
         try:
-            return json.loads(attempt)
+            return json.loads(attempt, **({"parse_float": str, "parse_int": str} if numbers_as_text else {}))
         except json.JSONDecodeError:
             continue
     return None

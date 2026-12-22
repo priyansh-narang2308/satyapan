@@ -65,8 +65,37 @@ def run_checks(doc: DocumentEvidence, words_amount: Decimal | None = None,
     regime = tax_regime_consistent(s, pos, cg, sg, ig)
     out.append(Check("tax_regime_consistent", "total_tax", ["place_of_supply", "supplier_gstin"], regime,
                      "intra-state→CGST=SGST, inter-state→IGST (heuristic; SEZ/export exceptions)"))
+    return _attach(doc, out)
+
+
+def _attach(doc: DocumentEvidence, out: list[Check]) -> list[Check]:
     for c in out:
         doc.field(c.primary).checks.append(c)
         for f in c.supporting:
             doc.field(f).checks.append(Check(c.name + "(supporting)", f, [c.primary], c.passed, c.detail))
     return out
+
+
+RUPIAH_TOL = Decimal("100")   # receipts round to the nearest 100 rupiah
+
+
+def run_receipt_checks(doc: DocumentEvidence, parts: dict[str, Decimal | None]) -> list[Check]:
+    """Receipt arithmetic. Prices may already include tax, so the sum may hold with or without the tax line.
+    parts: service, discount, cash and change, from the whole-receipt read."""
+    total, sub, tax = (_dec(doc, f) for f in ("receipt_total", "receipt_subtotal", "receipt_tax"))
+    service, discount = parts.get("service") or Decimal(0), abs(parts.get("discount") or Decimal(0))
+    cash, change = parts.get("cash"), parts.get("change")
+    adds_up = None
+    if total is not None and sub is not None:
+        sums = [x + t for x in (sub, sub + service - discount) for t in (Decimal(0), tax or Decimal(0))]
+        adds_up = min(abs(total - x) for x in sums) <= RUPIAH_TOL
+    detail = f"total={total} subtotal={sub} tax={tax} service={service} discount={discount}"
+    return _attach(doc, [
+        Check("receipt_adds_up", "receipt_total", ["receipt_tax"], adds_up, detail),
+        Check("receipt_adds_up", "receipt_subtotal", [], adds_up, detail),
+        Check("cash_minus_change_equals_total", "receipt_total", [],
+              None if None in (total, cash, change) else abs(cash - abs(change) - total) <= RUPIAH_TOL,
+              f"cash={cash} change={change}"),
+        Check("tax_below_total", "receipt_tax", ["receipt_total"],
+              None if None in (tax, total) else tax < total),
+    ])
