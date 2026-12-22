@@ -1,8 +1,8 @@
 # Source Audit (21 Dec 2026, updated 22 Dec)
 
 The repository is the source of truth. **Implemented** means code exists *and* tests exercise it.
-**Unverified** means code exists, but nothing has run against the open Patram weights. Access was granted on 22 Dec;
-the pilot is waiting for a GPU. Patram has only been observed through the Playground.
+**Unverified** means code exists, but it has not run against the open Patram weights. The weights have read a
+20-document pilot of `dev` (22 Dec, Kaggle).
 
 ## Status by module
 | Path | Status | Tests | Notes |
