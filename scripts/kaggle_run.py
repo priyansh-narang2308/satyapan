@@ -33,6 +33,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--split", default="dev")
     ap.add_argument("--limit", type=int)
+    ap.add_argument("--skip", type=int, default=0, help="leave out the first N documents (to continue a cut-off run)")
     ap.add_argument("--hours", type=float, default=3)
     ap.add_argument("--reuse", type=int, default=3, help="images kept computed; 0 = the official single call")
     a = ap.parse_args()
@@ -45,7 +46,7 @@ def main() -> None:
         (src / "serving").mkdir()
         shutil.copy(ROOT / "serving/patram_server.py", src / "serving")
         (src / "data/manifests").mkdir(parents=True)
-        man = (ROOT / f"data/manifests/{a.split}.jsonl").read_text().splitlines()[: a.limit]
+        man = (ROOT / f"data/manifests/{a.split}.jsonl").read_text().splitlines()[a.skip:][: a.limit]
         (src / f"data/manifests/{a.split}.jsonl").write_text("\n".join(man) + "\n")
         for r in map(json.loads, man):
             assert r["source"] == "synthetic", "only synthetic documents may be uploaded"

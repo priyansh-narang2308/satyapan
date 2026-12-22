@@ -1,0 +1,9 @@
+{
+ "compared": 358,
+ "only_in_ref": 0,
+ "only_in_new": 0,
+ "changed_answers": [],
+ "max_logprob_gap": 0.020224392414093018,
+ "seconds_ref": 9925.5,
+ "seconds_new": 2593.1
+}
