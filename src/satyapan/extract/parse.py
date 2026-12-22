@@ -7,10 +7,19 @@ from dataclasses import dataclass
 
 ABSTAIN_RE = re.compile(r"i\s*don[’'`]?t\s*know\s*[:\-–,.]?\s*(?P<rest>.*)", re.I | re.S)
 GUESS_RE = re.compile(r"best\s*guess\s*[:\-–]?\s*(?P<guess>[^.;\n]+(?:\.\d+)?)", re.I)
+# Patram 1.5 marks unreadable text with tags (observed on the Playground, 21 Dec 2026):
+#   <heavy_blur></heavy_blur>              no reading offered
+#   <heavy_blur>445/25-26?</heavy_blur>    a flagged guess
+#   <partial_blur>23AEWCE62922X</partial_blur>   a flagged guess
+# Any markup inside a field value means it is not a clean read, so an unknown tag also abstains.
+TAG_RE = re.compile(r"</?\s*([A-Za-z][\w-]*)\s*/?>")
+# Free-text refusals, as seen in Chat answers. Only applied to sentences, never to short values.
+REFUSAL_RE = re.compile(r"(?:can[’']?t|cannot|can not|unable to)\s+(?:read|find|make out|see|locate)"
+                        r"|(?:isn[’']?t|is not|not)\s+(?:legible|readable|visible|shown|printed|present|on (?:this|the))", re.I)
 REASON_CATS = {
     "blurred": r"blur|smudg|faint|unclear|illegib|unread|low.?res|pixel",
     "occluded": r"cover|obscur|hidden|stain|blot|block|cut off|cropped|torn",
-    "missing": r"not (?:on|in|present|shown|given|found|visible|mentioned)|no .* (?:on|in) the|missing|absent|doesn",
+    "missing": r"not (?:on|in|present|shown|given|found|visible|mentioned)|no .* (?:on|in) the|missing|absent|doesn|isn[’']?t (?:shown|printed|present|on)|(?:can[’']?t|cannot) find|blank",
     "conflict": r"conflict|contradict|mismatch|differ|inconsistent|two different|does not match",
     "ambiguous": r"ambigu|which one|multiple|more than one",
 }
@@ -31,7 +40,20 @@ def parse_abstention(text: str | None) -> Read:
     t = raw.strip().strip('"').strip()
     if t.lower() in {"", "null", "none", "n/a", "na", "not available", "not mentioned"}:
         return Read(None, False, "missing" if t else None, None, None, raw)
+    if t.startswith("{"):  # e.g. {"answer": "..."}: unwrap a single scalar
+        j = extract_json(t)
+        if isinstance(j, dict) and len(j) == 1 and not isinstance(v := next(iter(j.values())), (dict, list)):
+            inner = parse_abstention(None if v is None else str(v))
+            inner.raw = raw
+            return inner
+    tags = [x.lower() for x in TAG_RE.findall(t)]
+    if tags:
+        guess = TAG_RE.sub("", t).strip().rstrip("?").strip()
+        return Read(None, True, "blurred" if any("blur" in x for x in tags) else "other", tags[0], guess or None, raw)
     m = ABSTAIN_RE.search(t)
+    if not m and len(t.split()) >= 5 and REFUSAL_RE.search(t):
+        cat = next((c for c, pat in REASON_CATS.items() if re.search(pat, t, re.I)), "other")
+        return Read(None, True, cat, t, None, raw)
     if not m:
         return Read(t, False, None, None, None, raw)
     rest = m.group("rest").strip()

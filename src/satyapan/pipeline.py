@@ -67,6 +67,19 @@ def _obs(field, op, pid, raw, resp, region=None) -> Observation:
                        region=region, logprob_mean=mean, logprob_min=mn, response_key=resp.key)
 
 
+def _words(raw) -> Decimal | None:
+    rd = parse_abstention(None if raw is None else str(raw))
+    return None if rd.abstained or rd.value is None else parse_words(rd.value)
+
+
+def pick_words(reads: list[Decimal], total: str | None) -> Decimal | None:
+    """When two reads of the amount in words differ, keep one that contradicts the figures. Patram can rewrite the
+    printed words to match the figures (Playground, dev-0059), so a matching read must not hide a mismatching one."""
+    if not reads:
+        return None
+    return next((w for w in reads if total is not None and str(w.quantize(Decimal("0.01"))) != total), reads[0])
+
+
 def read_document(client, img_bytes: bytes, doc_id: str, model: RiskModel | None = None,
                   adaptive: bool = True) -> DocumentEvidence:
     doc = DocumentEvidence(doc_id=doc_id, sha256=hashlib.sha256(img_bytes).hexdigest())
@@ -112,10 +125,13 @@ def read_document(client, img_bytes: bytes, doc_id: str, model: RiskModel | None
         doc.field(f).observations.append(_obs(f, "ocr3_targeted", pid, r.text, r))
     pid = f"r2_amount_in_words_{P.VERSION}"
     rw = client.ask(imgs, P.R2_TARGETED["amount_in_words"] + P.R2_SUFFIX, pid, max_tokens=96)
-    words_amount = parse_words(rw.text) or parse_words(str(words_r1 or ""))
+    words_reads = [w for w in (_words(rw.text), _words(words_r1)) if w is not None]
 
     for fe in doc.fields.values():
         summarise_agreement(fe)
+    words_amount = pick_words(words_reads, doc.fields["total_amount"].candidate)
+    if len(set(words_reads)) > 1:
+        doc.flags.append("amount_in_words_reads_disagree")
     run_checks(doc, words_amount=words_amount, line_items_total=line_total)
 
     # R3 adaptive re-read of gated fields on 2× crops
@@ -136,6 +152,7 @@ def read_document(client, img_bytes: bytes, doc_id: str, model: RiskModel | None
                 fe.checks.clear()
                 fe.agreement = {}
                 summarise_agreement(fe)
+            words_amount = pick_words(words_reads, doc.fields["total_amount"].candidate)
             run_checks(doc, words_amount=words_amount, line_items_total=line_total)
     doc.quality["words_amount"] = None if words_amount is None else str(words_amount)
     doc.quality["line_items_total"] = None if line_total is None else str(line_total)

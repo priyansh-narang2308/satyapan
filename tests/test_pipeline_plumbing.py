@@ -66,3 +66,28 @@ def test_pipeline_abstains_on_missing_field():
     inv = make_invoice(random.Random(2), "p", "T1", "clean")
     doc = read_document(Stub(inv, hide=["buyer_gstin"]), img(), "p", model=None)
     assert doc.fields["buyer_gstin"].status == ABSTAIN
+
+
+def test_mismatching_words_read_is_not_hidden_by_a_matching_one():
+    from decimal import Decimal as D
+    from satyapan.pipeline import pick_words
+    assert pick_words([D("100"), D("90")], "100.00") == D("90")
+    assert pick_words([D("100"), D("100")], "100.00") == D("100")
+    assert pick_words([], "100.00") is None
+
+
+def test_evidence_round_trips_through_json():
+    from satyapan.decide.evidence import DocumentEvidence
+    inv = make_invoice(random.Random(3), "p", "T1", "clean")
+    doc = read_document(Stub(inv), img(), "p", model=None)
+    d = json.loads(json.dumps(doc.to_dict()))
+    assert DocumentEvidence.from_dict(d).to_dict() == doc.to_dict()
+
+
+def test_blur_tag_never_becomes_a_candidate_value():
+    inv = make_invoice(random.Random(4), "p", "T1", "clean")
+    stub = Stub(inv)
+    stub.kv["invoice_number"] = "<heavy_blur>445/25-26?</heavy_blur>"
+    fe = read_document(stub, img(), "p", model=None).fields["invoice_number"]
+    assert fe.candidate_from_best_guess and fe.candidate == "445/25-26"
+    assert "candidate_is_only_a_best_guess" in fe.reasons

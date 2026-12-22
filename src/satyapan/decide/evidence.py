@@ -121,6 +121,12 @@ class DocumentEvidence:
         d["fields"] = {k: v.to_dict() for k, v in self.fields.items()}
         return d
 
+    @classmethod
+    def from_dict(cls, d: dict) -> "DocumentEvidence":
+        fields = {k: FieldEvidence(**{**v, "observations": [Observation(**o) for o in v["observations"]],
+                                      "checks": [Check(**c) for c in v["checks"]]}) for k, v in d["fields"].items()}
+        return cls(**{**d, "fields": fields})
+
 
 def summarise_agreement(fe: FieldEvidence) -> None:
     """Pick the candidate. Only asserted (non-abstained) values count as support.

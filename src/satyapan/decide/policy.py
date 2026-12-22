@@ -97,7 +97,7 @@ def fit_risk_model(rows: list[dict], labels: list[int], C: float = 1.0) -> RiskM
     return RiskModel(names, mean, scale, lr.coef_[0], float(lr.intercept_[0]))
 
 
-def gates(fe: FieldEvidence, doc: DocumentEvidence) -> list[str]:
+def gates(fe: FieldEvidence, doc: DocumentEvidence, min_support: int = 2) -> list[str]:
     """Reasons that forbid ACCEPT regardless of the risk score."""
     r = []
     a = fe.agreement
@@ -109,7 +109,7 @@ def gates(fe: FieldEvidence, doc: DocumentEvidence) -> list[str]:
         r.append("some_read_abstained:" + ",".join(a.get("abstain_reasons", [])))
     if a.get("n_null", 0) and a.get("n_asserted", 0):
         r.append("some_read_found_nothing")
-    if a.get("support", 0) < 2:
+    if a.get("support", 0) < min_support:
         r.append("fewer_than_two_independent_reads")
     for c in fe.checks:
         if c.passed is False and "(supporting)" not in c.name:
@@ -121,7 +121,8 @@ def gates(fe: FieldEvidence, doc: DocumentEvidence) -> list[str]:
     return r
 
 
-def decide_field(fe: FieldEvidence, doc: DocumentEvidence, model: RiskModel | None) -> None:
+def decide_field(fe: FieldEvidence, doc: DocumentEvidence, model: RiskModel | None,
+                 min_support: int = 2) -> None:
     summarise_agreement(fe) if not fe.agreement else None
     fe.features = features(fe, doc)
     a = fe.agreement
@@ -129,7 +130,7 @@ def decide_field(fe: FieldEvidence, doc: DocumentEvidence, model: RiskModel | No
         fe.status = ABSTAIN if a.get("n_asserted", 0) == 0 else REVIEW
         fe.reasons = ["no_read_produced_a_value:" + ",".join(a.get("abstain_reasons", []) or ["absent"])]
         return
-    g = gates(fe, doc)
+    g = gates(fe, doc, min_support)
     if model is not None:
         fe.risk, fe.risk_explanation = model.score(fe.features)
     if g:
@@ -144,7 +145,8 @@ def decide_field(fe: FieldEvidence, doc: DocumentEvidence, model: RiskModel | No
         fe.status, fe.reasons = REVIEW, [f"risk {fe.risk:.4f} > τ {model.threshold:.4f}"]
 
 
-def decide_document(doc: DocumentEvidence, model: RiskModel | None) -> DocumentEvidence:
+def decide_document(doc: DocumentEvidence, model: RiskModel | None,
+                    min_support: int = 2) -> DocumentEvidence:
     for fe in doc.fields.values():
-        decide_field(fe, doc, model)
+        decide_field(fe, doc, model, min_support)
     return doc
