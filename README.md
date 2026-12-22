@@ -21,7 +21,7 @@ Transfer is then checked on layouts the system never saw.
 ```bash
 PYTHONPATH=src:. .venv/bin/python -m uvicorn app.server:app --port 8321
 ```
-Open http://localhost:8321. The app shows stored Patram reads, the checks behind each field, and records a person's
+Open http://localhost:8321 for the introduction and http://localhost:8321/review for the review desk. The desk shows stored Patram reads, the checks behind each field, and records a person's
 decision. It does not call the model, so it needs no GPU and cannot read a new upload. Test sets stay hidden until evaluated.
 
 ## Quick start (development)

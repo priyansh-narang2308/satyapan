@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Satyapan: know which invoice fields to check</title>
+<meta name="description" content="Satyapan reads GST invoices with Patram 1.5, reads every field more than once, and shows a person the values it cannot back up.">
+<meta name="theme-color" content="#9fd0b1">
+<link rel="icon" href="/static/site/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/static/fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/tokens.css">
+<link rel="stylesheet" href="/static/landing.css">
+<script src="/static/landing.js" type="module"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="mark" href="/">Satyapan <span lang="hi">सत्यापन</span></a>
+  <nav aria-label="Page"><a href="#results">Pilot results</a><a href="#limits">Limits</a><a class="go" href="/review">Review desk</a></nav>
+</header>
+<main id="main">
+  <section class="story" id="story" aria-label="How Satyapan checks an invoice">
+    <div class="stage" aria-hidden="true"><canvas id="scene"></canvas><img id="still" src="/static/site/invoice.webp" alt="" width="1270" height="872"></div>
+    <div class="steps">
+      <div class="step open"><div class="say">
+        <h1>Know which invoice fields to check</h1>
+        <p>Satyapan reads GST invoices with Patram 1.5. It reads every field more than once and shows a person the values it can’t back up.</p>
+        <p><a class="button" href="/review">Open the review desk</a></p>
+      </div></div>
+      <div class="step"><div class="say">
+        <h2>Three reads of one invoice</h2>
+        <p>Patram reads the whole invoice, then each field on its own. Anything still in doubt gets a third, enlarged read.</p>
+        <p>On this invoice, seven of eight fields agree on every read. The buyer’s GSTIN does not.</p>
+        <ul class="legend"><li class="a">Whole invoice</li><li class="b">Each field alone</li><li class="c">Enlarged, only if in doubt</li></ul>
+      </div></div>
+      <div class="step"><div class="say">
+        <h2>The majority was wrong</h2>
+        <p>Two of the three reads saw a zero where the invoice prints the letter O. A majority vote would have picked the wrong GSTIN.</p>
+        <p>Every GSTIN carries a check digit. The zero fails it and the O passes, so Satyapan suggests the O and asks a person to confirm.</p>
+      </div></div>
+      <div class="step"><div class="say">
+        <h2>A perfect read, a bad invoice</h2>
+        <p>Every read of the total was right. But the figures say ₹76,700 and the words say twenty six thousand seven hundred.</p>
+        <p>No model can settle that. It goes to a person, with both amounts side by side.</p>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="results" id="results">
+    <h2>What gets past each method</h2>
+    <p class="lead">Each square is one invoice field let through without a person looking. Red squares should have been stopped. Empty squares were held back.</p>
+    <div id="plots"></div>
+    <p class="note">20 synthetic development invoices, 160 fields. We improved two rules after seeing these invoices, so this shows how the system behaves. It is not an accuracy claim.</p>
+  </section>
+
+  <section class="limits" id="limits">
+    <h2>Where it still falls short</h2>
+    <dl>
+      <div><dt>GSTINs are hard to read</dt><dd>They account for 21 of the 30 wrong reads in the pilot, usually one character swapped, dropped or added.</dd></div>
+      <div><dt>A check digit can be fooled</dt><dd>One invoice prints an invalid GSTIN with the letter I. Patram read a 1, which happens to make it valid.</dd></div>
+      <div><dt>It is cautious</dt><dd>17 correct fields in the pilot were still sent to a person.</dd></div>
+      <div><dt>The invoices are synthetic</dt><dd>We have not tested real scans yet. No real taxpayer data is used.</dd></div>
+    </dl>
+  </section>
+
+  <section class="close">
+    <h2 id="state">Nothing is accepted automatically yet</h2>
+    <p id="state-text">Satyapan first has to prove its error rate on invoices it has never seen. Until then a person confirms every value.</p>
+    <p><a class="button" href="/review">Open the review desk</a></p>
+    <footer><p>Reader: Patram 1.5 by BharatGen. Built for the Patram Innovision Hackathon.</p></footer>
+  </section>
+</main>
+</body>
+</html>

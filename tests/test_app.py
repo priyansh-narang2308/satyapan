@@ -1,5 +1,6 @@
 """The review app, on evidence from the labelled TEST DOUBLE of test_runner.py."""
 import json
+import re
 
 import pytest
 from fastapi.testclient import TestClient
@@ -51,7 +52,8 @@ def test_reviews_complete_a_document_and_history_is_kept(env):
     assert e["complete"] and e["fields"]["total_amount"]["value"] == "123456.50"
     assert e["fields"]["buyer_gstin"] == {"value": None, "decided_by": "person", "action": "not_on_document"}
     assert len((run.results / "reviews/dev.jsonl").read_text().splitlines()) == len(SCORED_FIELDS) + 2
-    assert c.get("/api/sets/dev/documents").json()[0] == {"doc_id": "dev-0000", "open": 0, "problems": 0}
+    assert c.get("/api/sets/dev/documents").json()[0] == {
+        "doc_id": "dev-0000", "open": 0, "problems": 0, "invoice_number": e["fields"]["invoice_number"]["value"]}
 
 
 def test_bad_input_is_refused(env):
@@ -80,3 +82,19 @@ def test_frozen_model_decides_when_it_exists(env):
     m = {"names": names, "mean": [0] * len(names), "scale": [1] * len(names), "coef": [0] * len(names), "intercept": -9}
     (run.results / "frozen.json").write_text(json.dumps({"systems": {"S": {"model": m, "threshold": 0.01}}}))
     assert "ACCEPT" in {f["status"] for f in c.get(URL).json()["fields"]}
+
+
+def test_both_pages_are_served_and_load_only_local_files(env):
+    _, c = env
+    for path, asset in (("/", "landing"), ("/review", "review")):
+        r = c.get(path)
+        assert r.status_code == 200 and f"/static/{asset}.css" in r.text and f"/static/{asset}.js" in r.text
+        assert "style=" not in r.text and "http://" not in r.text and "https://" not in r.text   # the policy would block them
+        assert "font-src 'self'" in r.headers["content-security-policy"]
+        for ref in re.findall(r'(?:src|href)="(/static/[^"]+)"', r.text):
+            assert c.get(ref).status_code == 200, ref
+
+
+def test_landing_page_numbers_come_from_the_stored_pilot():
+    from scripts import build_site_data
+    assert json.loads(build_site_data.OUT.read_text()) == json.loads(json.dumps(build_site_data.data()))

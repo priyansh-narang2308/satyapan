@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review desk: Satyapan</title>
+<link rel="icon" href="/static/site/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/tokens.css">
+<link rel="stylesheet" href="/static/review.css">
+<script src="/static/review.js" defer></script>
+</head>
+<body>
+<header>
+  <a class="mark" href="/">Satyapan <span lang="hi">सत्यापन</span></a>
+  <h1>Review desk</h1>
+  <label class="set">Invoice set <select id="split"></select></label>
+  <p id="source"></p>
+</header>
+<p id="notice" role="status">Loading invoices…</p>
+<main id="main" hidden>
+  <nav aria-label="Invoices">
+    <div class="queue-head"><h2 id="queue-title">Invoices</h2>
+      <div class="seg" role="group" aria-label="Show"><button type="button" id="show-open" aria-pressed="true">To do</button><button type="button" id="show-all" aria-pressed="false">All</button></div></div>
+    <ol id="queue"></ol>
+    <p id="queue-empty" hidden>Every invoice in this set is done.</p>
+  </nav>
+  <section class="page" aria-label="Invoice image">
+    <div class="tools"><span id="doc-name"></span>
+      <div class="seg" role="group" aria-label="Zoom"><button id="out" type="button" aria-label="Zoom out"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10"/></svg></button><button id="fit" type="button">Fit</button><button id="in" type="button" aria-label="Zoom in"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg></button></div></div>
+    <div class="tray" id="tray" tabindex="0" role="region" aria-label="Invoice, scrollable"><img id="image" alt=""></div>
+  </section>
+  <section class="fields" aria-label="Extracted fields">
+    <div class="summary"><h2 id="summary"></h2>
+      <label class="switch"><input type="checkbox" id="answers" role="switch"> Answer key</label></div>
+    <div id="alerts"></div>
+    <div id="groups"></div>
+    <details class="more"><summary>How Patram saw this page</summary><dl id="page-facts"></dl></details>
+    <div class="finish"><p id="export-note"></p><button id="export" type="button">Download result</button><button id="next" type="button" class="main">Next invoice</button></div>
+  </section>
+</main>
+<p id="toast" role="status" aria-live="polite"></p>
+</body>
+</html>

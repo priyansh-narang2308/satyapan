@@ -27,7 +27,7 @@ from satyapan.evaluate.runner import ONCE_ONLY, PATRAM, ROOT, Runner
 from satyapan.validate.gst import STATE_CODES, check_gstin
 
 STATIC = ROOT / "app" / "static"
-CSP = "default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'"
+CSP = "default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; font-src 'self'; base-uri 'none'"
 
 
 class Review(BaseModel):
@@ -106,7 +106,9 @@ def create_app(runner: Runner | None = None) -> FastAPI:
     def documents(split: str):
         docs, _ = load(split)
         rv = reviews(split)
-        return [{"doc_id": d.doc_id, "open": open_fields(d, rv), "problems": problems(d, rv)} for d in docs.values()]
+        return [{"doc_id": d.doc_id, "open": open_fields(d, rv), "problems": problems(d, rv),
+                 "invoice_number": (rv.get((d.doc_id, "invoice_number")) or {"value": d.fields["invoice_number"].candidate})["value"]}
+                for d in docs.values()]
 
     @app.get("/api/sets/{split}/documents/{doc_id}")
     def document(split: str, doc_id: str):
@@ -173,7 +175,11 @@ def create_app(runner: Runner | None = None) -> FastAPI:
 
     @app.get("/")
     def index():
-        return FileResponse(STATIC / "index.html")
+        return FileResponse(STATIC / "landing.html")
+
+    @app.get("/review")
+    def review_page():
+        return FileResponse(STATIC / "review.html")
 
     app.mount("/static", StaticFiles(directory=STATIC), name="static")
     return app

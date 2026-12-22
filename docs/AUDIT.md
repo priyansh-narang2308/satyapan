@@ -28,7 +28,7 @@ The repository is the source of truth. **Implemented** means code exists *and* t
 | `evaluate/systems.py` (B0–B3, S, 5 ablations) | **Implemented, no real run** | `test_runner.py` (test double) | All systems share one stored evidence file. |
 | `playground/analyse.py` | **Implemented** | `test_playground_analysis.py` | Scores the logged reads and replays them through the checks. |
 | Splits `calib`, `certify`, `test_heldout`, `stress` | **Generated 22 Dec, no Patram read yet** | `datagen/verify.py` passes | 300, 400, 250 and 140 documents. No document image or answer of these splits has been looked at. |
-| `app/` review app | **Implemented** | `test_app.py`, manual browser check | Shows stored evidence, records reviews, exports a result. **No upload:** reading a new document needs a live Patram server. |
+| `app/` landing page and review desk | **Implemented** | `test_app.py`, manual browser check | Shows stored evidence, records reviews, exports a result. **No upload:** reading a new document needs a live Patram server. |
 | Results / metrics | **Pilot and Playground observations only** | `test_playground_analysis.py`, `test_runner.py` | 20 dev documents on the open weights (`results/pilot_dev.json`) and 87 Playground rows. **No coverage, risk or certification result exists.** |
 
 ## Corrections made to the documentation

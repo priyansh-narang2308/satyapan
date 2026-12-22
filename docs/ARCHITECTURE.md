@@ -34,7 +34,7 @@
 | `satyapan/decide/` | Feature builder, logistic calibrator, risk-controlled threshold, policy | Turns signals into the three statuses with a bounded error |
 | `satyapan/datagen/` | Synthetic GST invoice generator, degradations, perturbations, manifest | Exact ground truth and controlled stress |
 | `satyapan/evaluate/` | One-command evaluation, metrics, risk–coverage plots | Half the rubric |
-| `app/` | FastAPI + single-page UI | Demo and judge testing |
+| `app/` | FastAPI, a landing page (three.js scene, source in `app/web/`, built by `app/web/build.sh`) and the review desk at `/review`; numbers on the landing page come from `scripts/build_site_data.py` | Demo and judge testing |
 
 ## Hard gates (a field can never be ACCEPTed if any holds)
 1. The document contains an instruction-like text block (R0) **and** the field lies in a disputed region, or any value differs between the clean and the injection-aware read.
