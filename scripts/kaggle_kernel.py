@@ -30,7 +30,7 @@ from patram_server import PatramModel, fetch, two_gpu_map  # noqa: E402
 model_dir = Path("/tmp/patram")
 shutil.copytree(DATA / "patram_small", model_dir, dirs_exist_ok=True)
 log(fetch(JOB["files"], str(model_dir)))
-model = PatramModel(str(model_dir), device_map=two_gpu_map())
+model = PatramModel(str(model_dir), device_map=two_gpu_map(), reuse_images=JOB["reuse"])
 info = model.info()
 log("loaded", info)
 
@@ -52,11 +52,11 @@ def transport(body):
 
 
 client = PatramClient(transport=transport)
-client.provenance.update(serving="kaggle/transformers", **{k: info[k] for k in ("gpu", "torch", "transformers")})
+client.provenance.update(serving="kaggle/transformers", reuse_images=JOB["reuse"], **{k: info[k] for k in ("gpu", "torch", "transformers")})
 try:
     log(Runner(WORK, results=OUT / "results").read(JOB["split"], client, JOB["limit"]), "documents read")
 except BaseException as e:  # keep finished documents, and make the reason visible in the log
     import traceback
     traceback.print_exc()
     (OUT / "stopped.txt").write_text(f"{type(e).__name__}: {e}")
-log(calls, "calls in total")
+log(calls, "calls in total", model.stats)

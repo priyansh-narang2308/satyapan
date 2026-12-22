@@ -34,6 +34,7 @@ def main() -> None:
     ap.add_argument("--split", default="dev")
     ap.add_argument("--limit", type=int)
     ap.add_argument("--hours", type=float, default=3)
+    ap.add_argument("--reuse", type=int, default=3, help="images kept computed; 0 = the official single call")
     a = ap.parse_args()
     user = json.loads((Path.home() / ".kaggle/kaggle.json").read_text())["username"]
     ign = shutil.ignore_patterns("__pycache__", ".DS_Store")
@@ -65,7 +66,8 @@ def main() -> None:
         else:
             raise SystemExit("the dataset is still processing; try again")
         k.mkdir()
-        job = {"files": big, "split": a.split, "limit": a.limit, "max_seconds": int(a.hours * 3600) - 600}
+        job = {"files": big, "split": a.split, "limit": a.limit, "reuse": a.reuse,
+               "max_seconds": int(a.hours * 3600) - 600}
         (k / "run.py").write_text((ROOT / "scripts/kaggle_kernel.py").read_text().replace("__JOB__", json.dumps(job)))
         (k / "kernel-metadata.json").write_text(json.dumps(
             {"id": f"{user}/{SLUG_KERNEL}", "title": SLUG_KERNEL, "code_file": "run.py", "language": "python",
