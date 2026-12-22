@@ -8,7 +8,7 @@
 > certification result yet.** See [docs/AUDIT.md](docs/AUDIT.md) for
 > per-module status.
 
-Satyapan reads GST tax invoices, and any document question, with **Patram 1.5**. Every field comes back as
+Satyapan reads GST tax invoices with **Patram 1.5**. Every field comes back as
 `ACCEPT`, `SEND_FOR_REVIEW` or `ABSTAIN`, together with its evidence. The accept threshold is selected on a
 calibration split, frozen, and certified once on a separate split with a document-level statistical bound.
 Transfer is then checked on layouts the system never saw.
