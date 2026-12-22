@@ -12,7 +12,8 @@ the pilot is waiting for a GPU. Patram has only been observed through the Playgr
 | `datagen/invoice.py` | **Implemented (v2)** | `test_generator.py` | Decimal money with per-line tax rounding. Totals are proved consistent in tests. Every scenario's truth and expected status is tested. |
 | `datagen/templates.py` | **Implemented** | `test_generator.py` (render) | 6 layouts. "Handwriting" uses macOS script fonts. **It is not real handwriting.** Fonts are OS-dependent, so images (not HTML) are the reproducible artefact. |
 | `datagen/degrade.py` | Implemented | indirect | 7 degradations. Severity is not yet tied to a measured legibility level. |
-| `datagen/build.py` | **Implemented (v2)** | `test_generator.py` | Stratified quotas for scenario and degradation. New `certify` split. Images are hashed into manifests. `sample` and `dev` have been generated. |
+| `datagen/build.py` | **Implemented (v2)** | `test_generator.py` | Stratified quotas for scenario and degradation. New `certify` split. Images are hashed into manifests. All splits have been generated. |
+| `datagen/verify.py` | **Implemented** | `test_verify.py` | Recomputes ground truth from the line items, and checks hashes, quotas, duplicates and overlap between splits. Prints ids and counts only. |
 | `evaluate/stats.py` | **Implemented (new)** | `test_stats.py` | One-sided and two-sided Clopper–Pearson, risk–coverage/AURC/E-AURC, threshold *selection*, document-clustered bootstrap, document-level *certification*. |
 | `decide/evidence.py` | **Implemented (new)** | `test_decision.py` | Field-level evidence graph: observations (raw, normalised, operation, prompt id, page/region, abstention reason, best guess, logprobs, cache key) and checks. |
 | `decide/checks.py` | **Implemented (new)** | `test_decision.py` | 12 deterministic checks. Each gates one primary field; the other fields involved only get a feature. |
@@ -26,7 +27,7 @@ the pilot is waiting for a GPU. Patram has only been observed through the Playgr
 | `evaluate/runner.py`, `scripts/run_evaluation.sh` | **Implemented, no real run** | `test_runner.py` (test double) | read → fit → evaluate, with hash checks, a provenance check and a once-only rule for test splits. |
 | `evaluate/systems.py` (B0–B3, S, 5 ablations) | **Implemented, no real run** | `test_runner.py` (test double) | All systems share one stored evidence file. |
 | `playground/analyse.py` | **Implemented** | `test_playground_analysis.py` | Scores the logged reads and replays them through the checks. |
-| Splits `calib`, `certify`, `test_heldout`, `stress` | **Not generated** | — | Only `sample` and `dev` exist. |
+| Splits `calib`, `certify`, `test_heldout`, `stress` | **Generated 22 Dec, no Patram read yet** | `datagen/verify.py` passes | 300, 400, 250 and 140 documents. No document image or answer of these splits has been looked at. |
 | FastAPI backend and frontend | **Missing** | — | Deferred until inference works (directive priority). |
 | Results / metrics | **Playground observations only** | `test_playground_analysis.py` | 87 logged rows on small dev samples (PLAYGROUND_PLAN.md). **No coverage, risk or certification result exists.** |
 

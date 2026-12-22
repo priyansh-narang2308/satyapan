@@ -6,6 +6,7 @@ cd "$(dirname "$0")/.."
 export PYTHONPATH=src
 PY=${PYTHON:-.venv/bin/python}
 if [[ -n "${PATRAM_URL:-}" ]]; then
+  $PY -m satyapan.datagen.verify
   for s in calib certify test_heldout stress; do $PY -m satyapan.evaluate.runner read --split "$s"; done
 fi
 $PY -m satyapan.evaluate.runner fit
