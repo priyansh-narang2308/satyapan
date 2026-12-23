@@ -1,0 +1,212 @@
+# Speaker notes
+
+Written by `generate_deck.js` from `notes.js`; the same text is in the notes pane of the PowerPoint file. About five minutes in all.
+
+## 1. Cover
+
+**Purpose.** Say what Satyapan is in one breath.
+
+**The one message.** Every extracted field should come with a reason to trust it.
+
+**Say.** This is Satyapan. The word means verification. BharatGen's Patram 1.5 reads a GST invoice, and Satyapan decides which of those values can be trusted, which need a person, and which should be left blank. The invoice on this slide is one of our synthetic ones. Patram read the buyer's GSTIN three times. Two readings turned the letter O into a zero. The GSTIN's own check digit only fits the letter O.
+
+**Transition.** Why does a second opinion matter when the model reads so well?
+
+**Technical detail**
+
+- Invoice dev-0000 from the development set. The readings and the check-digit result are stored in app/static/site/pilot.json.
+- Track 3: how to make Patram's answers accurate enough to trust without a person checking each one.
+
+**Likely questions**
+
+- *Is this an official GST tool?* No. It is not connected to the GST portal or registry. A valid check digit means the number is well formed, not that the business is registered.
+
+## 2. The problem
+
+**Purpose.** Show that good reading and trustworthy data are different things.
+
+**The one message.** A value can be read perfectly and still be unsafe to use.
+
+**Say.** Look at this invoice. The figures say six lakh thirty-nine thousand. The words say six lakh forty-eight thousand. Patram read the figures correctly every time. The page contradicts itself, and an extraction tool would pass the number on without a word. On our 300 calibration invoices, one Patram reading gave 1,422 values for five key fields. 241 of them should not have been accepted. About half were misreadings. The rest came from pages that should not be accepted without a person.
+
+**Transition.** So we built the part that notices.
+
+**Technical detail**
+
+- Invoice calib-0022. Difference between figures and words: ₹9,000.
+- Unsafe kinds for one reading: 123 misread, 60 on documents that are not tax invoices, 19 words against figures, 19 printed sums that do not add up, 19 GSTINs printed with a bad check digit, 1 covered value.
+- Unsafe means the value is wrong, or the document needs a person even though the value was read correctly.
+- The set is deliberately difficult: half the images are damaged and more than half the invoices carry a planted difficulty. This is not an industry error rate.
+
+**Likely questions**
+
+- *Do real invoices fail this often?* We do not claim that. The set was built to be hard. It shows which failures exist, not how common they are in the field.
+- *Why count a correctly read value as unsafe?* If the invoice contradicts itself, posting either number without asking is the mistake.
+
+## 3. The solution
+
+**Purpose.** Show the real product and its four steps.
+
+**The one message.** Satyapan sits between extraction and the ledger.
+
+**Say.** This is the running application. The invoice is on the left. On the right is one field, the total, with every reading Patram gave and the checks that failed. A reviewer sees why the field was held, confirms or corrects it, and moves on. The checks are fixed rules, so the same evidence always gives the same decision.
+
+**Transition.** Here is what happens between the page and that decision.
+
+**Technical detail**
+
+- Both pictures are photographs of the app at localhost:8321, invoice calib-0027, taken by presentation/capture.mjs.
+- The app shows stored Patram 1.5 answers. Uploading a new invoice is planned, not built.
+- Until certification passes, the app does not auto-accept anything: fields that pass every check are still shown for confirmation.
+
+**Likely questions**
+
+- *Can I upload my own invoice?* Not yet. The model needs a GPU with about 20 GB of memory, and we ran it in batches on Kaggle. The pipeline takes any image; the live service is the missing part.
+
+## 4. How it works
+
+**Purpose.** Separate what the model does from what we built.
+
+**The one message.** Patram does all the reading. Satyapan does all the deciding.
+
+**Say.** Green is Patram. It reads the whole page as structured data, then each field alone, and then any field still in doubt again from an enlarged half of the page. White is Satyapan. It lines up the readings, records them as evidence, runs eleven fixed checks and routes every field to one of three outcomes. No language model takes part in the decision.
+
+**Transition.** Let us look at exactly what we ask Patram.
+
+**Technical detail**
+
+- Code: src/satyapan/pipeline.py (reads), decide/evidence.py, decide/checks.py, decide/policy.py.
+- Weights pinned to revision 02bef1fe, BF16, greedy decoding, two T4 GPUs on Kaggle.
+- The image encoding is reused between questions about the same page. In our test this was 3.8 times faster and gave identical text on all 358 answers.
+
+**Likely questions**
+
+- *Why not ask the model to check itself?* We tried on the development set. Patram said the sums add up on both invoices where they do not. Arithmetic belongs in code.
+- *What about PDFs?* One page image at a time today. PDFs and multi-page invoices are not supported.
+
+## 5. Patram integration
+
+**Purpose.** Show real use of several Patram 1.5 abilities, and be clear about the ones we left out.
+
+**The one message.** We use Patram as a careful reader that can be asked in different ways.
+
+**Say.** All of these answers are for the same blurred invoice. Asked for everything at once, Patram offers a GSTIN with characters missing. Asked for that field alone, it says it does not know, and says why. That honesty is a Patram ability, and we treat it as evidence. Because Patram works from the page image, the layout, the table and the damage are all visible to it.
+
+**Transition.** Now the part that is ours.
+
+**Technical detail**
+
+- Prompts are frozen at version v1 in src/satyapan/patram/prompts.py.
+- Three page questions: document type and title, image quality, and any instruction printed for a computer. Text on the page is treated as data, never as an instruction.
+- Table reading is used through the line_items list in the JSON answer. The separate table-parsing mode was tried on the development set only.
+
+**Likely questions**
+
+- *Do you fine-tune?* No. The open weights are used as released.
+- *Why not Patram's own confidence?* We used the token probabilities as a baseline. The results slide shows how that compares.
+
+## 6. The innovation
+
+**Purpose.** Show the core idea on one real case.
+
+**The one message.** Agreement is not enough. The page has to agree with itself.
+
+**Say.** This is the most useful case we found. Patram read the total three times. Two readings agree on 27,544. A voting system would accept it. But the taxable value plus the tax comes to 27,541 after rounding, and the amount in words says 27,541. Both checks fail, so the field goes to a person. The printed total is 27,541. The majority was wrong, and the invoice itself told us.
+
+**Transition.** One good case proves nothing, so how do we test it?
+
+**Technical detail**
+
+- Invoice calib-0027. Taxable 23,538.00 plus tax 4,002.84 is 27,540.84; the invoice rounds to 27,541. The check allows ₹1 for rounding.
+- Only the two GSTINs and three amounts can ever be accepted. Invoice number, date and place of supply have no cross-check on the page, so a person always confirms them.
+- Outcomes on calibration (2,400 fields): 1,005 accept, 1,301 review, 94 abstain.
+
+**Likely questions**
+
+- *Does the GSTIN check digit catch everything?* It catches a single wrong character, which we tested. Two mistakes can cancel out, and it cannot tell whether a business is registered.
+- *Where is the evidence located on the page?* We record the field, the kind of reading and the half of the page used. We do not draw boxes around the source text.
+
+## 7. How we test
+
+**Purpose.** Show that the test was designed before the results.
+
+**The one message.** Data used to build the rules is never used to prove them.
+
+**Say.** We generated 1,240 synthetic invoices in five separate sets, because no public GST invoice set has labels for when a system should refuse. The rules were chosen on the calibration set and then frozen. Certification uses 400 different invoices and is scored once. The pass mark was fixed beforehand: no invoice with an unsafe accepted field, out of at least 299. After that come two layouts the system has never seen, a stress set, and 100 real public receipts.
+
+**Transition.** Here is what we can show today.
+
+**Technical detail**
+
+- Protocol: docs/EVALUATION_PROTOCOL.md, written on 21 December before any Patram output existed. Later changes are dated in docs/EXPERIMENTS.md.
+- Zero failures in 299 independent invoices gives a one-sided 95% Clopper-Pearson upper bound of 1%.
+- Every image has a SHA-256 hash in data/manifests. The five sets use different random seeds.
+- Baselines run on the same stored Patram answers, so the comparison is fair.
+
+**Likely questions**
+
+- *Why synthetic data?* Real invoices carry personal and business data, and we would not know the right answer for each hard case. The public receipts test real photographs.
+- *What if certification fails?* We report the bound we actually get and do not claim 1%.
+
+## 8. Results
+
+**Purpose.** Give the numbers, the cost and the gap.
+
+**The one message.** The checks remove the unsafe values on the calibration set, at the cost of more review.
+
+**Say.** On 300 calibration invoices, one reading let 241 unsafe values through. Requiring two readings to agree left 158. Satyapan accepted 1,005 values and none was unsafe. If we instead take Patram's 1,005 most confident answers, about 129 are unsafe. The price is 219 correct values that a person had to look at. And the important caution: we chose the rules on these same invoices. The certification test on 400 others has not been scored.
+
+**Transition.** What can this do today, and what can it not do?
+
+**Technical detail**
+
+- Denominator: 1,500 values, five fields on 300 invoices. Accepted: one reading 1,422, two readings 1,252, Satyapan with invoice checks off 1,096, Satyapan 1,005.
+- Invoices with at least one unsafe accepted value: 142, 101, 40 and 0 of 300.
+- All numbers come from presentation/metrics.json, computed from results/evidence/calib.jsonl by presentation/metrics.py.
+- The confidence curve ranks single readings by mean token log-probability. Tied scores make the count at 1,005 either 129 or 130.
+
+**Likely questions**
+
+- *So is it 100% accurate?* No. Zero unsafe values on data used to choose the rules is what you would hope to see, not proof. The certification result will be the first fair number.
+- *Is one third of values going to review too many?* Of the 495 held, 219 were correct. The others were wrong, missing or on pages that need a person.
+
+## 9. Use and limits
+
+**Purpose.** Be useful and honest about scope.
+
+**The one message.** A working prototype for one document type, with clear gaps.
+
+**Say.** This is for anyone who types purchase invoices into accounting software: small businesses, their accountants and accounts-payable teams. The value is in where people spend attention. In this picture the place of supply is not on the invoice. The system leaves it empty and says why, instead of guessing. The right-hand column is what we have not done.
+
+**Transition.** To close.
+
+**Technical detail**
+
+- The review screen, evidence view, corrections and JSON export work today on stored reads.
+- Tests: 252 automated tests pass.
+- Production would need a hosted GPU, access control, an audit log, tests on real invoices with permission, and links to accounting software.
+
+**Likely questions**
+
+- *Who are your users?* We have no customers and claim none. The need is our reasoning from the workflow, not a field study.
+- *Does it work for other documents?* The approach needs a document that repeats its facts. Receipts are next; code for them exists but has not been run.
+
+## 10. Close
+
+**Purpose.** Leave one sentence behind.
+
+**The one message.** Patram reads the page. Satyapan verifies the evidence.
+
+**Say.** Patram reads the page. Satyapan verifies the evidence. The code, the data, the prompts and the evaluation are in the repository, and there is a film of the application running. Thank you.
+
+**Transition.** Questions.
+
+**Technical detail**
+
+- Repository: github.com/priyansh-narang2308/satyapan
+- Film: youtu.be/c8v992e_H70
+- There is no hosted live demo. The application runs locally from the repository.
+
+**Likely questions**
+
+- *What would you do with another month?* Host the model, test on real invoices with permission, and extend the checks to purchase orders and delivery notes.

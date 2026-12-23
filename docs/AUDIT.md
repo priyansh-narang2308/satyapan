@@ -16,7 +16,7 @@ The repository is the source of truth. **Implemented** means code exists *and* t
 | `datagen/verify.py` | **Implemented** | `test_verify.py` | Recomputes ground truth from the line items, and checks hashes, quotas, duplicates and overlap between splits. Prints ids and counts only. |
 | `evaluate/stats.py` | **Implemented (new)** | `test_stats.py` | One-sided and two-sided Clopper–Pearson, risk–coverage/AURC/E-AURC, threshold *selection*, document-clustered bootstrap, document-level *certification*. |
 | `decide/evidence.py` | **Implemented (new)** | `test_decision.py` | Field-level evidence graph: observations (raw, normalised, operation, prompt id, page/region, abstention reason, best guess, logprobs, cache key) and checks. |
-| `decide/checks.py` | **Implemented (new)** | `test_decision.py` | 12 deterministic checks. Each gates one primary field; the other fields involved only get a feature. |
+| `decide/checks.py` | **Implemented (new)** | `test_decision.py` | 11 deterministic checks. Each gates one primary field; the other fields involved only get a feature. |
 | `decide/policy.py` | **Implemented (new)** | `test_decision.py` | Hard gates → logistic risk model → frozen τ. A best guess is never promoted to ACCEPT. With no calibrated model, the policy never ACCEPTs. |
 | `extract/parse.py` | Implemented | `test_parse.py` | JSON repair and abstention parser. Handles the blur tags and refusals **seen in real Playground outputs**. The open weights use the same forms in the pilot. |
 | `patram/client.py` | **Used in the pilot** | `test_client.py` | OpenAI-style client and response cache. Sends no system message, because Patram's template rejects one. |

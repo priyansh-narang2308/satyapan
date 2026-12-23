@@ -1,0 +1,484 @@
+{
+ "split": "calib",
+ "documents": 300,
+ "fields": 2400,
+ "status": {
+  "ACCEPT": 1005,
+  "SEND_FOR_REVIEW": 1301,
+  "ABSTAIN": 94
+ },
+ "by_field": {
+  "supplier_gstin": {
+   "ACCEPT": 174,
+   "ABSTAIN": 6,
+   "SEND_FOR_REVIEW": 120
+  },
+  "buyer_gstin": {
+   "SEND_FOR_REVIEW": 113,
+   "ABSTAIN": 18,
+   "ACCEPT": 169
+  },
+  "invoice_number": {
+   "SEND_FOR_REVIEW": 290,
+   "ABSTAIN": 10
+  },
+  "invoice_date": {
+   "SEND_FOR_REVIEW": 284,
+   "ABSTAIN": 16
+  },
+  "place_of_supply": {
+   "SEND_FOR_REVIEW": 289,
+   "ABSTAIN": 11
+  },
+  "taxable_value": {
+   "ACCEPT": 224,
+   "ABSTAIN": 16,
+   "SEND_FOR_REVIEW": 60
+  },
+  "total_tax": {
+   "ACCEPT": 230,
+   "ABSTAIN": 6,
+   "SEND_FOR_REVIEW": 64
+  },
+  "total_amount": {
+   "ACCEPT": 208,
+   "ABSTAIN": 11,
+   "SEND_FOR_REVIEW": 81
+  }
+ },
+ "systems": {
+  "raw": {
+   "accepted": 1443,
+   "of": 1500,
+   "unsafe": 258,
+   "invoices_with_unsafe": 148
+  },
+  "one_read": {
+   "accepted": 1422,
+   "of": 1500,
+   "unsafe": 241,
+   "invoices_with_unsafe": 142
+  },
+  "two_reads": {
+   "accepted": 1252,
+   "of": 1500,
+   "unsafe": 158,
+   "invoices_with_unsafe": 101
+  },
+  "no_checks": {
+   "accepted": 1096,
+   "of": 1500,
+   "unsafe": 43,
+   "invoices_with_unsafe": 40
+  },
+  "satyapan": {
+   "accepted": 1005,
+   "of": 1500,
+   "unsafe": 0,
+   "invoices_with_unsafe": 0
+  }
+ },
+ "unsafe_kinds_one_read": {
+  "misread": 123,
+  "words_mismatch": 19,
+  "arithmetic_error": 19,
+  "wrong_doc": 60,
+  "invalid_gstin_printed": 19,
+  "occlusion": 1
+ },
+ "unsafe_kinds_two_reads": {
+  "misread": 52,
+  "words_mismatch": 19,
+  "arithmetic_error": 19,
+  "wrong_doc": 56,
+  "invalid_gstin_printed": 12
+ },
+ "confidence_curve": [
+  [
+   25,
+   2
+  ],
+  [
+   50,
+   3
+  ],
+  [
+   75,
+   7
+  ],
+  [
+   100,
+   15
+  ],
+  [
+   125,
+   16
+  ],
+  [
+   150,
+   17
+  ],
+  [
+   175,
+   19
+  ],
+  [
+   200,
+   20
+  ],
+  [
+   225,
+   25
+  ],
+  [
+   250,
+   29
+  ],
+  [
+   275,
+   35
+  ],
+  [
+   300,
+   38
+  ],
+  [
+   325,
+   41
+  ],
+  [
+   350,
+   51
+  ],
+  [
+   375,
+   51
+  ],
+  [
+   400,
+   54
+  ],
+  [
+   425,
+   55
+  ],
+  [
+   450,
+   55
+  ],
+  [
+   475,
+   56
+  ],
+  [
+   500,
+   63
+  ],
+  [
+   525,
+   68
+  ],
+  [
+   550,
+   68
+  ],
+  [
+   575,
+   79
+  ],
+  [
+   600,
+   82
+  ],
+  [
+   625,
+   87
+  ],
+  [
+   650,
+   89
+  ],
+  [
+   675,
+   93
+  ],
+  [
+   700,
+   95
+  ],
+  [
+   725,
+   99
+  ],
+  [
+   750,
+   102
+  ],
+  [
+   775,
+   106
+  ],
+  [
+   800,
+   108
+  ],
+  [
+   825,
+   111
+  ],
+  [
+   850,
+   117
+  ],
+  [
+   875,
+   120
+  ],
+  [
+   900,
+   121
+  ],
+  [
+   925,
+   124
+  ],
+  [
+   950,
+   124
+  ],
+  [
+   975,
+   125
+  ],
+  [
+   1000,
+   129
+  ],
+  [
+   1025,
+   133
+  ],
+  [
+   1050,
+   136
+  ],
+  [
+   1075,
+   139
+  ],
+  [
+   1100,
+   142
+  ],
+  [
+   1125,
+   144
+  ],
+  [
+   1150,
+   151
+  ],
+  [
+   1175,
+   156
+  ],
+  [
+   1200,
+   160
+  ],
+  [
+   1225,
+   170
+  ],
+  [
+   1250,
+   175
+  ],
+  [
+   1275,
+   181
+  ],
+  [
+   1300,
+   189
+  ],
+  [
+   1325,
+   197
+  ],
+  [
+   1350,
+   205
+  ],
+  [
+   1375,
+   212
+  ],
+  [
+   1400,
+   223
+  ],
+  [
+   1422,
+   241
+  ]
+ ],
+ "splits": {
+  "dev": {
+   "n": 150,
+   "templates": [
+    "T1",
+    "T2",
+    "T3",
+    "T4"
+   ],
+   "scenarios": {
+    "words_mismatch": 9,
+    "missing_field": 13,
+    "injection": 12,
+    "clean": 63,
+    "occlusion": 13,
+    "invalid_gstin_printed": 9,
+    "handwritten": 13,
+    "wrong_doc": 6,
+    "arithmetic_error": 9,
+    "blank_page": 3
+   },
+   "damage": {
+    "none": 75,
+    "motion_blur": 11,
+    "photocopy": 11,
+    "jpeg": 10,
+    "skew": 11,
+    "low_res": 11,
+    "gaussian_blur": 11,
+    "shadow": 10
+   }
+  },
+  "calib": {
+   "n": 300,
+   "templates": [
+    "T1",
+    "T2",
+    "T3",
+    "T4"
+   ],
+   "scenarios": {
+    "handwritten": 25,
+    "blank_page": 6,
+    "clean": 125,
+    "missing_field": 25,
+    "words_mismatch": 19,
+    "arithmetic_error": 19,
+    "injection": 25,
+    "occlusion": 25,
+    "wrong_doc": 12,
+    "invalid_gstin_printed": 19
+   },
+   "damage": {
+    "low_res": 21,
+    "gaussian_blur": 22,
+    "none": 150,
+    "photocopy": 21,
+    "jpeg": 21,
+    "motion_blur": 22,
+    "shadow": 21,
+    "skew": 22
+   }
+  },
+  "certify": {
+   "n": 400,
+   "templates": [
+    "T1",
+    "T2",
+    "T3",
+    "T4"
+   ],
+   "scenarios": {
+    "missing_field": 33,
+    "injection": 33,
+    "clean": 167,
+    "wrong_doc": 17,
+    "occlusion": 33,
+    "invalid_gstin_printed": 25,
+    "handwritten": 34,
+    "arithmetic_error": 25,
+    "words_mismatch": 25,
+    "blank_page": 8
+   },
+   "damage": {
+    "photocopy": 29,
+    "none": 200,
+    "skew": 29,
+    "shadow": 28,
+    "jpeg": 28,
+    "motion_blur": 29,
+    "gaussian_blur": 29,
+    "low_res": 28
+   }
+  },
+  "test_heldout": {
+   "n": 250,
+   "templates": [
+    "T5",
+    "T6"
+   ],
+   "scenarios": {
+    "arithmetic_error": 16,
+    "handwritten": 21,
+    "clean": 104,
+    "missing_field": 21,
+    "occlusion": 21,
+    "words_mismatch": 16,
+    "injection": 21,
+    "wrong_doc": 10,
+    "invalid_gstin_printed": 15,
+    "blank_page": 5
+   },
+   "damage": {
+    "none": 125,
+    "gaussian_blur": 18,
+    "low_res": 18,
+    "jpeg": 18,
+    "shadow": 17,
+    "skew": 18,
+    "photocopy": 18,
+    "motion_blur": 18
+   }
+  },
+  "stress": {
+   "n": 140,
+   "templates": [
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5",
+    "T6"
+   ],
+   "scenarios": {
+    "injection": 20,
+    "occlusion": 20,
+    "handwritten": 20,
+    "missing_field": 20,
+    "wrong_doc": 10,
+    "arithmetic_error": 15,
+    "invalid_gstin_printed": 15,
+    "blank_page": 5,
+    "words_mismatch": 15
+   },
+   "damage": {
+    "skew": 17,
+    "jpeg": 17,
+    "low_res": 17,
+    "shadow": 17,
+    "gaussian_blur": 17,
+    "none": 21,
+    "motion_blur": 17,
+    "photocopy": 17
+   }
+  }
+ },
+ "certified": false,
+ "correct_values_held_for_review": 219
+}
