@@ -1,0 +1,5 @@
+# Large and rebuilt by the steps in PRODUCTION_NOTES.md
+audio/*.wav
+audio/lines/
+recording/
+assets/

@@ -1,0 +1,195 @@
+1
+00:00:01,207 --> 00:00:04,981
+An invoice can look complete
+and still hide a costly mistake.
+
+2
+00:00:05,021 --> 00:00:07,381
+A blurred digit, a mismatched total,
+
+3
+00:00:07,421 --> 00:00:11,446
+or a missing field can quietly
+become bad data downstream.
+
+4
+00:00:13,707 --> 00:00:17,705
+Satyapan is a GST invoice
+verification system,
+
+5
+00:00:17,745 --> 00:00:19,856
+built to make those errors visible.
+
+6
+00:00:19,896 --> 00:00:23,481
+BharatGen's Patram 1.5 reads the page.
+
+7
+00:00:23,521 --> 00:00:28,121
+Satyapan checks every reading against
+the document, and against itself.
+
+8
+00:00:29,120 --> 00:00:33,704
+This is the review desk. Every invoice
+here has been read by Patram.
+
+9
+00:00:33,744 --> 00:00:38,357
+It reads the whole page first, then
+goes back and reads each field on its own.
+
+10
+00:00:38,397 --> 00:00:42,164
+It finds the GSTINs,
+the dates and the amounts,
+
+11
+00:00:42,204 --> 00:00:44,525
+and it interprets the line-item table.
+
+12
+00:00:44,565 --> 00:00:49,615
+A value is not just a number. It stays
+connected to every reading behind it.
+
+13
+00:00:50,897 --> 00:00:57,157
+Then come deterministic checks.
+The GSTIN check digit. The tax arithmetic.
+
+14
+00:00:57,197 --> 00:01:00,385
+The total in figures,
+against the total in words.
+
+15
+00:01:00,425 --> 00:01:04,230
+Here, all three readings agree,
+and the arithmetic adds up.
+
+16
+00:01:04,270 --> 00:01:07,191
+But the figures say six lakh
+thirty-nine thousand.
+
+17
+00:01:07,231 --> 00:01:09,503
+The words say six lakh forty-eight.
+
+18
+00:01:09,543 --> 00:01:14,359
+The invoice contradicts itself, so
+Satyapan keeps the contradiction visible,
+
+19
+00:01:14,399 --> 00:01:16,949
+instead of quietly choosing a value.
+
+20
+00:01:18,253 --> 00:01:21,481
+Now, a difficult case.
+A badly blurred scan.
+
+21
+00:01:21,521 --> 00:01:24,835
+Patram first reads the total
+as twenty-seven thousand,
+
+22
+00:01:24,875 --> 00:01:26,504
+five hundred and forty.
+
+23
+00:01:26,544 --> 00:01:30,191
+So its OCR 3.0 mode
+reads that field alone,
+
+24
+00:01:30,231 --> 00:01:35,230
+and then again on an enlarged half
+of the page. Now it ends in forty-four.
+
+25
+00:01:35,270 --> 00:01:39,634
+Neither is right. The arithmetic fails.
+And the words say forty-one.
+
+26
+00:01:39,674 --> 00:01:42,649
+One digit. Caught, before it became data.
+
+27
+00:01:44,040 --> 00:01:48,700
+Every field ends in one of three ways.
+It is accepted, sent for review,
+
+28
+00:01:48,740 --> 00:01:51,752
+or left open, because Satyapan abstains.
+
+29
+00:01:51,792 --> 00:01:56,302
+Here, the place of supply is not
+on the page. Patram says it doesn't know,
+
+30
+00:01:56,342 --> 00:01:58,277
+and Satyapan leaves it empty.
+
+31
+00:01:58,317 --> 00:02:02,476
+And even a field that passes
+every check still waits for a person,
+
+32
+00:02:02,516 --> 00:02:07,291
+until the frozen rules are certified
+on four hundred unseen invoices.
+
+33
+00:02:08,500 --> 00:02:12,542
+We measured this on three hundred
+synthetic invoices, with blur,
+
+34
+00:02:12,582 --> 00:02:16,265
+missing fields, conflicting
+totals and wrong documents.
+
+35
+00:02:16,305 --> 00:02:18,738
+On the five fields that
+can be cross-checked,
+
+36
+00:02:18,778 --> 00:02:24,975
+one reading from Patram gave 241 answers
+that were wrong, or needed a person.
+
+37
+00:02:25,015 --> 00:02:30,053
+Satyapan's rules would accept 1,005
+values, and none of them were.
+
+38
+00:02:30,093 --> 00:02:34,093
+But the rules were chosen on this same
+data, so this is not proof.
+
+39
+00:02:34,133 --> 00:02:38,021
+Unseen invoices and two new
+layouts are the real test.
+
+40
+00:02:39,738 --> 00:02:42,740
+Satyapan connects
+every decision to evidence.
+
+41
+00:02:42,780 --> 00:02:48,227
+Patram reads the page. Satyapan checks
+the evidence, and knows when not to guess.
+

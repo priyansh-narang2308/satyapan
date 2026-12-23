@@ -1,0 +1,2913 @@
+{
+ "fps": 30,
+ "total": 170.9,
+ "scenes": [
+  {
+   "id": "s1",
+   "start": 0.0,
+   "end": 12.1667
+  },
+  {
+   "id": "s2",
+   "start": 12.1667,
+   "end": 28.5
+  },
+  {
+   "id": "s3",
+   "start": 28.5,
+   "end": 50.0667
+  },
+  {
+   "id": "s4",
+   "start": 50.0667,
+   "end": 77.4
+  },
+  {
+   "id": "s5",
+   "start": 77.4,
+   "end": 103.2333
+  },
+  {
+   "id": "s6",
+   "start": 103.2333,
+   "end": 127.7
+  },
+  {
+   "id": "s7",
+   "start": 127.7,
+   "end": 158.7
+  },
+  {
+   "id": "s8",
+   "start": 158.7,
+   "end": 170.9
+  }
+ ],
+ "lines": [
+  {
+   "id": "s1_1",
+   "text": "An invoice can look complete and still hide a costly mistake.",
+   "start": 1.2,
+   "end": 4.596,
+   "words": [
+    [
+     "An",
+     1.207,
+     1.307
+    ],
+    [
+     "invoice",
+     1.307,
+     1.757
+    ],
+    [
+     "can",
+     1.757,
+     1.882
+    ],
+    [
+     "look",
+     1.882,
+     2.082
+    ],
+    [
+     "complete",
+     2.082,
+     2.82
+    ],
+    [
+     "and",
+     2.82,
+     2.957
+    ],
+    [
+     "still",
+     2.957,
+     3.257
+    ],
+    [
+     "hide",
+     3.257,
+     3.469
+    ],
+    [
+     "a",
+     3.469,
+     3.545
+    ],
+    [
+     "costly",
+     3.545,
+     4.045
+    ],
+    [
+     "mistake",
+     4.045,
+     4.782
+    ],
+    [
+     ".",
+     4.782,
+     4.957
+    ]
+   ]
+  },
+  {
+   "id": "s1_2",
+   "text": "A blurred digit, a mismatched total, or a missing field can quietly become bad data downstream.",
+   "start": 5.016,
+   "end": 10.873,
+   "words": [
+    [
+     "A",
+     5.021,
+     5.096
+    ],
+    [
+     "blurred",
+     5.096,
+     5.421
+    ],
+    [
+     "digit",
+     5.421,
+     5.971
+    ],
+    [
+     ",",
+     5.971,
+     6.071
+    ],
+    [
+     "a",
+     6.071,
+     6.171
+    ],
+    [
+     "mismatched",
+     6.171,
+     6.671
+    ],
+    [
+     "total",
+     6.671,
+     7.321
+    ],
+    [
+     ",",
+     7.321,
+     7.421
+    ],
+    [
+     "or",
+     7.421,
+     7.546
+    ],
+    [
+     "a",
+     7.546,
+     7.646
+    ],
+    [
+     "missing",
+     7.646,
+     7.983
+    ],
+    [
+     "field",
+     7.983,
+     8.396
+    ],
+    [
+     "can",
+     8.396,
+     8.583
+    ],
+    [
+     "quietly",
+     8.583,
+     9.121
+    ],
+    [
+     "become",
+     9.121,
+     9.496
+    ],
+    [
+     "bad",
+     9.496,
+     9.821
+    ],
+    [
+     "data",
+     9.821,
+     10.121
+    ],
+    [
+     "downstream",
+     10.121,
+     11.096
+    ],
+    [
+     ".",
+     11.096,
+     11.246
+    ]
+   ]
+  },
+  {
+   "id": "s2_1",
+   "text": "Satyapan is a GST invoice verification system, built to make those errors visible.",
+   "start": 13.667,
+   "end": 19.448,
+   "words": [
+    [
+     "Satyapan",
+     13.707,
+     14.445
+    ],
+    [
+     "is",
+     14.445,
+     14.607
+    ],
+    [
+     "a",
+     14.607,
+     14.744
+    ],
+    [
+     "GST",
+     14.744,
+     15.769
+    ],
+    [
+     "invoice",
+     15.769,
+     16.207
+    ],
+    [
+     "verification",
+     16.207,
+     16.932
+    ],
+    [
+     "system",
+     16.932,
+     17.607
+    ],
+    [
+     ",",
+     17.607,
+     17.745
+    ],
+    [
+     "built",
+     17.745,
+     18.032
+    ],
+    [
+     "to",
+     18.032,
+     18.12
+    ],
+    [
+     "make",
+     18.12,
+     18.332
+    ],
+    [
+     "those",
+     18.332,
+     18.595
+    ],
+    [
+     "errors",
+     18.595,
+     18.982
+    ],
+    [
+     "visible",
+     18.982,
+     19.682
+    ],
+    [
+     ".",
+     19.682,
+     19.832
+    ]
+   ]
+  },
+  {
+   "id": "s2_2",
+   "text": "BharatGen's Patram 1.5 reads the page. Satyapan checks every reading against the document, and against itself.",
+   "start": 19.868,
+   "end": 27.595,
+   "words": [
+    [
+     "BharatGen",
+     19.896,
+     20.371
+    ],
+    [
+     "'s",
+     20.371,
+     20.446
+    ],
+    [
+     "Patram",
+     20.446,
+     20.971
+    ],
+    [
+     "1.5",
+     20.971,
+     21.996
+    ],
+    [
+     "reads",
+     21.996,
+     22.371
+    ],
+    [
+     "the",
+     22.371,
+     22.471
+    ],
+    [
+     "page",
+     22.471,
+     23.321
+    ],
+    [
+     ".",
+     23.321,
+     23.521
+    ],
+    [
+     "Satyapan",
+     23.521,
+     24.109
+    ],
+    [
+     "checks",
+     24.109,
+     24.559
+    ],
+    [
+     "every",
+     24.559,
+     24.896
+    ],
+    [
+     "reading",
+     24.896,
+     25.246
+    ],
+    [
+     "against",
+     25.246,
+     25.583
+    ],
+    [
+     "the",
+     25.583,
+     25.671
+    ],
+    [
+     "document",
+     25.671,
+     26.371
+    ],
+    [
+     ",",
+     26.371,
+     26.471
+    ],
+    [
+     "and",
+     26.471,
+     26.596
+    ],
+    [
+     "against",
+     26.596,
+     26.996
+    ],
+    [
+     "itself",
+     26.996,
+     27.771
+    ],
+    [
+     ".",
+     27.771,
+     27.921
+    ]
+   ]
+  },
+  {
+   "id": "s3_1",
+   "text": "This is the review desk. Every invoice here has been read by Patram.",
+   "start": 29.1,
+   "end": 33.324,
+   "words": [
+    [
+     "This",
+     29.12,
+     29.433
+    ],
+    [
+     "is",
+     29.433,
+     29.62
+    ],
+    [
+     "the",
+     29.62,
+     29.72
+    ],
+    [
+     "review",
+     29.72,
+     30.12
+    ],
+    [
+     "desk",
+     30.12,
+     30.745
+    ],
+    [
+     ".",
+     30.745,
+     30.907
+    ],
+    [
+     "Every",
+     30.907,
+     31.282
+    ],
+    [
+     "invoice",
+     31.282,
+     31.745
+    ],
+    [
+     "here",
+     31.745,
+     31.97
+    ],
+    [
+     "has",
+     31.97,
+     32.145
+    ],
+    [
+     "been",
+     32.145,
+     32.345
+    ],
+    [
+     "read",
+     32.345,
+     32.595
+    ],
+    [
+     "by",
+     32.595,
+     32.77
+    ],
+    [
+     "Patram",
+     32.77,
+     33.545
+    ],
+    [
+     ".",
+     33.545,
+     33.695
+    ]
+   ]
+  },
+  {
+   "id": "s3_2",
+   "text": "It reads the whole page first, then goes back and reads each field on its own.",
+   "start": 33.744,
+   "end": 37.977,
+   "words": [
+    [
+     "It",
+     33.744,
+     33.854
+    ],
+    [
+     "reads",
+     33.854,
+     34.179
+    ],
+    [
+     "the",
+     34.179,
+     34.279
+    ],
+    [
+     "whole",
+     34.279,
+     34.529
+    ],
+    [
+     "page",
+     34.529,
+     34.879
+    ],
+    [
+     "first",
+     34.879,
+     35.504
+    ],
+    [
+     ",",
+     35.504,
+     35.604
+    ],
+    [
+     "then",
+     35.604,
+     35.779
+    ],
+    [
+     "goes",
+     35.779,
+     36.029
+    ],
+    [
+     "back",
+     36.029,
+     36.354
+    ],
+    [
+     "and",
+     36.354,
+     36.479
+    ],
+    [
+     "reads",
+     36.479,
+     36.816
+    ],
+    [
+     "each",
+     36.816,
+     37.104
+    ],
+    [
+     "field",
+     37.104,
+     37.367
+    ],
+    [
+     "on",
+     37.367,
+     37.467
+    ],
+    [
+     "its",
+     37.467,
+     37.604
+    ],
+    [
+     "own",
+     37.604,
+     38.204
+    ],
+    [
+     ".",
+     38.204,
+     38.354
+    ]
+   ]
+  },
+  {
+   "id": "s3_3",
+   "text": "It finds the GSTINs, the dates and the amounts, and it interprets the line-item table.",
+   "start": 38.397,
+   "end": 44.135,
+   "words": [
+    [
+     "It",
+     38.397,
+     38.504
+    ],
+    [
+     "finds",
+     38.504,
+     38.842
+    ],
+    [
+     "the",
+     38.842,
+     38.942
+    ],
+    [
+     "GSTINs",
+     38.942,
+     40.504
+    ],
+    [
+     ",",
+     40.504,
+     40.629
+    ],
+    [
+     "the",
+     40.629,
+     40.767
+    ],
+    [
+     "dates",
+     40.767,
+     41.204
+    ],
+    [
+     "and",
+     41.204,
+     41.316
+    ],
+    [
+     "the",
+     41.316,
+     41.404
+    ],
+    [
+     "amounts",
+     41.404,
+     42.104
+    ],
+    [
+     ",",
+     42.104,
+     42.204
+    ],
+    [
+     "and",
+     42.204,
+     42.317
+    ],
+    [
+     "it",
+     42.317,
+     42.391
+    ],
+    [
+     "interprets",
+     42.391,
+     42.979
+    ],
+    [
+     "the",
+     42.979,
+     43.104
+    ],
+    [
+     "line-item",
+     43.104,
+     43.654
+    ],
+    [
+     "table",
+     43.654,
+     44.354
+    ],
+    [
+     ".",
+     44.354,
+     44.504
+    ]
+   ]
+  },
+  {
+   "id": "s3_4",
+   "text": "A value is not just a number. It stays connected to every reading behind it.",
+   "start": 44.555,
+   "end": 49.074,
+   "words": [
+    [
+     "A",
+     44.565,
+     44.64
+    ],
+    [
+     "value",
+     44.64,
+     45.103
+    ],
+    [
+     "is",
+     45.103,
+     45.265
+    ],
+    [
+     "not",
+     45.265,
+     45.49
+    ],
+    [
+     "just",
+     45.49,
+     45.703
+    ],
+    [
+     "a",
+     45.703,
+     45.765
+    ],
+    [
+     "number",
+     45.765,
+     46.44
+    ],
+    [
+     ".",
+     46.44,
+     46.565
+    ],
+    [
+     "It",
+     46.565,
+     46.765
+    ],
+    [
+     "stays",
+     46.765,
+     47.19
+    ],
+    [
+     "connected",
+     47.19,
+     47.665
+    ],
+    [
+     "to",
+     47.665,
+     47.803
+    ],
+    [
+     "every",
+     47.803,
+     48.14
+    ],
+    [
+     "reading",
+     48.14,
+     48.44
+    ],
+    [
+     "behind",
+     48.44,
+     48.84
+    ],
+    [
+     "it",
+     48.84,
+     49.265
+    ],
+    [
+     ".",
+     49.265,
+     49.415
+    ]
+   ]
+  },
+  {
+   "id": "s4_1",
+   "text": "Then come deterministic checks. The GSTIN check digit. The tax arithmetic. The total in figures, against the total in words.",
+   "start": 50.867,
+   "end": 59.969,
+   "words": [
+    [
+     "Then",
+     50.897,
+     51.097
+    ],
+    [
+     "come",
+     51.097,
+     51.347
+    ],
+    [
+     "deterministic",
+     51.347,
+     52.21
+    ],
+    [
+     "checks",
+     52.21,
+     52.997
+    ],
+    [
+     ".",
+     52.997,
+     53.11
+    ],
+    [
+     "The",
+     53.11,
+     53.26
+    ],
+    [
+     "GSTIN",
+     53.26,
+     54.535
+    ],
+    [
+     "check",
+     54.535,
+     54.797
+    ],
+    [
+     "digit",
+     54.797,
+     55.472
+    ],
+    [
+     ".",
+     55.472,
+     55.572
+    ],
+    [
+     "The",
+     55.572,
+     55.709
+    ],
+    [
+     "tax",
+     55.709,
+     56.147
+    ],
+    [
+     "arithmetic",
+     56.147,
+     57.097
+    ],
+    [
+     ".",
+     57.097,
+     57.197
+    ],
+    [
+     "The",
+     57.197,
+     57.31
+    ],
+    [
+     "total",
+     57.31,
+     57.722
+    ],
+    [
+     "in",
+     57.722,
+     57.884
+    ],
+    [
+     "figures",
+     57.884,
+     58.397
+    ],
+    [
+     ",",
+     58.397,
+     58.472
+    ],
+    [
+     "against",
+     58.472,
+     58.835
+    ],
+    [
+     "the",
+     58.835,
+     58.922
+    ],
+    [
+     "total",
+     58.922,
+     59.297
+    ],
+    [
+     "in",
+     59.297,
+     59.422
+    ],
+    [
+     "words",
+     59.422,
+     60.147
+    ],
+    [
+     ".",
+     60.147,
+     60.297
+    ]
+   ]
+  },
+  {
+   "id": "s4_2",
+   "text": "Here, all three readings agree, and the arithmetic adds up.",
+   "start": 60.389,
+   "end": 63.85,
+   "words": [
+    [
+     "Here",
+     60.425,
+     60.75
+    ],
+    [
+     ",",
+     60.75,
+     60.838
+    ],
+    [
+     "all",
+     60.838,
+     61.113
+    ],
+    [
+     "three",
+     61.113,
+     61.35
+    ],
+    [
+     "readings",
+     61.35,
+     61.7
+    ],
+    [
+     "agree",
+     61.7,
+     62.275
+    ],
+    [
+     ",",
+     62.275,
+     62.4
+    ],
+    [
+     "and",
+     62.4,
+     62.513
+    ],
+    [
+     "the",
+     62.513,
+     62.625
+    ],
+    [
+     "arithmetic",
+     62.625,
+     63.263
+    ],
+    [
+     "adds",
+     63.263,
+     63.55
+    ],
+    [
+     "up",
+     63.55,
+     64.05
+    ],
+    [
+     ".",
+     64.05,
+     64.225
+    ]
+   ]
+  },
+  {
+   "id": "s4_3",
+   "text": "But the figures say six lakh thirty-nine thousand. The words say six lakh forty-eight.",
+   "start": 64.27,
+   "end": 69.123,
+   "words": [
+    [
+     "But",
+     64.27,
+     64.356
+    ],
+    [
+     "the",
+     64.356,
+     64.457
+    ],
+    [
+     "figures",
+     64.457,
+     64.819
+    ],
+    [
+     "say",
+     64.819,
+     65.094
+    ],
+    [
+     "six",
+     65.094,
+     65.419
+    ],
+    [
+     "lakh",
+     65.419,
+     65.682
+    ],
+    [
+     "thirty-nine",
+     65.682,
+     66.244
+    ],
+    [
+     "thousand",
+     66.244,
+     67.069
+    ],
+    [
+     ".",
+     67.069,
+     67.231
+    ],
+    [
+     "The",
+     67.231,
+     67.369
+    ],
+    [
+     "words",
+     67.369,
+     67.719
+    ],
+    [
+     "say",
+     67.719,
+     67.994
+    ],
+    [
+     "six",
+     67.994,
+     68.319
+    ],
+    [
+     "lakh",
+     68.319,
+     68.569
+    ],
+    [
+     "forty-eight",
+     68.569,
+     69.369
+    ],
+    [
+     ".",
+     69.369,
+     69.519
+    ]
+   ]
+  },
+  {
+   "id": "s4_4",
+   "text": "The invoice contradicts itself, so Satyapan keeps the contradiction visible, instead of quietly choosing a value.",
+   "start": 69.543,
+   "end": 76.384,
+   "words": [
+    [
+     "The",
+     69.543,
+     69.661
+    ],
+    [
+     "invoice",
+     69.661,
+     70.149
+    ],
+    [
+     "contradicts",
+     70.149,
+     70.749
+    ],
+    [
+     "itself",
+     70.749,
+     71.499
+    ],
+    [
+     ",",
+     71.499,
+     71.637
+    ],
+    [
+     "so",
+     71.637,
+     71.836
+    ],
+    [
+     "Satyapan",
+     71.836,
+     72.512
+    ],
+    [
+     "keeps",
+     72.512,
+     72.824
+    ],
+    [
+     "the",
+     72.824,
+     72.924
+    ],
+    [
+     "contradiction",
+     72.924,
+     73.624
+    ],
+    [
+     "visible",
+     73.624,
+     74.299
+    ],
+    [
+     ",",
+     74.299,
+     74.399
+    ],
+    [
+     "instead",
+     74.399,
+     74.736
+    ],
+    [
+     "of",
+     74.736,
+     74.849
+    ],
+    [
+     "quietly",
+     74.849,
+     75.387
+    ],
+    [
+     "choosing",
+     75.387,
+     75.799
+    ],
+    [
+     "a",
+     75.799,
+     75.874
+    ],
+    [
+     "value",
+     75.874,
+     76.599
+    ],
+    [
+     ".",
+     76.599,
+     76.774
+    ]
+   ]
+  },
+  {
+   "id": "s5_1",
+   "text": "Now, a difficult case. A badly blurred scan.",
+   "start": 78.2,
+   "end": 81.101,
+   "words": [
+    [
+     "Now",
+     78.253,
+     78.478
+    ],
+    [
+     ",",
+     78.478,
+     78.528
+    ],
+    [
+     "a",
+     78.528,
+     78.603
+    ],
+    [
+     "difficult",
+     78.603,
+     79.028
+    ],
+    [
+     "case",
+     79.028,
+     79.603
+    ],
+    [
+     ".",
+     79.603,
+     79.74
+    ],
+    [
+     "A",
+     79.74,
+     79.853
+    ],
+    [
+     "badly",
+     79.853,
+     80.253
+    ],
+    [
+     "blurred",
+     80.253,
+     80.578
+    ],
+    [
+     "scan",
+     80.578,
+     81.278
+    ],
+    [
+     ".",
+     81.278,
+     81.453
+    ]
+   ]
+  },
+  {
+   "id": "s5_2",
+   "text": "Patram first reads the total as twenty-seven thousand, five hundred and forty.",
+   "start": 81.521,
+   "end": 86.083,
+   "words": [
+    [
+     "Patram",
+     81.521,
+     81.962
+    ],
+    [
+     "first",
+     81.962,
+     82.337
+    ],
+    [
+     "reads",
+     82.337,
+     82.65
+    ],
+    [
+     "the",
+     82.65,
+     82.737
+    ],
+    [
+     "total",
+     82.737,
+     83.175
+    ],
+    [
+     "as",
+     83.175,
+     83.349
+    ],
+    [
+     "twenty-seven",
+     83.349,
+     84.012
+    ],
+    [
+     "thousand",
+     84.012,
+     84.737
+    ],
+    [
+     ",",
+     84.737,
+     84.875
+    ],
+    [
+     "five",
+     84.875,
+     85.199
+    ],
+    [
+     "hundred",
+     85.199,
+     85.5
+    ],
+    [
+     "and",
+     85.5,
+     85.625
+    ],
+    [
+     "forty",
+     85.625,
+     86.337
+    ],
+    [
+     ".",
+     86.337,
+     86.487
+    ]
+   ]
+  },
+  {
+   "id": "s5_3",
+   "text": "So its OCR 3.0 mode reads that field alone, and then again on an enlarged half of the page. Now it ends in forty-four.",
+   "start": 86.503,
+   "end": 94.806,
+   "words": [
+    [
+     "So",
+     86.544,
+     86.719
+    ],
+    [
+     "its",
+     86.719,
+     86.894
+    ],
+    [
+     "OCR",
+     86.894,
+     87.544
+    ],
+    [
+     "3.0",
+     87.544,
+     88.269
+    ],
+    [
+     "mode",
+     88.269,
+     88.594
+    ],
+    [
+     "reads",
+     88.594,
+     88.994
+    ],
+    [
+     "that",
+     88.994,
+     89.144
+    ],
+    [
+     "field",
+     89.144,
+     89.394
+    ],
+    [
+     "alone",
+     89.394,
+     90.119
+    ],
+    [
+     ",",
+     90.119,
+     90.231
+    ],
+    [
+     "and",
+     90.231,
+     90.356
+    ],
+    [
+     "then",
+     90.356,
+     90.544
+    ],
+    [
+     "again",
+     90.544,
+     90.969
+    ],
+    [
+     "on",
+     90.969,
+     91.082
+    ],
+    [
+     "an",
+     91.082,
+     91.169
+    ],
+    [
+     "enlarged",
+     91.169,
+     91.694
+    ],
+    [
+     "half",
+     91.694,
+     91.957
+    ],
+    [
+     "of",
+     91.957,
+     92.031
+    ],
+    [
+     "the",
+     92.031,
+     92.119
+    ],
+    [
+     "page",
+     92.119,
+     92.944
+    ],
+    [
+     ".",
+     92.944,
+     93.169
+    ],
+    [
+     "Now",
+     93.169,
+     93.519
+    ],
+    [
+     "it",
+     93.519,
+     93.682
+    ],
+    [
+     "ends",
+     93.682,
+     93.994
+    ],
+    [
+     "in",
+     93.994,
+     94.144
+    ],
+    [
+     "forty-four",
+     94.144,
+     95.019
+    ],
+    [
+     ".",
+     95.019,
+     95.194
+    ]
+   ]
+  },
+  {
+   "id": "s5_4",
+   "text": "Neither is right. The arithmetic fails. And the words say forty-one.",
+   "start": 95.226,
+   "end": 99.216,
+   "words": [
+    [
+     "Neither",
+     95.27,
+     95.595
+    ],
+    [
+     "is",
+     95.595,
+     95.745
+    ],
+    [
+     "right",
+     95.745,
+     96.145
+    ],
+    [
+     ".",
+     96.145,
+     96.22
+    ],
+    [
+     "The",
+     96.22,
+     96.37
+    ],
+    [
+     "arithmetic",
+     96.37,
+     96.97
+    ],
+    [
+     "fails",
+     96.97,
+     97.67
+    ],
+    [
+     ".",
+     97.67,
+     97.77
+    ],
+    [
+     "And",
+     97.77,
+     97.907
+    ],
+    [
+     "the",
+     97.907,
+     97.995
+    ],
+    [
+     "words",
+     97.995,
+     98.345
+    ],
+    [
+     "say",
+     98.345,
+     98.583
+    ],
+    [
+     "forty-one",
+     98.583,
+     99.42
+    ],
+    [
+     ".",
+     99.42,
+     99.595
+    ]
+   ]
+  },
+  {
+   "id": "s5_5",
+   "text": "One digit. Caught, before it became data.",
+   "start": 99.636,
+   "end": 102.137,
+   "words": [
+    [
+     "One",
+     99.674,
+     99.899
+    ],
+    [
+     "digit",
+     99.899,
+     100.399
+    ],
+    [
+     ".",
+     100.399,
+     100.512
+    ],
+    [
+     "Caught",
+     100.512,
+     100.899
+    ],
+    [
+     ",",
+     100.899,
+     100.949
+    ],
+    [
+     "before",
+     100.949,
+     101.262
+    ],
+    [
+     "it",
+     101.262,
+     101.337
+    ],
+    [
+     "became",
+     101.337,
+     101.674
+    ],
+    [
+     "data",
+     101.674,
+     102.299
+    ],
+    [
+     ".",
+     102.299,
+     102.499
+    ]
+   ]
+  },
+  {
+   "id": "s6_1",
+   "text": "Every field ends in one of three ways. It is accepted, sent for review, or left open, because Satyapan abstains.",
+   "start": 104.033,
+   "end": 111.336,
+   "words": [
+    [
+     "Every",
+     104.04,
+     104.353
+    ],
+    [
+     "field",
+     104.353,
+     104.703
+    ],
+    [
+     "ends",
+     104.703,
+     105.09
+    ],
+    [
+     "in",
+     105.09,
+     105.178
+    ],
+    [
+     "one",
+     105.178,
+     105.302
+    ],
+    [
+     "of",
+     105.302,
+     105.403
+    ],
+    [
+     "three",
+     105.403,
+     105.64
+    ],
+    [
+     "ways",
+     105.64,
+     106.49
+    ],
+    [
+     ".",
+     106.49,
+     106.59
+    ],
+    [
+     "It",
+     106.59,
+     106.74
+    ],
+    [
+     "is",
+     106.74,
+     106.865
+    ],
+    [
+     "accepted",
+     106.865,
+     107.615
+    ],
+    [
+     ",",
+     107.615,
+     107.753
+    ],
+    [
+     "sent",
+     107.753,
+     107.99
+    ],
+    [
+     "for",
+     107.99,
+     108.115
+    ],
+    [
+     "review",
+     108.115,
+     108.64
+    ],
+    [
+     ",",
+     108.64,
+     108.74
+    ],
+    [
+     "or",
+     108.74,
+     108.89
+    ],
+    [
+     "left",
+     108.89,
+     109.14
+    ],
+    [
+     "open",
+     109.14,
+     109.665
+    ],
+    [
+     ",",
+     109.665,
+     109.74
+    ],
+    [
+     "because",
+     109.74,
+     110.04
+    ],
+    [
+     "Satyapan",
+     110.04,
+     110.59
+    ],
+    [
+     "abstains",
+     110.59,
+     111.515
+    ],
+    [
+     ".",
+     111.515,
+     111.69
+    ]
+   ]
+  },
+  {
+   "id": "s6_2",
+   "text": "Here, the place of supply is not on the page. Patram says it doesn't know, and Satyapan leaves it empty.",
+   "start": 111.756,
+   "end": 117.897,
+   "words": [
+    [
+     "Here",
+     111.792,
+     112.117
+    ],
+    [
+     ",",
+     112.117,
+     112.167
+    ],
+    [
+     "the",
+     112.167,
+     112.267
+    ],
+    [
+     "place",
+     112.267,
+     112.579
+    ],
+    [
+     "of",
+     112.579,
+     112.667
+    ],
+    [
+     "supply",
+     112.667,
+     113.23
+    ],
+    [
+     "is",
+     113.23,
+     113.392
+    ],
+    [
+     "not",
+     113.392,
+     113.604
+    ],
+    [
+     "on",
+     113.604,
+     113.704
+    ],
+    [
+     "the",
+     113.704,
+     113.792
+    ],
+    [
+     "page",
+     113.792,
+     114.567
+    ],
+    [
+     ".",
+     114.567,
+     114.755
+    ],
+    [
+     "Patram",
+     114.755,
+     115.167
+    ],
+    [
+     "says",
+     115.167,
+     115.354
+    ],
+    [
+     "it",
+     115.354,
+     115.43
+    ],
+    [
+     "doesn't",
+     115.43,
+     115.692
+    ],
+    [
+     "know",
+     115.692,
+     116.217
+    ],
+    [
+     ",",
+     116.217,
+     116.342
+    ],
+    [
+     "and",
+     116.342,
+     116.467
+    ],
+    [
+     "Satyapan",
+     116.467,
+     117.042
+    ],
+    [
+     "leaves",
+     117.042,
+     117.279
+    ],
+    [
+     "it",
+     117.279,
+     117.367
+    ],
+    [
+     "empty",
+     117.367,
+     118.142
+    ],
+    [
+     ".",
+     118.142,
+     118.292
+    ]
+   ]
+  },
+  {
+   "id": "s6_3",
+   "text": "And even a field that passes every check still waits for a person, until the frozen rules are certified on four hundred unseen invoices.",
+   "start": 118.317,
+   "end": 126.71,
+   "words": [
+    [
+     "And",
+     118.317,
+     118.454
+    ],
+    [
+     "even",
+     118.454,
+     118.716
+    ],
+    [
+     "a",
+     118.716,
+     118.854
+    ],
+    [
+     "field",
+     118.854,
+     119.316
+    ],
+    [
+     "that",
+     119.316,
+     119.466
+    ],
+    [
+     "passes",
+     119.466,
+     120.041
+    ],
+    [
+     "every",
+     120.041,
+     120.441
+    ],
+    [
+     "check",
+     120.441,
+     120.791
+    ],
+    [
+     "still",
+     120.791,
+     121.066
+    ],
+    [
+     "waits",
+     121.066,
+     121.391
+    ],
+    [
+     "for",
+     121.391,
+     121.503
+    ],
+    [
+     "a",
+     121.503,
+     121.566
+    ],
+    [
+     "person",
+     121.566,
+     122.416
+    ],
+    [
+     ",",
+     122.416,
+     122.516
+    ],
+    [
+     "until",
+     122.516,
+     122.753
+    ],
+    [
+     "the",
+     122.753,
+     122.854
+    ],
+    [
+     "frozen",
+     122.854,
+     123.316
+    ],
+    [
+     "rules",
+     123.316,
+     123.716
+    ],
+    [
+     "are",
+     123.716,
+     123.854
+    ],
+    [
+     "certified",
+     123.854,
+     124.491
+    ],
+    [
+     "on",
+     124.491,
+     124.729
+    ],
+    [
+     "four",
+     124.729,
+     125.041
+    ],
+    [
+     "hundred",
+     125.041,
+     125.391
+    ],
+    [
+     "unseen",
+     125.391,
+     125.941
+    ],
+    [
+     "invoices",
+     125.941,
+     126.941
+    ],
+    [
+     ".",
+     126.941,
+     127.091
+    ]
+   ]
+  },
+  {
+   "id": "s7_1",
+   "text": "We measured this on three hundred synthetic invoices, with blur, missing fields, conflicting totals and wrong documents.",
+   "start": 128.5,
+   "end": 135.885,
+   "words": [
+    [
+     "We",
+     128.5,
+     128.607
+    ],
+    [
+     "measured",
+     128.607,
+     128.957
+    ],
+    [
+     "this",
+     128.957,
+     129.207
+    ],
+    [
+     "on",
+     129.207,
+     129.432
+    ],
+    [
+     "three",
+     129.432,
+     129.732
+    ],
+    [
+     "hundred",
+     129.732,
+     130.107
+    ],
+    [
+     "synthetic",
+     130.107,
+     130.657
+    ],
+    [
+     "invoices",
+     130.657,
+     131.657
+    ],
+    [
+     ",",
+     131.657,
+     131.757
+    ],
+    [
+     "with",
+     131.757,
+     131.982
+    ],
+    [
+     "blur",
+     131.982,
+     132.507
+    ],
+    [
+     ",",
+     132.507,
+     132.582
+    ],
+    [
+     "missing",
+     132.582,
+     132.92
+    ],
+    [
+     "fields",
+     132.92,
+     133.607
+    ],
+    [
+     ",",
+     133.607,
+     133.707
+    ],
+    [
+     "conflicting",
+     133.707,
+     134.282
+    ],
+    [
+     "totals",
+     134.282,
+     134.795
+    ],
+    [
+     "and",
+     134.795,
+     134.932
+    ],
+    [
+     "wrong",
+     134.932,
+     135.207
+    ],
+    [
+     "documents",
+     135.207,
+     136.082
+    ],
+    [
+     ".",
+     136.082,
+     136.232
+    ]
+   ]
+  },
+  {
+   "id": "s7_2",
+   "text": "On the five fields that can be cross-checked, one reading from Patram gave 241 answers that were wrong, or needed a person. Satyapan's rules would accept 1,005 values, and none of them were.",
+   "start": 136.305,
+   "end": 149.673,
+   "words": [
+    [
+     "On",
+     136.305,
+     136.403
+    ],
+    [
+     "the",
+     136.403,
+     136.502
+    ],
+    [
+     "five",
+     136.502,
+     136.865
+    ],
+    [
+     "fields",
+     136.865,
+     137.29
+    ],
+    [
+     "that",
+     137.29,
+     137.44
+    ],
+    [
+     "can",
+     137.44,
+     137.553
+    ],
+    [
+     "be",
+     137.553,
+     137.703
+    ],
+    [
+     "cross-checked",
+     137.703,
+     138.64
+    ],
+    [
+     ",",
+     138.64,
+     138.778
+    ],
+    [
+     "one",
+     138.778,
+     139.015
+    ],
+    [
+     "reading",
+     139.015,
+     139.34
+    ],
+    [
+     "from",
+     139.34,
+     139.54
+    ],
+    [
+     "Patram",
+     139.54,
+     140.265
+    ],
+    [
+     "gave",
+     140.265,
+     140.59
+    ],
+    [
+     "241",
+     140.59,
+     141.752
+    ],
+    [
+     "answers",
+     141.752,
+     142.265
+    ],
+    [
+     "that",
+     142.265,
+     142.377
+    ],
+    [
+     "were",
+     142.377,
+     142.528
+    ],
+    [
+     "wrong",
+     142.528,
+     143.165
+    ],
+    [
+     ",",
+     143.165,
+     143.302
+    ],
+    [
+     "or",
+     143.302,
+     143.49
+    ],
+    [
+     "needed",
+     143.49,
+     143.778
+    ],
+    [
+     "a",
+     143.778,
+     143.84
+    ],
+    [
+     "person",
+     143.84,
+     144.84
+    ],
+    [
+     ".",
+     144.84,
+     145.015
+    ],
+    [
+     "Satyapan",
+     145.015,
+     145.64
+    ],
+    [
+     "'s",
+     145.64,
+     145.765
+    ],
+    [
+     "rules",
+     145.765,
+     146.265
+    ],
+    [
+     "would",
+     146.265,
+     146.378
+    ],
+    [
+     "accept",
+     146.378,
+     146.827
+    ],
+    [
+     "1,005",
+     146.827,
+     147.815
+    ],
+    [
+     "values",
+     147.815,
+     148.615
+    ],
+    [
+     ",",
+     148.615,
+     148.728
+    ],
+    [
+     "and",
+     148.728,
+     148.878
+    ],
+    [
+     "none",
+     148.878,
+     149.077
+    ],
+    [
+     "of",
+     149.077,
+     149.152
+    ],
+    [
+     "them",
+     149.152,
+     149.34
+    ],
+    [
+     "were",
+     149.34,
+     149.915
+    ],
+    [
+     ".",
+     149.915,
+     150.09
+    ]
+   ]
+  },
+  {
+   "id": "s7_3",
+   "text": "But the rules were chosen on this same data, so this is not proof. Unseen invoices and two new layouts are the real test.",
+   "start": 150.093,
+   "end": 157.505,
+   "words": [
+    [
+     "But",
+     150.093,
+     150.183
+    ],
+    [
+     "the",
+     150.183,
+     150.308
+    ],
+    [
+     "rules",
+     150.308,
+     150.684
+    ],
+    [
+     "were",
+     150.684,
+     150.833
+    ],
+    [
+     "chosen",
+     150.833,
+     151.259
+    ],
+    [
+     "on",
+     151.259,
+     151.359
+    ],
+    [
+     "this",
+     151.359,
+     151.496
+    ],
+    [
+     "same",
+     151.496,
+     151.771
+    ],
+    [
+     "data",
+     151.771,
+     152.271
+    ],
+    [
+     ",",
+     152.271,
+     152.396
+    ],
+    [
+     "so",
+     152.396,
+     152.571
+    ],
+    [
+     "this",
+     152.571,
+     152.796
+    ],
+    [
+     "is",
+     152.796,
+     152.946
+    ],
+    [
+     "not",
+     152.946,
+     153.171
+    ],
+    [
+     "proof",
+     153.171,
+     153.996
+    ],
+    [
+     ".",
+     153.996,
+     154.133
+    ],
+    [
+     "Unseen",
+     154.133,
+     154.696
+    ],
+    [
+     "invoices",
+     154.696,
+     155.433
+    ],
+    [
+     "and",
+     155.433,
+     155.584
+    ],
+    [
+     "two",
+     155.584,
+     155.821
+    ],
+    [
+     "new",
+     155.821,
+     155.996
+    ],
+    [
+     "layouts",
+     155.996,
+     156.509
+    ],
+    [
+     "are",
+     156.509,
+     156.608
+    ],
+    [
+     "the",
+     156.608,
+     156.721
+    ],
+    [
+     "real",
+     156.721,
+     156.996
+    ],
+    [
+     "test",
+     156.996,
+     157.671
+    ],
+    [
+     ".",
+     157.671,
+     157.846
+    ]
+   ]
+  },
+  {
+   "id": "s8_1",
+   "text": "Satyapan connects every decision to evidence.",
+   "start": 159.7,
+   "end": 162.36,
+   "words": [
+    [
+     "Satyapan",
+     159.738,
+     160.313
+    ],
+    [
+     "connects",
+     160.313,
+     160.825
+    ],
+    [
+     "every",
+     160.825,
+     161.138
+    ],
+    [
+     "decision",
+     161.138,
+     161.613
+    ],
+    [
+     "to",
+     161.613,
+     161.738
+    ],
+    [
+     "evidence",
+     161.738,
+     162.538
+    ],
+    [
+     ".",
+     162.538,
+     162.713
+    ]
+   ]
+  },
+  {
+   "id": "s8_2",
+   "text": "Patram reads the page. Satyapan checks the evidence, and knows when not to guess.",
+   "start": 162.78,
+   "end": 167.716,
+   "words": [
+    [
+     "Patram",
+     162.78,
+     163.202
+    ],
+    [
+     "reads",
+     163.202,
+     163.552
+    ],
+    [
+     "the",
+     163.552,
+     163.652
+    ],
+    [
+     "page",
+     163.652,
+     164.427
+    ],
+    [
+     ".",
+     164.427,
+     164.589
+    ],
+    [
+     "Satyapan",
+     164.589,
+     165.19
+    ],
+    [
+     "checks",
+     165.19,
+     165.489
+    ],
+    [
+     "the",
+     165.489,
+     165.627
+    ],
+    [
+     "evidence",
+     165.627,
+     166.252
+    ],
+    [
+     ",",
+     166.252,
+     166.327
+    ],
+    [
+     "and",
+     166.327,
+     166.452
+    ],
+    [
+     "knows",
+     166.452,
+     166.814
+    ],
+    [
+     "when",
+     166.814,
+     166.94
+    ],
+    [
+     "not",
+     166.94,
+     167.127
+    ],
+    [
+     "to",
+     167.127,
+     167.227
+    ],
+    [
+     "guess",
+     167.227,
+     167.877
+    ],
+    [
+     ".",
+     167.877,
+     168.052
+    ]
+   ]
+  }
+ ],
+ "subs": [
+  {
+   "lines": [
+    "An invoice can look complete",
+    "and still hide a costly mistake."
+   ],
+   "start": 1.207,
+   "end": 4.981
+  },
+  {
+   "lines": [
+    "A blurred digit, a mismatched total,"
+   ],
+   "start": 5.021,
+   "end": 7.381
+  },
+  {
+   "lines": [
+    "or a missing field can quietly",
+    "become bad data downstream."
+   ],
+   "start": 7.421,
+   "end": 11.446
+  },
+  {
+   "lines": [
+    "Satyapan is a GST invoice",
+    "verification system,"
+   ],
+   "start": 13.707,
+   "end": 17.705
+  },
+  {
+   "lines": [
+    "built to make those errors visible."
+   ],
+   "start": 17.745,
+   "end": 19.856
+  },
+  {
+   "lines": [
+    "BharatGen's Patram 1.5 reads the page."
+   ],
+   "start": 19.896,
+   "end": 23.481
+  },
+  {
+   "lines": [
+    "Satyapan checks every reading against",
+    "the document, and against itself."
+   ],
+   "start": 23.521,
+   "end": 28.121
+  },
+  {
+   "lines": [
+    "This is the review desk. Every invoice",
+    "here has been read by Patram."
+   ],
+   "start": 29.12,
+   "end": 33.704
+  },
+  {
+   "lines": [
+    "It reads the whole page first, then",
+    "goes back and reads each field on its own."
+   ],
+   "start": 33.744,
+   "end": 38.357
+  },
+  {
+   "lines": [
+    "It finds the GSTINs,",
+    "the dates and the amounts,"
+   ],
+   "start": 38.397,
+   "end": 42.164
+  },
+  {
+   "lines": [
+    "and it interprets the line-item table."
+   ],
+   "start": 42.204,
+   "end": 44.525
+  },
+  {
+   "lines": [
+    "A value is not just a number. It stays",
+    "connected to every reading behind it."
+   ],
+   "start": 44.565,
+   "end": 49.615
+  },
+  {
+   "lines": [
+    "Then come deterministic checks.",
+    "The GSTIN check digit. The tax arithmetic."
+   ],
+   "start": 50.897,
+   "end": 57.157
+  },
+  {
+   "lines": [
+    "The total in figures,",
+    "against the total in words."
+   ],
+   "start": 57.197,
+   "end": 60.385
+  },
+  {
+   "lines": [
+    "Here, all three readings agree,",
+    "and the arithmetic adds up."
+   ],
+   "start": 60.425,
+   "end": 64.23
+  },
+  {
+   "lines": [
+    "But the figures say six lakh",
+    "thirty-nine thousand."
+   ],
+   "start": 64.27,
+   "end": 67.191
+  },
+  {
+   "lines": [
+    "The words say six lakh forty-eight."
+   ],
+   "start": 67.231,
+   "end": 69.503
+  },
+  {
+   "lines": [
+    "The invoice contradicts itself, so",
+    "Satyapan keeps the contradiction visible,"
+   ],
+   "start": 69.543,
+   "end": 74.359
+  },
+  {
+   "lines": [
+    "instead of quietly choosing a value."
+   ],
+   "start": 74.399,
+   "end": 76.949
+  },
+  {
+   "lines": [
+    "Now, a difficult case.",
+    "A badly blurred scan."
+   ],
+   "start": 78.253,
+   "end": 81.481
+  },
+  {
+   "lines": [
+    "Patram first reads the total",
+    "as twenty-seven thousand,"
+   ],
+   "start": 81.521,
+   "end": 84.835
+  },
+  {
+   "lines": [
+    "five hundred and forty."
+   ],
+   "start": 84.875,
+   "end": 86.504
+  },
+  {
+   "lines": [
+    "So its OCR 3.0 mode",
+    "reads that field alone,"
+   ],
+   "start": 86.544,
+   "end": 90.191
+  },
+  {
+   "lines": [
+    "and then again on an enlarged half",
+    "of the page. Now it ends in forty-four."
+   ],
+   "start": 90.231,
+   "end": 95.23
+  },
+  {
+   "lines": [
+    "Neither is right. The arithmetic fails.",
+    "And the words say forty-one."
+   ],
+   "start": 95.27,
+   "end": 99.634
+  },
+  {
+   "lines": [
+    "One digit. Caught, before it became data."
+   ],
+   "start": 99.674,
+   "end": 102.649
+  },
+  {
+   "lines": [
+    "Every field ends in one of three ways.",
+    "It is accepted, sent for review,"
+   ],
+   "start": 104.04,
+   "end": 108.7
+  },
+  {
+   "lines": [
+    "or left open, because Satyapan abstains."
+   ],
+   "start": 108.74,
+   "end": 111.752
+  },
+  {
+   "lines": [
+    "Here, the place of supply is not",
+    "on the page. Patram says it doesn't know,"
+   ],
+   "start": 111.792,
+   "end": 116.302
+  },
+  {
+   "lines": [
+    "and Satyapan leaves it empty."
+   ],
+   "start": 116.342,
+   "end": 118.277
+  },
+  {
+   "lines": [
+    "And even a field that passes",
+    "every check still waits for a person,"
+   ],
+   "start": 118.317,
+   "end": 122.476
+  },
+  {
+   "lines": [
+    "until the frozen rules are certified",
+    "on four hundred unseen invoices."
+   ],
+   "start": 122.516,
+   "end": 127.291
+  },
+  {
+   "lines": [
+    "We measured this on three hundred",
+    "synthetic invoices, with blur,"
+   ],
+   "start": 128.5,
+   "end": 132.542
+  },
+  {
+   "lines": [
+    "missing fields, conflicting",
+    "totals and wrong documents."
+   ],
+   "start": 132.582,
+   "end": 136.265
+  },
+  {
+   "lines": [
+    "On the five fields that",
+    "can be cross-checked,"
+   ],
+   "start": 136.305,
+   "end": 138.738
+  },
+  {
+   "lines": [
+    "one reading from Patram gave 241 answers",
+    "that were wrong, or needed a person."
+   ],
+   "start": 138.778,
+   "end": 144.975
+  },
+  {
+   "lines": [
+    "Satyapan's rules would accept 1,005",
+    "values, and none of them were."
+   ],
+   "start": 145.015,
+   "end": 150.053
+  },
+  {
+   "lines": [
+    "But the rules were chosen on this same",
+    "data, so this is not proof."
+   ],
+   "start": 150.093,
+   "end": 154.093
+  },
+  {
+   "lines": [
+    "Unseen invoices and two new",
+    "layouts are the real test."
+   ],
+   "start": 154.133,
+   "end": 158.021
+  },
+  {
+   "lines": [
+    "Satyapan connects",
+    "every decision to evidence."
+   ],
+   "start": 159.738,
+   "end": 162.74
+  },
+  {
+   "lines": [
+    "Patram reads the page. Satyapan checks",
+    "the evidence, and knows when not to guess."
+   ],
+   "start": 162.78,
+   "end": 168.227
+  }
+ ]
+}

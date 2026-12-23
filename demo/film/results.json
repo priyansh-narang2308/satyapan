@@ -1,0 +1,36 @@
+{
+ "split": "calib",
+ "documents": 300,
+ "fields": 2400,
+ "status": {
+  "ACCEPT": 1005,
+  "SEND_FOR_REVIEW": 1301,
+  "ABSTAIN": 94
+ },
+ "patram_one_read": {
+  "n": 1422,
+  "unsafe": 241
+ },
+ "patram_two_reads_agree": {
+  "n": 1252,
+  "unsafe": 158
+ },
+ "satyapan": {
+  "n": 1005,
+  "unsafe": 0
+ },
+ "certified": false,
+ "templates": 4,
+ "scenarios": {
+  "handwritten": 25,
+  "blank_page": 6,
+  "clean": 125,
+  "missing_field": 25,
+  "words_mismatch": 19,
+  "arithmetic_error": 19,
+  "injection": 25,
+  "occlusion": 25,
+  "wrong_doc": 12,
+  "invalid_gstin_printed": 19
+ }
+}

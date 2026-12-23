@@ -1,0 +1,53 @@
+[Script Info]
+Title: Satyapan demo film
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Film,Inter,38,&H00E6F0F4,&H00E6F0F4,&H000C0D0B,&H00000000,0,0,0,0,100,100,0,0,1,2,0,2,200,200,40,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:01.21,0:00:04.98,Film,,0,0,0,,An invoice can look complete\Nand still hide a costly mistake.
+Dialogue: 0,0:00:05.02,0:00:07.38,Film,,0,0,0,,A blurred digit, a mismatched total,
+Dialogue: 0,0:00:07.42,0:00:11.45,Film,,0,0,0,,or a missing field can quietly\Nbecome bad data downstream.
+Dialogue: 0,0:00:13.71,0:00:17.70,Film,,0,0,0,,Satyapan is a GST invoice\Nverification system,
+Dialogue: 0,0:00:17.74,0:00:19.86,Film,,0,0,0,,built to make those errors visible.
+Dialogue: 0,0:00:19.90,0:00:23.48,Film,,0,0,0,,BharatGen's Patram 1.5 reads the page.
+Dialogue: 0,0:00:23.52,0:00:28.12,Film,,0,0,0,,Satyapan checks every reading against\Nthe document, and against itself.
+Dialogue: 0,0:00:29.12,0:00:33.70,Film,,0,0,0,,This is the review desk. Every invoice\Nhere has been read by Patram.
+Dialogue: 0,0:00:33.74,0:00:38.36,Film,,0,0,0,,It reads the whole page first, then\Ngoes back and reads each field on its own.
+Dialogue: 0,0:00:38.40,0:00:42.16,Film,,0,0,0,,It finds the GSTINs,\Nthe dates and the amounts,
+Dialogue: 0,0:00:42.20,0:00:44.52,Film,,0,0,0,,and it interprets the line-item table.
+Dialogue: 0,0:00:44.56,0:00:49.62,Film,,0,0,0,,A value is not just a number. It stays\Nconnected to every reading behind it.
+Dialogue: 0,0:00:50.90,0:00:57.16,Film,,0,0,0,,Then come deterministic checks.\NThe GSTIN check digit. The tax arithmetic.
+Dialogue: 0,0:00:57.20,0:01:00.38,Film,,0,0,0,,The total in figures,\Nagainst the total in words.
+Dialogue: 0,0:01:00.42,0:01:04.23,Film,,0,0,0,,Here, all three readings agree,\Nand the arithmetic adds up.
+Dialogue: 0,0:01:04.27,0:01:07.19,Film,,0,0,0,,But the figures say six lakh\Nthirty-nine thousand.
+Dialogue: 0,0:01:07.23,0:01:09.50,Film,,0,0,0,,The words say six lakh forty-eight.
+Dialogue: 0,0:01:09.54,0:01:14.36,Film,,0,0,0,,The invoice contradicts itself, so\NSatyapan keeps the contradiction visible,
+Dialogue: 0,0:01:14.40,0:01:16.95,Film,,0,0,0,,instead of quietly choosing a value.
+Dialogue: 0,0:01:18.25,0:01:21.48,Film,,0,0,0,,Now, a difficult case.\NA badly blurred scan.
+Dialogue: 0,0:01:21.52,0:01:24.84,Film,,0,0,0,,Patram first reads the total\Nas twenty-seven thousand,
+Dialogue: 0,0:01:24.88,0:01:26.50,Film,,0,0,0,,five hundred and forty.
+Dialogue: 0,0:01:26.54,0:01:30.19,Film,,0,0,0,,So its OCR 3.0 mode\Nreads that field alone,
+Dialogue: 0,0:01:30.23,0:01:35.23,Film,,0,0,0,,and then again on an enlarged half\Nof the page. Now it ends in forty-four.
+Dialogue: 0,0:01:35.27,0:01:39.63,Film,,0,0,0,,Neither is right. The arithmetic fails.\NAnd the words say forty-one.
+Dialogue: 0,0:01:39.67,0:01:42.65,Film,,0,0,0,,One digit. Caught, before it became data.
+Dialogue: 0,0:01:44.04,0:01:48.70,Film,,0,0,0,,Every field ends in one of three ways.\NIt is accepted, sent for review,
+Dialogue: 0,0:01:48.74,0:01:51.75,Film,,0,0,0,,or left open, because Satyapan abstains.
+Dialogue: 0,0:01:51.79,0:01:56.30,Film,,0,0,0,,Here, the place of supply is not\Non the page. Patram says it doesn't know,
+Dialogue: 0,0:01:56.34,0:01:58.28,Film,,0,0,0,,and Satyapan leaves it empty.
+Dialogue: 0,0:01:58.32,0:02:02.48,Film,,0,0,0,,And even a field that passes\Nevery check still waits for a person,
+Dialogue: 0,0:02:02.52,0:02:07.29,Film,,0,0,0,,until the frozen rules are certified\Non four hundred unseen invoices.
+Dialogue: 0,0:02:08.50,0:02:12.54,Film,,0,0,0,,We measured this on three hundred\Nsynthetic invoices, with blur,
+Dialogue: 0,0:02:12.58,0:02:16.26,Film,,0,0,0,,missing fields, conflicting\Ntotals and wrong documents.
+Dialogue: 0,0:02:16.30,0:02:18.74,Film,,0,0,0,,On the five fields that\Ncan be cross-checked,
+Dialogue: 0,0:02:18.78,0:02:24.98,Film,,0,0,0,,one reading from Patram gave 241 answers\Nthat were wrong, or needed a person.
+Dialogue: 0,0:02:25.01,0:02:30.05,Film,,0,0,0,,Satyapan's rules would accept 1,005\Nvalues, and none of them were.
+Dialogue: 0,0:02:30.09,0:02:34.09,Film,,0,0,0,,But the rules were chosen on this same\Ndata, so this is not proof.
+Dialogue: 0,0:02:34.13,0:02:38.02,Film,,0,0,0,,Unseen invoices and two new\Nlayouts are the real test.
+Dialogue: 0,0:02:39.74,0:02:42.74,Film,,0,0,0,,Satyapan connects\Nevery decision to evidence.
+Dialogue: 0,0:02:42.78,0:02:48.23,Film,,0,0,0,,Patram reads the page. Satyapan checks\Nthe evidence, and knows when not to guess.
