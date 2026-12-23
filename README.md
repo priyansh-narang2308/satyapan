@@ -265,7 +265,7 @@ satyapan/
 
 | Document | What it holds |
 |---|---|
-| [Write-up](docs/WRITEUP.md) | Problem, approach and failures. Drafted on 22 December, before the rules changed |
+| [Write-up](docs/WRITEUP.md) | Two-page summary: problem, approach, calibration results and failures |
 | [Evaluation protocol](docs/EVALUATION_PROTOCOL.md) | Sets, statistics, success criteria and dated changes |
 | [Experiment log](docs/EXPERIMENTS.md) | Every run, bug and decision |
 | [Audit](docs/AUDIT.md) | State of each module |
