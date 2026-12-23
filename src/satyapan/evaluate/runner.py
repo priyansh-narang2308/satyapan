@@ -1,7 +1,7 @@
 """Evaluation runner. Three separate steps, so that decisions never trigger model calls and vice versa:
 
   read      run the Patram pipeline over a split and store the evidence      results/evidence/<split>.jsonl
-  fit       on calib only: fit the risk model, select every τ, freeze        results/frozen.json
+  fit       on calib only: fix the rules, fit the risk model and τ, freeze   results/frozen.json
   evaluate  apply the frozen systems to a split and write the report         results/<split>/
 
 usage: python -m satyapan.evaluate.runner {read,fit,evaluate} [--split dev] [--limit 20]
@@ -12,6 +12,7 @@ Rules enforced in code, not by convention:
   - `fit` reads `calib` and nothing else;
   - certify, test_heldout, stress and cord_test can be evaluated with ONE frozen configuration. A second, different one is
     refused, because it would turn the split into tuning data;
+  - the frozen file holds a hash of the decision code. If that code changes, `evaluate` refuses to run;
   - evidence records which model produced it. Evidence that is not from the pinned Patram revision is refused.
 """
 from __future__ import annotations
@@ -37,6 +38,16 @@ from satyapan.patram.prompts import VERSION as PROMPT_VERSION
 ROOT = Path(__file__).resolve().parents[3]
 ONCE_ONLY = {"certify", "test_heldout", "stress", "cord_test"}
 PATRAM = {"model": MODEL_ID, "revision": MODEL_REVISION}
+
+
+# Everything that turns stored answers into a decision. validate/receipts.py is left out: the receipt parser may still be
+# corrected on CORD `validation`, and it cannot change an invoice decision.
+DECISION_CODE = ["pipeline.py", "decide/policy.py", "decide/checks.py", "decide/evidence.py", "evaluate/systems.py",
+                 "extract/parse.py", "validate/amounts.py", "validate/gst.py"]
+
+
+def decision_code_sha() -> str:
+    return sha(b"\0".join((Path(__file__).resolve().parents[1] / p).read_bytes() for p in DECISION_CODE))
 
 
 def sha(b: bytes) -> str:
@@ -116,7 +127,7 @@ class Runner:
         if len(docs) != len(recs):
             raise SystemExit(f"calib evidence covers {len(docs)} of {len(recs)} documents; finish `read` first")
         body = {"alpha": alpha, "prompt_version": prompts, "source": self.expected_source,
-                "calib_evidence_sha256": sha(self.evidence_path("calib").read_bytes()),
+                "decision_code_sha256": decision_code_sha(), "calib_evidence_sha256": sha(self.evidence_path("calib").read_bytes()),
                 "systems": fit(docs, recs, alpha)}
         frozen = {"frozen_sha256": sha(json.dumps(body, sort_keys=True).encode()), **body}
         (self.results / "frozen.json").write_text(json.dumps(frozen, indent=1) + "\n")
@@ -128,6 +139,8 @@ class Runner:
         if not fp.exists():
             raise SystemExit("nothing is frozen yet: run `fit` on calib first")
         frozen = json.loads(fp.read_text())
+        if frozen["decision_code_sha256"] != decision_code_sha():
+            raise SystemExit("the decision code changed after the freeze, so this is no longer the frozen system")
         docs, recs, prompts = self.load(split)
         if prompts != frozen["prompt_version"]:
             raise SystemExit(f"{split} was read with prompts {prompts}, but the frozen fit used {frozen['prompt_version']}")
@@ -140,7 +153,7 @@ class Runner:
                   "n_fields_left_out": sum(len(r.get("fields_left_out", [])) for r in recs.values()),
                   "frozen_sha256": frozen["frozen_sha256"],
                   "systems": {n: self._metrics(rows, recs, frozen["alpha"]) for n, rows in systems.items()},
-                  "S_minus_baseline": {b: self._paired(systems["S"], systems[b]) for b in ("B0", "B1", "B2", "B3")}}
+                  "S_minus_baseline": {b: self._paired(systems["S"], systems[b]) for b in ("B0", "B1", "B2", "B3", "B0_checked", "B1_checked", "B3_checked")}}
         if split != "certify":
             for m in report["systems"].values():
                 m["certified"] = None  # only the certify split can certify
@@ -226,7 +239,7 @@ class Runner:
         import matplotlib.pyplot as plt
         fig, ax = plt.subplots(figsize=(6.4, 4.2), dpi=160)
         n = len(systems["S"])
-        for name, colour in (("S", "#1b6e53"), ("B2", "#b3541e")):
+        for name, colour in (("S_registered", "#1b6e53"), ("B2", "#b3541e")):
             el = [r for r in systems[name] if r.eligible and r.score is not None]
             if el:
                 rc = risk_coverage([r.score for r in el], [r.wrong for r in el])

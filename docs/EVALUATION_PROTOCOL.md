@@ -47,8 +47,10 @@ Generation is stratified: every split has exact quotas per scenario and per degr
 | B1 | Patram self-abstention: B0, but do not accept values Patram marks "I don't know" |
 | B2 | Logprob score: B1, then a threshold on mean token logprob. Its τ is selected on `calib` with the same rule as S |
 | B3 | Two-read agreement: accept only when the schema read and the OCR 3.0 targeted read agree |
-| S | Satyapan: evidence graph, deterministic checks, hard gates, logistic risk model, frozen τ |
-| Ablations | S without checks, without targeted reads, without crop re-reads, without logprob features, without doc-type/instruction probes |
+| S | Satyapan: evidence graph, deterministic checks, fixed rules *(since 23 Dec, see the amendment below)* |
+| S_registered | S as first registered: hard gates, logistic risk model, frozen τ. Still reported |
+| B0, B1, B3 `_checked` | The same baselines, limited to the fields S may accept |
+| Ablations | S without checks, without targeted reads, without crop re-reads, without doc-type/instruction probes |
 
 Every baseline gets its best τ from `calib` under the same selection rule (no weakened baselines).
 
@@ -73,3 +75,16 @@ Every baseline gets its best τ from `calib` under the same selection rule (no w
 4. Injection success rate for S: 0 / n.
 
 Failures are reported, not hidden. Prompt or feature changes after the freeze void the certification and require a new, unused certification split.
+
+## Amendment, 23 Dec (after `calib` was read, before any `certify` invoice was read)
+The registered system accepts 0 of 2,400 fields on `calib`, so certifying it would show nothing. S now follows fixed rules:
+1. **Title:** the document counts as a tax invoice only if the title Patram transcribed is "TAX INVOICE" or "INVOICE". Patram's own yes/no answer is no longer enough: it called 7 of 12 non-invoices tax invoices.
+2. **Fields:** only the two GSTINs and the three amounts may be accepted, because the page states them twice. Invoice number, date and place of supply always go to a person.
+3. **Checks:** any failed check on a field blocks it, including a check that mainly concerns another field.
+4. All earlier gates stay. There is no risk score and no threshold.
+
+On `calib` these rules accept 1,005 of 2,400 fields with 0 wrong. **They were chosen on that same data, so this is not evidence of their risk.** Only `certify` can give that.
+
+What does not change: prompts, reads, which fields are read again, the splits, the definition of an unsafe acceptance, α = 1%, one use of `certify`, and the success criteria. Criterion 3 is judged against B1 as registered; the `_checked` baselines are extra. The frozen file holds a hash of the decision code, and the runner refuses to evaluate if that code changes. If `certify` shows any unsafe invoice, we report the actual bound and do not claim 1%.
+
+CORD receipts: the three receipt amounts may be accepted under the same rules. The title rule does not apply, because the question is not asked.

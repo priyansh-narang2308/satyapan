@@ -4,7 +4,8 @@ import pytest
 
 from satyapan.decide.checks import run_checks
 from satyapan.decide.evidence import DocumentEvidence, Observation, normalise, summarise_agreement
-from satyapan.decide.policy import ABSTAIN, ACCEPT, REVIEW, RiskModel, decide_document, features
+from satyapan.decide.policy import (ABSTAIN, ACCEPT, REVIEW, RULES, RiskModel, decide_document, features, gates,
+                                    title_is_tax_invoice)
 from satyapan.validate.amounts import amount_to_words, parse_words
 from satyapan.validate.gst import make_gstin
 
@@ -51,6 +52,32 @@ def test_clean_document_accepts_with_calibrated_model():
 def test_uncalibrated_never_accepts():
     d = decide_document(doc_with(CLEAN), None)
     assert all(fe.status != ACCEPT for fe in d.fields.values())
+
+
+def with_title(d, title="TAX INVOICE"):
+    d.doc_type["title"] = title
+    return d
+
+
+def test_rules_accept_only_fields_the_page_can_confirm():
+    d = decide_document(with_title(doc_with(CLEAN)), RULES)
+    got = {f for f, fe in d.fields.items() if fe.status == ACCEPT}
+    assert got == {"supplier_gstin", "buyer_gstin", "taxable_value", "total_tax", "total_amount"}
+    assert d.fields["invoice_number"].reasons == ["field_has_no_cross_check"]
+
+
+def test_rules_trust_the_title_not_the_models_yes():
+    for title in ("PROFORMA INVOICE", "DELIVERY CHALLAN", None, ""):
+        d = decide_document(with_title(doc_with(CLEAN, is_invoice=True), title), RULES)
+        assert all(fe.status != ACCEPT for fe in d.fields.values()), title
+    assert title_is_tax_invoice("<illegible_partial>Tax Invoice</illegible_partial>") and title_is_tax_invoice("Invoice")
+
+
+def test_rules_hold_a_field_when_a_related_check_fails_but_do_not_change_which_fields_are_read_again():
+    d = with_title(doc_with(dict(CLEAN, cgst="90.00", sgst="90.00", igst="0")))
+    assert gates(d.fields["supplier_gstin"], d) == []
+    decide_document(d, RULES)
+    assert d.fields["supplier_gstin"].reasons == ["a_related_check_failed"]
 
 
 def test_missing_field_abstains():

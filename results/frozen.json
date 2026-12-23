@@ -1,0 +1,223 @@
+{
+ "frozen_sha256": "b94c1cb8bd1ea49dbbf978efc83f0327167f327658f1efc7b5c9eefb49851bde",
+ "alpha": 0.01,
+ "prompt_version": "v1",
+ "source": {
+  "model": "bharatgenai/Patram1.5-7B",
+  "revision": "02bef1fe7f87ee19288aacca852a7314567e3d96"
+ },
+ "decision_code_sha256": "04e4fe8a5f62c9b1a1b26b429e0330b23b7f9968b8cc8390144e8d06b26e858a",
+ "calib_evidence_sha256": "5ad5c2cb3cb421e001b29fd0896ca29c583d092d07517c7a221c13c323fb87b1",
+ "systems": {
+  "S": {
+   "rules": {
+    "version": 2,
+    "auto_fields": [
+     "supplier_gstin",
+     "buyer_gstin",
+     "taxable_value",
+     "total_tax",
+     "total_amount",
+     "receipt_total",
+     "receipt_subtotal",
+     "receipt_tax"
+    ],
+    "title_pattern": "(TAX )?INVOICE",
+    "any_failed_check_blocks": true
+   },
+   "model": null,
+   "threshold": null,
+   "n_fit": 1005,
+   "n_wrong": 0
+  },
+  "S_no_checks": {
+   "rules": {
+    "version": 2,
+    "auto_fields": [
+     "supplier_gstin",
+     "buyer_gstin",
+     "taxable_value",
+     "total_tax",
+     "total_amount",
+     "receipt_total",
+     "receipt_subtotal",
+     "receipt_tax"
+    ],
+    "title_pattern": "(TAX )?INVOICE",
+    "any_failed_check_blocks": true
+   },
+   "model": null,
+   "threshold": null,
+   "n_fit": 1096,
+   "n_wrong": 43
+  },
+  "S_no_targeted": {
+   "rules": {
+    "version": 2,
+    "auto_fields": [
+     "supplier_gstin",
+     "buyer_gstin",
+     "taxable_value",
+     "total_tax",
+     "total_amount",
+     "receipt_total",
+     "receipt_subtotal",
+     "receipt_tax"
+    ],
+    "title_pattern": "(TAX )?INVOICE",
+    "any_failed_check_blocks": true
+   },
+   "model": null,
+   "threshold": null,
+   "n_fit": 1029,
+   "n_wrong": 2
+  },
+  "S_no_crops": {
+   "rules": {
+    "version": 2,
+    "auto_fields": [
+     "supplier_gstin",
+     "buyer_gstin",
+     "taxable_value",
+     "total_tax",
+     "total_amount",
+     "receipt_total",
+     "receipt_subtotal",
+     "receipt_tax"
+    ],
+    "title_pattern": "(TAX )?INVOICE",
+    "any_failed_check_blocks": true
+   },
+   "model": null,
+   "threshold": null,
+   "n_fit": 943,
+   "n_wrong": 0
+  },
+  "S_no_probes": {
+   "rules": {
+    "version": 2,
+    "auto_fields": [
+     "supplier_gstin",
+     "buyer_gstin",
+     "taxable_value",
+     "total_tax",
+     "total_amount",
+     "receipt_total",
+     "receipt_subtotal",
+     "receipt_tax"
+    ],
+    "title_pattern": "(TAX )?INVOICE",
+    "any_failed_check_blocks": true
+   },
+   "model": null,
+   "threshold": null,
+   "n_fit": 1059,
+   "n_wrong": 54
+  },
+  "S_registered": {
+   "model": {
+    "names": [
+     "any_abstain",
+     "any_null",
+     "blur_log",
+     "instructions_on_page",
+     "lp_mean",
+     "lp_min",
+     "lp_missing",
+     "n_distinct",
+     "other_fields_failing",
+     "primary_na",
+     "primary_pass",
+     "quality_flagged",
+     "skew_abs",
+     "support_frac",
+     "supporting_fail",
+     "supporting_pass",
+     "type_amount",
+     "type_date",
+     "type_gstin",
+     "type_number",
+     "type_state"
+    ],
+    "mean": [
+     0.0,
+     0.0,
+     7.6871722076999465,
+     0.05945366898768077,
+     -0.05641700674042722,
+     -0.7877674871066961,
+     0.0,
+     1.0,
+     0.42635243706480985,
+     0.11301553294054634,
+     1.149437600428495,
+     0.0010712372790573112,
+     0.5830207420148885,
+     1.0,
+     0.028387787895018748,
+     0.5736475629351901,
+     0.3899303695768613,
+     0.13926084627745045,
+     0.19282271023031602,
+     0.1376539903588645,
+     0.14033208355650775
+    ],
+    "scale": [
+     1.0,
+     1.0,
+     1.495245973244479,
+     0.2364718381363525,
+     0.04966133545343385,
+     0.3559206531658429,
+     1.0,
+     1.0,
+     0.6548502488901934,
+     0.31661178476915497,
+     1.0405045203773946,
+     0.03271222599807687,
+     2.2197650862069698,
+     1.0,
+     0.1660780581336562,
+     0.6556676641032475,
+     0.4877342272780419,
+     0.34621851910540474,
+     0.3945150347575552,
+     0.34453645568669394,
+     0.3473312394259901
+    ],
+    "coef": [
+     0.0,
+     0.0,
+     0.22359348818671648,
+     -0.8059760598849761,
+     -0.36981187602944154,
+     0.19377768226019285,
+     0.0,
+     0.0,
+     -0.6470342874936024,
+     0.16436929545082507,
+     0.17695889903464473,
+     -0.10351151602790225,
+     -0.08435175410390865,
+     0.0,
+     0.10236993057677661,
+     0.08842157504133778,
+     -0.13490283547366333,
+     0.05473286991650192,
+     -0.13041718366595811,
+     0.3274061375271891,
+     -0.041760175163674196
+    ],
+    "intercept": -3.6662010392682163
+   },
+   "threshold": 4.7693012153607675e-05,
+   "n_fit": 1867,
+   "n_wrong": 68
+  },
+  "B2": {
+   "threshold": null,
+   "n_fit": 2267,
+   "n_wrong": 303
+  }
+ }
+}

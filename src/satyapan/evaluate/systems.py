@@ -1,7 +1,8 @@
 """Satyapan, the baselines B0–B3 and the ablations, all computed from the SAME stored evidence (no model calls).
 
 Each system maps a field to (eligible, value, score). It accepts when eligible and score ≤ its frozen τ.
-Systems without a score (B0, B1, B3) have score 0 and need no τ. See docs/EVALUATION_PROTOCOL.md."""
+Systems without a score (B0, B1, B3, S) need no τ. `S` follows the rules of 23 Dec; `S_registered` is the original
+risk-model policy. The `_checked` baselines are limited to the fields S may accept, for a like-for-like comparison. See docs/EVALUATION_PROTOCOL.md."""
 from __future__ import annotations
 
 import copy
@@ -11,12 +12,11 @@ import numpy as np
 
 from satyapan.datagen.invoice import SCORED_FIELDS
 from satyapan.decide.evidence import DocumentEvidence, FieldEvidence
-from satyapan.decide.policy import RiskModel, features, fit_risk_model, gates
+from satyapan.decide.policy import RULES, RiskModel, features, fit_risk_model, gates, rule_gates
 from satyapan.evaluate.stats import select_threshold_docs
 from satyapan.pipeline import derive
 
 SCHEMA, TARGETED, CROP = "kv_schema", "ocr3_targeted", "ocr3_crop"
-LOGPROB_FEATURES = ("lp_mean", "lp_min", "lp_missing")
 
 
 @dataclass
@@ -73,6 +73,7 @@ def b3(fe):
 
 
 BASELINES = {"B0": b0, "B1": b1, "B2": b2, "B3": b3}
+CHECKED_ONLY = {f"{n}_checked": BASELINES[n] for n in ("B0", "B1", "B3")}
 
 
 # ---- Satyapan and its ablations ----
@@ -81,7 +82,7 @@ class Variant:
     drop_ops: tuple[str, ...] = ()
     checks: bool = True
     probes: bool = True
-    drop_features: tuple[str, ...] = ()
+    rules: bool = True
     min_support: int = 2
 
 
@@ -90,8 +91,8 @@ VARIANTS = {
     "S_no_checks": Variant(checks=False),
     "S_no_targeted": Variant(drop_ops=(TARGETED, CROP), min_support=1),  # one read left, so agreement is impossible
     "S_no_crops": Variant(drop_ops=(CROP,)),
-    "S_no_logprobs": Variant(drop_features=LOGPROB_FEATURES),
     "S_no_probes": Variant(probes=False),
+    "S_registered": Variant(rules=False),
 }
 
 
@@ -114,8 +115,8 @@ def satyapan_rows(docs, recs, var: Variant) -> list[Row]:
         d = view(doc, var)
         for f in fields_of(recs[doc.doc_id]):
             fe = d.field(f)
-            feats = {k: v for k, v in features(fe, d).items() if k not in var.drop_features}
-            ok = fe.candidate is not None and not gates(fe, d, var.min_support)
+            feats = features(fe, d)
+            ok = fe.candidate is not None and not (rule_gates if var.rules else gates)(fe, d, var.min_support)
             rows.append(Row(doc.doc_id, f, ok, fe.candidate, None, is_wrong(f, fe.candidate, recs[doc.doc_id]), feats))
     return rows
 
@@ -135,6 +136,11 @@ def fit(docs, recs, alpha: float = 0.01, folds: int = 5) -> dict:
     from sklearn.model_selection import GroupKFold
     frozen = {}
     for name, var in VARIANTS.items():
+        if var.rules:
+            rows = [r for r in satyapan_rows(docs, recs, var) if r.eligible]
+            frozen[name] = {"rules": RULES, "model": None, "threshold": None, "n_fit": len(rows),
+                            "n_wrong": sum(r.wrong for r in rows)}
+            continue
         # Fit where a decision is really made: fields that pass every gate.
         rows = [r for r in satyapan_rows(docs, recs, var) if r.eligible]
         y = np.array([int(r.wrong) for r in rows])
@@ -170,9 +176,17 @@ def apply(docs, recs, frozen: dict) -> dict[str, list[Row]]:
         for r in rows:
             r.accepted = bool(r.eligible and tau is not None and r.score is not None and r.score <= tau)
         out[name] = rows
+    for name, fn in CHECKED_ONLY.items():
+        rows = baseline_rows(docs, recs, fn)
+        for r in rows:
+            r.accepted = bool(r.eligible and r.field in RULES["auto_fields"])
+        out[name] = rows
     for name, var in VARIANTS.items():
         rows, fz = satyapan_rows(docs, recs, var), frozen[name]
-        if fz["model"]:
+        if var.rules:
+            for r in rows:
+                r.accepted = r.eligible
+        elif fz["model"]:
             m = RiskModel(fz["model"]["names"], *(np.array(fz["model"][k]) for k in ("mean", "scale", "coef")),
                           fz["model"]["intercept"], fz["threshold"])
             for r in rows:

@@ -18,7 +18,7 @@ SAMPLE = "dev-0000"
 def data() -> dict:
     docs, recs, _ = Runner(ROOT).load("dev")
     rows = {k: baseline_rows(docs, recs, BASELINES[k]) for k in ("B0", "B1", "B3")}
-    rows["S"] = satyapan_rows(docs, recs, VARIANTS["S"])
+    rows["S"] = satyapan_rows(docs, recs, VARIANTS["S_registered"])
     d = next(x for x in docs if x.doc_id == SAMPLE)
     gstins = {o.raw for o in d.fields["buyer_gstin"].observations}
     return {

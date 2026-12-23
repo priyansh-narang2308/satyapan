@@ -42,12 +42,14 @@ const reason = (r) => {
     some_read_abstained: "One read gave no answer" + (because ? ` because ${because}.` : "."), some_read_found_nothing: "One read found nothing.",
     fewer_than_two_independent_reads: "Fewer than two reads support this value.", check_failed: `Failed check: ${checkName(v)}.`,
     document_is_not_a_tax_invoice: "This is not a tax invoice.", instructions_on_page_require_three_agreeing_reads: "The page contains instructions, so three matching reads are needed.",
-    risk_model_not_calibrated: "Passed every check. Automatic acceptance is off until calibration is done.",
+    waiting_for_certification: "Passed every check. Automatic acceptance is off until certification is done.",
+    field_has_no_cross_check: "Printed only once, so nothing on the page can confirm it.", a_related_check_failed: "A related check failed.",
+    title_is_not_tax_invoice: "The title does not say this is a tax invoice.", all_checks_passed: "Passed every check.",
     no_read_produced_a_value: "Patram gave no value" + (because ? ` because ${because}.` : "."), all_gates_passed: "Passed every check." }[k]
     || (r.startsWith("risk ") ? (r.includes("≤") ? "Estimated risk is below the limit." : "Estimated risk is above the limit.") : r);
 };
 
-const waiting = (f) => f.reasons.includes("risk_model_not_calibrated");
+const waiting = (f) => f.reasons.length === 1 && ["waiting_for_certification", "field_has_no_cross_check"].includes(f.reasons[0]);
 
 const ICONS = { ok: "M3 8.500l3.200 3.200L13 4.800", bad: "M4 4l8 8M12 4l-8 8", warn: "M8 2.500L14.500 13.500h-13zM8 7v3", down: "M4 6l4 4 4-4", skip: "M4 8h8" };
 const icon = (name) => { const s = document.createElementNS("http://www.w3.org/2000/svg", "svg"), p = document.createElementNS("http://www.w3.org/2000/svg", "path");
@@ -133,7 +135,7 @@ function draw() {
   const group = (cls, ic, title, note, fs) => fs.length ? [el("section", { className: "group " + cls }, el("h3", {}, icon(ic), title), ...(note ? [el("p", { textContent: note })] : []), el("ul", {}, ...fs.map((f) => field(f, d.answers))))] : [];
   $("groups").replaceChildren(
     ...group("look", "warn", "Needs a look", "", look),
-    ...group("wait", "ok", "Passed every check", "Automatic acceptance is off until calibration is done, so please confirm these.", wait),
+    ...group("wait", "ok", "No problem found", "These still need a person to confirm them.", wait),
     ...group("done", "ok", "Done", "", done));
   const q = d.quality, facts = { Title: d.doc_type.title ?? "None", Readable: q.patram_readable === true ? "Yes" : q.patram_readable === false ? "No" : "No answer", "Problems reported": q.patram_problems?.join(", ") || "None", "Tilt measured": `${Math.abs(q.skew_deg).toFixed(1)}°` };
   $("page-facts").replaceChildren(...Object.entries(facts).flatMap(([k, v]) => [el("dt", { textContent: k }), el("dd", { textContent: v })]));

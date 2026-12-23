@@ -75,13 +75,14 @@ def test_evidence_from_another_model_is_refused(env):
     assert r.status_code == 409 and "refusing evidence" in r.json()["detail"]
 
 
-def test_frozen_model_decides_when_it_exists(env):
+def test_nothing_is_accepted_until_the_frozen_system_is_certified(env):
     run, c = env
-    from satyapan.decide.policy import features
-    names = sorted(features(run.load("dev")[0][0].fields["total_amount"], run.load("dev")[0][0]))
-    m = {"names": names, "mean": [0] * len(names), "scale": [1] * len(names), "coef": [0] * len(names), "intercept": -9}
-    (run.results / "frozen.json").write_text(json.dumps({"systems": {"S": {"model": m, "threshold": 0.01}}}))
-    assert "ACCEPT" in {f["status"] for f in c.get(URL).json()["fields"]}
+    statuses = lambda: {f["status"] for f in c.get(URL).json()["fields"]}
+    (run.results / "frozen.json").write_text(json.dumps({"frozen_sha256": "a"}))
+    (run.results / "certify").mkdir(exist_ok=True)
+    for sha, ok, accepts in (("a", False, False), ("b", True, False), ("a", True, True)):
+        (run.results / "certify/metrics.json").write_text(json.dumps({"frozen_sha256": sha, "systems": {"S": {"certified": ok}}}))
+        assert ("ACCEPT" in statuses()) is accepts and c.get("/api/status").json()["calibrated"] is accepts
 
 
 def test_both_pages_are_served_and_load_only_local_files(env):

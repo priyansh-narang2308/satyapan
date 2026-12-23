@@ -71,7 +71,7 @@ def test_end_to_end_and_consistent_counts(ran):
     rows = [json.loads(l) for l in (run.results / "certify/per_field.jsonl").read_text().splitlines()]
     assert sum(r["accepted"] for r in rows if r["system"] == "S") == s["n_accepted_fields"]
     assert (run.results / "certify/risk_coverage.png").exists()
-    assert set(rep["systems"]) >= {"B0", "B1", "B2", "B3", "S", "S_no_checks", "S_no_probes"}
+    assert set(rep["systems"]) >= {"B0", "B1", "B2", "B3", "S", "S_no_checks", "S_no_probes", "S_registered", "B1_checked"}
 
 
 def test_forty_documents_cannot_certify_one_percent(ran):
@@ -95,6 +95,12 @@ def test_once_only_split_refuses_a_second_configuration(ran):
     with pytest.raises(SystemExit, match="already used"):
         run.evaluate("certify")
     (run.results / "frozen.json").write_text(json.dumps(frozen))
+
+
+def test_decision_code_cannot_change_after_the_freeze(ran, monkeypatch):
+    monkeypatch.setattr("satyapan.evaluate.runner.decision_code_sha", lambda: "0" * 64)
+    with pytest.raises(SystemExit, match="changed after the freeze"):
+        ran[0].evaluate("certify")
 
 
 def test_test_double_evidence_is_refused_as_patram(ran):

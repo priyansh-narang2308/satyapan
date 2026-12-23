@@ -1,6 +1,7 @@
-"""Decision policy: hard gates → explainable risk model → frozen threshold.
+"""Decision policy. Since 23 Dec: fixed rules (`RULES`). The registered policy (hard gates → risk model → frozen τ) is kept
+and still reported, because on `calib` it could accept nothing. See docs/EVALUATION_PROTOCOL.md, "Amendment, 23 Dec".
 
-ACCEPT           sufficient verified evidence, no gate triggered, calibrated risk ≤ frozen τ.
+ACCEPT           sufficient verified evidence and no gate triggered (and, for the registered policy, risk ≤ frozen τ).
 SEND_FOR_REVIEW  an identifiable candidate exists but evidence is conflicting, uncertain or incomplete.
 ABSTAIN          no reliable value: missing, unreadable or unsupported.
 
@@ -11,6 +12,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -20,6 +22,19 @@ from satyapan.decide.evidence import RECEIPT_FIELDS, DocumentEvidence, FieldEvid
 
 ACCEPT, REVIEW, ABSTAIN = "ACCEPT", "SEND_FOR_REVIEW", "ABSTAIN"
 FIELD_TYPES = ["gstin", "amount", "date", "number", "state"]
+
+
+# The rules of 23 Dec, chosen on `calib` only. A document states these fields twice (check digit, arithmetic, words), so a
+# misread can be caught. Invoice number, date and place of supply are printed once, and always go to a person.
+RULES = {"version": 2,
+         "auto_fields": ["supplier_gstin", "buyer_gstin", "taxable_value", "total_tax", "total_amount", *RECEIPT_FIELDS],
+         "title_pattern": r"(TAX )?INVOICE", "any_failed_check_blocks": True}
+
+
+def title_is_tax_invoice(title) -> bool:
+    """Judged on the title Patram transcribed. Its own yes/no answer called 7 of 12 non-invoices tax invoices."""
+    t = re.sub(r"<[^>]+>", "", str(title or "")).upper().strip()
+    return re.fullmatch(RULES["title_pattern"], t) is not None
 
 
 def field_type(name: str) -> str:
@@ -106,7 +121,8 @@ def fit_risk_model(rows: list[dict], labels: list[int], C: float = 1.0) -> RiskM
 
 
 def gates(fe: FieldEvidence, doc: DocumentEvidence, min_support: int = 2) -> list[str]:
-    """Reasons that forbid ACCEPT regardless of the risk score."""
+    """Reasons that forbid ACCEPT regardless of the risk score. They also choose which fields are read again, so they
+    must stay as they were when `calib` was read. New decision rules go in `rule_gates`."""
     r = []
     a = fe.agreement
     if fe.candidate_from_best_guess:
@@ -129,14 +145,31 @@ def gates(fe: FieldEvidence, doc: DocumentEvidence, min_support: int = 2) -> lis
     return r
 
 
-def decide_field(fe: FieldEvidence, doc: DocumentEvidence, model: RiskModel | None,
+def rule_gates(fe: FieldEvidence, doc: DocumentEvidence, min_support: int = 2) -> list[str]:
+    """`gates` plus the rules of 23 Dec. An empty list means ACCEPT."""
+    r = gates(fe, doc, min_support)
+    if doc.doc_type and not title_is_tax_invoice(doc.doc_type.get("title")):   # receipts are not asked for a title
+        r.append("title_is_not_tax_invoice")
+    if any(c.passed is False and "(supporting)" in c.name for c in fe.checks):
+        r.append("a_related_check_failed")
+    if fe.field not in RULES["auto_fields"]:
+        r.append("field_has_no_cross_check")
+    return r
+
+
+def decide_field(fe: FieldEvidence, doc: DocumentEvidence, model: RiskModel | dict | None,
                  min_support: int = 2) -> None:
+    """model: RULES, a RiskModel (the registered policy), or None, which never accepts."""
     summarise_agreement(fe) if not fe.agreement else None
     fe.features = features(fe, doc)
     a = fe.agreement
     if fe.candidate is None:
         fe.status = ABSTAIN if a.get("n_asserted", 0) == 0 else REVIEW
         fe.reasons = ["no_read_produced_a_value:" + ",".join(a.get("abstain_reasons", []) or ["absent"])]
+        return
+    if model is RULES:
+        g = rule_gates(fe, doc, min_support)
+        fe.status, fe.reasons = (REVIEW, g) if g else (ACCEPT, ["all_checks_passed"])
         return
     g = gates(fe, doc, min_support)
     if model is not None:
@@ -153,7 +186,7 @@ def decide_field(fe: FieldEvidence, doc: DocumentEvidence, model: RiskModel | No
         fe.status, fe.reasons = REVIEW, [f"risk {fe.risk:.4f} > τ {model.threshold:.4f}"]
 
 
-def decide_document(doc: DocumentEvidence, model: RiskModel | None,
+def decide_document(doc: DocumentEvidence, model: RiskModel | dict | None,
                     min_support: int = 2) -> DocumentEvidence:
     for fe in doc.fields.values():
         decide_field(fe, doc, model, min_support)

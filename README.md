@@ -13,7 +13,7 @@ The figures also say ₹76,700 while the words say twenty six thousand seven hun
 
 ## Status
 
-**Calibration is running. There is no coverage, risk or certification result yet,** and until there is, the system accepts
+**Calibration is done and the rules are frozen. Certification is running. There is no coverage, risk or certification result yet,** and until there is, the system accepts
 nothing automatically. What exists today is a pilot on 20 synthetic development invoices (160 fields):
 
 | System | Fields let through | Unsafe | Invoices affected |
@@ -63,10 +63,11 @@ Face. We use Kaggle's free 2x T4: see [scripts/kaggle_run.py](scripts/kaggle_run
 1. Patram reads the whole invoice, then each field on its own. Fields still in doubt get a third, enlarged read.
 2. Ordinary code checks what an invoice says twice: GSTIN check digit, line items, tax plus taxable value, words against figures.
 3. Any failed check, disagreement or "I don't know" sends the field to a person.
-4. For the rest, a small logistic model estimates the risk of error. Only fields below a frozen threshold are accepted.
+4. Only fields the page states twice, the GSTINs and amounts, can be accepted. Invoice number, date and place of supply always go to a person.
 
-The threshold is chosen on 300 calibration invoices, then tested once on 400 others, counting invoices with any wrongly
-accepted field. The protocol was fixed before any calibration data existed, and later changes are logged.
+These rules were chosen on 300 calibration invoices and are tested once on 400 others, counting invoices with any wrongly
+accepted field. They replaced a risk model that could accept nothing on calibration. The [protocol](docs/EVALUATION_PROTOCOL.md)
+dates every change.
 
 | Read more | |
 |---|---|

@@ -32,7 +32,7 @@ document, PDF pages, blocking on purchase orders or goods receipts, and the gene
 | `serving/patram_server.py` | Transformers BF16 inference with per-token logprobs and image reuse; run by `scripts/kaggle_run.py` | No local GPU; Transformers exposes logprobs. `serving/modal_app.py` wraps it for Modal and has not been run on a GPU |
 | `satyapan/extract/` | Robust JSON parsing, abstention parsing, normalisation | The model output is free text and can be malformed |
 | `satyapan/validate/` | GST rules, arithmetic, amount-in-words parser, dates | Independent evidence that costs no model calls |
-| `satyapan/decide/` | Feature builder, logistic calibrator, risk-controlled threshold, policy | Turns signals into the three statuses with a bounded error |
+| `satyapan/decide/` | Evidence, checks and the fixed decision rules; the first risk-model policy is kept for comparison | Turns signals into the three statuses |
 | `satyapan/datagen/` | Synthetic GST invoice generator, degradations, perturbations, manifest | Exact ground truth and controlled stress |
 | `satyapan/evaluate/` | One-command evaluation, metrics, risk–coverage plots | Half the rubric |
 | `app/` | FastAPI, a landing page (three.js scene, source in `app/web/`, built by `app/web/build.sh`) and the review desk at `/review`; numbers on the landing page come from `scripts/build_site_data.py` | Demo and judge testing |
