@@ -1,5 +1,7 @@
 # YouTube listing
 
+Published 23 December 2026, public: https://youtu.be/c8v992e_H70
+
 Video: `final/SATYAPAN_DEMO.mp4`. Thumbnail: `final/thumbnail.png`. Subtitles: already burned in, so do not also upload the SRT.
 
 ## Title
