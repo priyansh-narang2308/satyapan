@@ -29,6 +29,11 @@ seeing these invoices. Known failures are in the [write-up](docs/WRITEUP.md), an
 
 ## Try it
 
+**Online:** https://priyansh2308-satyapan.static.hf.space, with the stored Patram answers for the 20 pilot and 300 calibration
+invoices. Your edits stay in your browser. It can't read a new invoice; [the command below](#check-your-own-invoice) can.
+
+**On your computer:**
+
 Needs Python 3.12 and [uv](https://docs.astral.sh/uv/). No GPU and no model download.
 
 ```bash

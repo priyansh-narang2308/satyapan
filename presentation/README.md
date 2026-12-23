@@ -35,7 +35,7 @@ Slides 7 and 8 state that certification is being read and has not been scored, a
 | Results | 25 | Slide 8: four systems on the same answers, the confidence comparison, the cost in extra review | An independent result. Everything shown is calibration data |
 | Use of Patram 1.5 | 20 | Slides 4 and 5: five uses with real prompts and answers, and the abilities not used | Nothing planned |
 | Problem and impact | 15 | Slides 2 and 9 | Evidence from real users or real invoices |
-| Demo and documentation | 15 | Slides 3 and 9, film link on slide 10 | Upload and a hosted demo |
+| Demo and documentation | 15 | Slides 3 and 9, film link on slide 10 | Upload in the app. The review desk is now online (link in the main README) |
 
 The deck does not prove these results. The code, data, prompts and evaluation scripts in this repository are what can be checked.
 
