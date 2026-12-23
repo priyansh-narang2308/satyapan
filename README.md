@@ -1,58 +1,203 @@
 # Satyapan: zero silent errors on GST invoices
 
-Satyapan (सत्यापन, "verification") reads GST invoices with [Patram 1.5](https://huggingface.co/bharatgenai/Patram1.5-7B).
-It reads every field more than once, checks the values against each other, and shows a person the ones it can't back up.
+Satyapan (सत्यापन, "verification") reads GST invoices with
+[Patram 1.5](https://huggingface.co/bharatgenai/Patram1.5-7B) and decides, field by field, whether the value can be
+trusted. It reads each field more than once, checks the values against each other, and sends anything it can't back up
+to a person, with the reason.
 
 Built for the Patram Innovision Hackathon by BharatGen, Track 3, "Zero silent errors".
 
-![A synthetic GST invoice from the pilot. Two of Patram's three reads turned the letter O in the buyer's GSTIN into a zero.](app/static/site/invoice.webp)
+[Online review desk](https://priyansh2308-satyapan.static.hf.space) |
+[Demo film](https://youtu.be/c8v992e_H70) |
+[Pitch deck](presentation/SATYAPAN_PITCH_DECK.pdf) |
+[Write-up](docs/WRITEUP.pdf) |
+[Evaluation protocol](docs/EVALUATION_PROTOCOL.md)
 
-On this invoice, two of Patram's three reads turned the letter O in the buyer's GSTIN into a zero, so a majority vote picks
-the wrong one. The GSTIN's check digit fails for the zero and passes for the O. Satyapan suggests the O and asks a person.
-The figures also say ₹76,700 while the words say twenty six thousand seven hundred. Only a person can settle that.
+![The review desk. A blurred invoice is on the left. On the right, Patram's three answers for the total disagree, and two checks have failed.](presentation/assets/screenshots/review_desk_blurred_invoice.png)
+
+## Contents
+
+1. [The problem](#the-problem)
+2. [Status](#status)
+3. [How it works](#how-it-works)
+4. [Architecture](#architecture)
+5. [Results so far](#results-so-far)
+6. [Quick start](#quick-start)
+7. [Check your own invoice](#check-your-own-invoice)
+8. [Evaluation](#evaluation)
+9. [Repository layout](#repository-layout)
+10. [Security and privacy](#security-and-privacy)
+11. [Known limits](#known-limits)
+12. [Data and licence](#data-and-licence)
+
+## The problem
+
+Small businesses type purchase invoices into their books to claim input tax credit. One wrong character in a GSTIN, or one
+wrong digit in a total, can put a claim against the wrong supplier or for the wrong amount. A document model can do the
+typing, but its mistakes look exactly like its correct answers. If a person must recheck every field to find the few wrong
+ones, little work is saved.
+
+Satyapan gives each field one of three answers:
+
+| Decision | Meaning |
+|---|---|
+| `ACCEPT` | The value is backed up by the page itself, and nothing contradicts it |
+| `SEND_FOR_REVIEW` | There is a value, and a stated reason to have a person look at it |
+| `ABSTAIN` | No reliable value could be read |
+
+It covers eight fields: supplier GSTIN, buyer GSTIN, invoice number, invoice date, place of supply, taxable value, total
+tax and total amount.
+
+### An example
+
+On one synthetic pilot invoice, Patram gave three answers for the buyer's GSTIN:
+
+| Reading | Answer | Check digit |
+|---|---|---|
+| Whole invoice | `07BVOPI5665M1ZT` | Passes |
+| Field alone | `07BV0PI5665M1ZT` | Fails |
+| Enlarged top half | `07BV0PI5665M1ZT` | Fails |
+
+Two of the three turned the letter O into a zero, so a majority vote picks the wrong one. Satyapan suggests the answer whose
+check digit passes, and still asks a person because the answers disagree.
+
+The same invoice prints ₹76,700.00 in figures but "Twenty Six Thousand Seven Hundred" in words. Patram read the figures
+correctly every time. The invoice contradicts itself, so only a person can settle it.
 
 ## Status
 
-**Calibration is done and the rules are frozen. Certification is running. There is no coverage, risk or certification result yet,** and until there is, the system accepts
-nothing automatically. What exists today is a pilot on 20 synthetic development invoices (160 fields):
+As of 23 December 2026:
 
-| System | Fields let through | Unsafe | Invoices affected |
+| Part | State |
+|---|---|
+| Reading, checks, decision rules, review desk, command line | Built and tested |
+| Pilot (20 invoices) and calibration (300 invoices) | Done |
+| Decision rules | Frozen, configuration `b94c1cb8bd1e` |
+| Certification (400 invoices) | **Being read by Patram. Not scored yet** |
+| Held-out layouts, stress set, real receipts | Built, not yet run |
+
+**There is no certified error rate yet.** Until there is, the review desk and the command line accept nothing
+automatically: a field that passes every rule is still shown to a person.
+
+## How it works
+
+![Workflow. The page is opened, questioned, read as a whole, then read field by field. Answers are compared and checked. Fields in doubt are read again, enlarged. Each field is then accepted, sent for review or left without a value.](docs/images/workflow.png)
+
+Patram does all the reading. Pink, yellow and blue mark the same three readings in the review desk. On the 300 calibration
+invoices, it took 16 questions and two minutes per invoice on average, on two T4 GPUs.
+
+### The decision
+
+Each field goes through the same fixed questions. There is no confidence score and no threshold to tune.
+
+![Decision flow. A field needs a value, a page titled as an invoice, a way for the page to confirm it, two agreeing answers without doubt, and no failed check. Otherwise it is sent for review or left without a value.](docs/images/decision.png)
+
+### The checks
+
+An invoice states many facts in more than one way, which makes a misread visible. The 11 checks are ordinary code and make
+no model calls.
+
+| Check | Main field |
+|---|---|
+| Check digit is valid (one per GSTIN) | Supplier GSTIN, buyer GSTIN |
+| Length, state code and structure are valid (one per GSTIN) | Supplier GSTIN, buyer GSTIN |
+| Buyer and supplier are different | Buyer GSTIN |
+| Line items add up to the taxable value | Taxable value |
+| CGST, SGST and IGST add up to the total tax | Total tax |
+| Tax split fits the states: CGST and SGST within a state, IGST between states | Total tax |
+| Taxable value plus tax equals the total | Total amount |
+| Amount in words matches the figures | Total amount |
+| Date is real and falls between 2017 and 2030 | Invoice date |
+
+Invoice number, date and place of supply always go to a person, because nothing on the page can confirm them. A valid
+GSTIN means the number is well formed. It is not looked up in the government registry.
+
+## Architecture
+
+![Architecture in four layers. Reading by Patram, evidence and cross-checks in ordinary code, a decision by fixed rules, and three ways to use the result.](docs/images/architecture.png)
+
+| Layer | Responsibility | Code |
+|---|---|---|
+| Reading | Versioned prompts, model client, stored answers | [`patram/`](src/satyapan/patram), [`pipeline.py`](src/satyapan/pipeline.py), [`serving/`](serving) |
+| Evidence | Parsing, normalising, GST rules and arithmetic | [`extract/`](src/satyapan/extract), [`validate/`](src/satyapan/validate), [`decide/checks.py`](src/satyapan/decide/checks.py) |
+| Decision | Fixed rules, and the lock that holds until certification passes | [`decide/policy.py`](src/satyapan/decide/policy.py), [`release.py`](src/satyapan/release.py) |
+| Use | Review desk, command line, evaluation | [`app/`](app), [`check.py`](src/satyapan/check.py), [`evaluate/`](src/satyapan/evaluate) |
+
+Design choices that matter most:
+
+- **Patram is never asked whether its numbers agree.** In the Playground it read every number correctly on two invoices with
+  wrong sums, then said they added up. The arithmetic is done in code.
+- **Doubt counts as evidence.** "I don't know", best guesses and unreadable-text tags are kept. A best guess is shown to the
+  reviewer and never accepted.
+- **One page image, many questions.** The image is processed once and reused. On all 358 pilot answers the text was
+  identical to separate calls, and reading was 3.8 times faster.
+- **One pinned model.** Every pilot and calibration result uses revision `02bef1fe` with greedy decoding. The evaluation
+  refuses answers from any other revision.
+
+More detail is in the [architecture notes](docs/ARCHITECTURE.md).
+
+## Results so far
+
+![Bar chart of the calibration set. One Patram answer accepts 1,422 values, 241 unsafe. Two agreeing answers accept 1,252, 158 unsafe. Satyapan without checks accepts 1,096, 43 unsafe. Satyapan accepts 1,005, none unsafe.](docs/images/results.png)
+
+**These rules were chosen on this same set, so this is not evidence of how they do on new invoices.** Only certification can
+show that. A value is unsafe if it is wrong, or if the invoice needed a person, for example because its own figures
+contradict each other.
+
+| System | Values accepted, of 1,500 | Unsafe | Invoices affected, of 300 |
 |---|---:|---:|---:|
-| Raw Patram | 157 | 22 | 11 |
-| Patram, respecting its own "I don't know" | 152 | 18 | 11 |
-| Two reads agree | 135 | 8 | 7 |
-| Satyapan's checks, before the risk model | 124 | 0 | 0 |
+| One Patram answer, respecting "I don't know" | 1,422 | 241 | 142 |
+| Two answers agree | 1,252 | 158 | 101 |
+| Satyapan without the cross-checks | 1,096 | 43 | 40 |
+| **Satyapan** | **1,005** | **0** | **0** |
 
-This shows how the system behaves. It is not an accuracy claim: the sample is small, and two rules were improved after
-seeing these invoices. Known failures are in the [write-up](docs/WRITEUP.md), and per-module status is in the
-[audit](docs/AUDIT.md).
+The comparison covers the five fields Satyapan may accept. Counting all eight fields, its rules accept 1,005 of 2,400,
+send 1,301 to a person and leave 94 without a value. The cost of caution: 219 correct values among the 1,500 were not
+accepted.
 
-## Try it
+The first design used a statistical risk model. On calibration it could accept nothing, so it was replaced by these rules
+before any certification invoice was read. The [protocol](docs/EVALUATION_PROTOCOL.md) records the change.
 
-**Online:** https://priyansh2308-satyapan.static.hf.space, with the stored Patram answers for the 20 pilot and 300 calibration
-invoices. Your edits stay in your browser. It can't read a new invoice; [the command below](#check-your-own-invoice) can.
+## Quick start
 
-**On your computer:**
+**Online, nothing to install:** open the [review desk](https://priyansh2308-satyapan.static.hf.space). It shows the stored
+Patram answers for the 20 pilot and 300 calibration invoices. Your edits stay in your browser. It does not run the model,
+so it can't read a new invoice.
 
-Needs Python 3.12 and [uv](https://docs.astral.sh/uv/). No GPU and no model download.
+**On your computer:** you need Python 3.12 and [uv](https://docs.astral.sh/uv/), but no GPU and no model download.
 
 ```bash
+git clone https://github.com/priyansh-narang2308/satyapan.git
+cd satyapan
 uv venv .venv --python 3.12
 uv pip install --python .venv/bin/python -r requirements.txt
 PYTHONPATH=src:. .venv/bin/python -m uvicorn app.server:app --port 8321
 ```
 
-Open http://localhost:8321 for the introduction and http://localhost:8321/review for the review desk. The desk shows the
-stored Patram reads of the 20 pilot invoices. It does not call the model, so it can't read a new upload. The next section can.
+Open http://localhost:8321 for the introduction and http://localhost:8321/review for the review desk. The repository holds
+the images of the 20 pilot invoices only; the online desk has the calibration images too.
 
 ## Check your own invoice
+
+Try the command on a pilot invoice first. It uses stored answers, so it needs no GPU:
 
 ```bash
 PYTHONPATH=src .venv/bin/python -m satyapan.check data/generated/dev/images/dev-0000.png
 ```
 
-This prints each field with its decision, the reason, and Patram's answers where they differ. `--json result.json` saves
-everything. For the pilot invoices it uses the stored answers. A new PNG, JPG or PDF needs Patram itself:
+It prints each field with its decision, the reason, and Patram's answers where they differ. Shortened:
+
+```text
+  REVIEW   Buyer GSTIN      07BVOPI5665M1ZT
+           Patram's reads disagree.
+             Whole invoice:           07BVOPI5665M1ZT
+             Field alone:             07BV0PI5665M1ZT
+             Enlarged, top half:      07BV0PI5665M1ZT
+  REVIEW   Total amount     ₹76,700.00
+           Failed check: Amount in words matches figures.
+```
+
+`--json result.json` saves everything. A new PNG, JPG or PDF needs Patram itself, in one of these places:
 
 | Where Patram runs | How |
 |---|---|
@@ -60,54 +205,96 @@ everything. For the pilot invoices it uses the stored answers. A new PNG, JPG or
 | Your NVIDIA GPU (one with about 22 GB, or two with 15 GB) | Add `--gpu --download`, with `HF_TOKEN` set for an account that has access to the weights. Install the package versions from the notebook first |
 | A Patram 1.5 server with the OpenAI chat format | Set `PATRAM_URL`, and `PATRAM_API_KEY` if it needs one |
 
-If Patram can't be reached, the command says so and gives no result. An invoice took about two minutes on average on 2x T4.
-Answers about your files are kept in `~/.cache/satyapan/answers`, outside the repository. The command reads one page per
-file, scales large photos down to 1,800 pixels, and has been tested on synthetic English invoices only.
+If Patram can't be reached, the command says so and gives no result. It reads one page per file and scales large images
+down to 1,800 pixels.
 
-The live GPU path of this command has not been run yet. It uses the same model code, versions and prompts as our Kaggle
+**The live GPU path of this command has not been run yet.** It uses the same model code, versions and prompts as our Kaggle
 evaluation runs, which have.
 
-## Reproduce the numbers
+## Evaluation
 
-Every raw Patram answer is stored in `results/`, so nothing here needs a GPU.
+![Evaluation plan. Development and calibration sets shape the rules, which are then frozen. Certification, held-out layouts, stress and real receipts are each used once.](docs/images/evaluation.png)
+
+| Set | Size | Used for | State |
+|---|---:|---|---|
+| Development | 150 | Prompts and rules. The pilot used 20 | Done |
+| Calibration | 300 | Choosing the rules | Done |
+| Certification | 400 | One test of the frozen system | Being read |
+| Held-out layouts | 250 | Two layouts absent from the sets above | Not run |
+| Stress | 140 | Difficult cases, 85% with image damage | Not run |
+| CORD receipts | 100 | Real receipts from a public dataset | Not run |
+
+- **What is counted.** Invoices with at least one wrongly accepted field, because errors on one page are related.
+- **What would prove 1%.** A one-sided 95% upper bound of 1% needs at least 299 invoices with no such error. Certification
+  has 400, and one unsafe invoice is enough to miss the target. If that happens, we report the bound we got.
+- **What keeps it honest.** The runner refuses to score if the decision code changes after the freeze. It also refuses to
+  score any of the last four sets with a second frozen configuration.
+
+### Reproduce the numbers
+
+After the installation above, all of these work from stored Patram answers and need no GPU.
 
 ```bash
-.venv/bin/python -m playwright install chromium                          # the layout tests need a browser
-PYTHONPATH=src:. .venv/bin/python -m pytest -q tests                     # all tests
-PYTHONPATH=src .venv/bin/python scripts/build_site_data.py               # recompute the pilot table from stored reads
-PYTHONPATH=src .venv/bin/python -m satyapan.playground.analyse           # rescore the Playground sample
+.venv/bin/python -m playwright install chromium                  # some tests need a browser
+PYTHONPATH=src:. .venv/bin/python -m pytest -q tests             # all tests
+PYTHONPATH=src:. .venv/bin/python presentation/metrics.py        # calibration results
+PYTHONPATH=src .venv/bin/python scripts/build_site_data.py       # pilot results
+bash scripts/run_evaluation.sh                                   # full evaluation
 ```
 
-`bash scripts/run_evaluation.sh` runs the full evaluation from stored evidence. It stops with a message until the
-calibration evidence is added.
+The last command repeats the calibration step, then stops with a message at the first set that has no stored answers yet.
+Today that is certification. To read invoices with the model yourself, see [scripts/kaggle_run.py](scripts/kaggle_run.py).
 
-To read invoices with the model you need a GPU setup with room for about 16 GB of weights, and access to them on Hugging
-Face. We use Kaggle's free 2x T4: see [scripts/kaggle_run.py](scripts/kaggle_run.py) and
-[serving/patram_server.py](serving/patram_server.py).
+## Repository layout
 
-## How it works
+```text
+satyapan/
+|-- src/satyapan/       The system: reading, evidence, decision, evaluation, invoice generator
+|-- app/                Review desk and introduction page (FastAPI, plain JavaScript)
+|-- serving/            Patram inference server
+|-- notebooks/          Kaggle notebook for your own invoice
+|-- scripts/            Evaluation, Kaggle runs and data preparation
+|-- deploy/             Builds the online review desk
+|-- data/               Answer keys and image hashes for every set, and the 20 pilot images
+|-- results/            Stored Patram answers, evidence and the frozen configuration
+|-- tests/              Automated tests
+|-- docs/               Protocol, experiment log, write-up and diagrams
+|-- presentation/       Pitch deck and speaker notes
+`-- demo/               Demo film and its sources
+```
 
-1. Patram reads the whole invoice, then each field on its own. Fields still in doubt get a third, enlarged read.
-2. Ordinary code checks what an invoice says twice: GSTIN check digit, line items, tax plus taxable value, words against figures.
-3. Any failed check, disagreement or "I don't know" sends the field to a person.
-4. Only fields the page states twice, the GSTINs and amounts, can be accepted. Invoice number, date and place of supply always go to a person.
-
-These rules were chosen on 300 calibration invoices and are tested once on 400 others, counting invoices with any wrongly
-accepted field. They replaced a risk model that could accept nothing on calibration. The [protocol](docs/EVALUATION_PROTOCOL.md)
-dates every change.
-
-| Read more | |
+| Document | What it holds |
 |---|---|
-| [Write-up](docs/WRITEUP.md) ([PDF](docs/WRITEUP.pdf)) | Problem, approach, results so far, failures |
-| [Evaluation protocol](docs/EVALUATION_PROTOCOL.md) | Splits, statistics and success criteria |
-| [Experiment log](docs/EXPERIMENTS.md) | Every run, bug and protocol change |
-| [Architecture](docs/ARCHITECTURE.md) | Modules, hard gates and security |
-| [Research](docs/RESEARCH.md), [decision](docs/DECISION.md) | Notes from the first day, kept as written apart from marked updates |
+| [Write-up](docs/WRITEUP.md) | Problem, approach and failures. Drafted on 22 December, before the rules changed |
+| [Evaluation protocol](docs/EVALUATION_PROTOCOL.md) | Sets, statistics, success criteria and dated changes |
+| [Experiment log](docs/EXPERIMENTS.md) | Every run, bug and decision |
+| [Audit](docs/AUDIT.md) | State of each module |
+| [Research](docs/RESEARCH.md) and [decision](docs/DECISION.md) | First-day notes, kept as written apart from marked updates |
 
-## Data
+## Security and privacy
 
-All invoices are synthetic. No real Aadhaar, PAN, bank or medical records are used. The repository holds every split's
-answers and image hashes, and the images of the 20 pilot invoices. To generate a small sample set:
+- **Document text is data.** Patram's answers are parsed into typed fields, and the rules never follow text from the page.
+  If Patram finds instructions printed on the page, a field needs three agreeing answers instead of two.
+- **Your invoices stay out of the repository.** Answers about your own files are kept in `~/.cache/satyapan/answers`. The page
+  image goes only to the place you choose to run Patram.
+- **The app is closed by default.** It answers only at local addresses, serves only listed images and has no upload.
+- **No secrets in the code.** Tokens come from environment variables. See [.env.example](.env.example).
+
+## Known limits
+
+- **Synthetic, English invoices only so far.** It has not been tested on real scanned invoices.
+- **GSTINs are Patram's weak field.** In the pilot they made up 21 of 30 wrong readings, usually one swapped, dropped or added
+  character.
+- **Some errors pass every check.** In a small Playground sample with one reading per field, the checks caught 13 of 20 wrong
+  values. The others included plausible invented values on a badly blurred page.
+- **A check digit can be fooled.** One invoice prints an invalid GSTIN with an I. Patram read it as a 1, which happens to make
+  it valid.
+- **Planted instructions can go unnoticed.** Patram reported 2 of the 3 in the pilot. It followed none of them.
+- **One page per file.** Multi-page invoices are not supported.
+
+## Data and licence
+
+All invoices are synthetic. No real Aadhaar, PAN, bank or medical records are used. To generate a small sample set:
 
 ```bash
 PYTHONPATH=src .venv/bin/python -m satyapan.datagen.build --split sample
@@ -115,14 +302,13 @@ PYTHONPATH=src .venv/bin/python -m satyapan.datagen.build --split sample
 
 Handwriting uses macOS fonts, so those images differ on other systems.
 
-A benchmark on real receipts is built but not yet run. It uses [CORD v2](https://huggingface.co/datasets/naver-clova-ix/cord-v2)
-by NAVER CLOVA (Park et al., 2019), [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/). Its images are not in this
-repository. Rebuild them (about 240 MB) with:
+The receipt benchmark uses [CORD v2](https://huggingface.co/datasets/naver-clova-ix/cord-v2) by NAVER CLOVA (Park et al.,
+2019), [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/). Its images are not in this repository. Rebuild them (about
+240 MB) with:
 
 ```bash
 uv run --no-project --with pyarrow python scripts/build_cord.py test
 ```
 
-## Licence
-
-[Apache-2.0](LICENSE). Third-party fonts, code and labels are listed in [NOTICE](NOTICE).
+The code is licensed under [Apache-2.0](LICENSE). Third-party fonts, code and labels are listed in [NOTICE](NOTICE). The
+diagrams are drawn by [docs/images/build.py](docs/images/build.py).
