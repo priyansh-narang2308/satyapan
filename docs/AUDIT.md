@@ -1,47 +1,95 @@
-# Source Audit (21 Dec 2026, updated 22 Dec)
+# Source audit
 
-The repository is the source of truth. **Implemented** means code exists *and* tests exercise it.
-**Unverified** means code exists, but it has not run against the open Patram weights. The weights have read a
-20-document pilot of `dev` (22 Dec, Kaggle).
+First written 21 December 2026. Updated 23 December, while Patram was reading the certification set.
 
-## Status by module
-| Path | Status | Tests | Notes |
+The repository is the source of truth. **Tested** means automated tests cover the code. **Used** means it has also run on
+answers from the pinned Patram weights. What is missing is stated in each row.
+
+## Summary
+
+| Question | Answer |
+|---|---|
+| Has the system run on the real model? | Yes: 20 pilot and 300 calibration invoices |
+| Are the decision rules final? | Yes, frozen as `b94c1cb8bd1e` before any certification invoice was read |
+| Is there a certified error rate? | **No.** Certification is being read and has not been scored |
+| Has it been tested on unseen layouts, the stress set or real receipts? | No. The sets are built, but Patram has not read them |
+| Has it been tested on real invoices? | No |
+
+## Reading
+
+| Path | State | Tests | Notes |
 |---|---|---|---|
-| `validate/gst.py` | **Implemented (v2)** | `test_validators.py` | GSTIN kinds (regular / TDS `D` / TCS `C` / non-standard). Structural validity is separate from registry verification (`registry_verified` is always `None`). Legacy codes 25 and 28 added. Rates are a plausibility signal only. Check digit is differentially tested against python-stdnum (5,000 random inputs) and two published examples. |
-| `validate/amounts.py` | **Implemented (v2)** | `test_validators.py` | All money in `Decimal`. Indian-numbering words parser with paise; exact round-trips. |
-| `datagen/invoice.py` | **Implemented (v2)** | `test_generator.py` | Decimal money with per-line tax rounding. Totals are proved consistent in tests. Every scenario's truth and expected status is tested. |
-| `datagen/templates.py` | **Implemented** | `test_generator.py` (render) | 6 layouts. "Handwriting" uses macOS script fonts. **It is not real handwriting.** Fonts are OS-dependent, so images (not HTML) are the reproducible artefact. |
-| `datagen/degrade.py` | Implemented | indirect | 7 degradations. Severity is not yet tied to a measured legibility level. |
-| `datagen/build.py` | **Implemented (v2)** | `test_generator.py` | Stratified quotas for scenario and degradation. New `certify` split. Images are hashed into manifests. All splits have been generated. |
-| `datagen/verify.py` | **Implemented** | `test_verify.py` | Recomputes ground truth from the line items, and checks hashes, quotas, duplicates and overlap between splits. Prints ids and counts only. |
-| `evaluate/stats.py` | **Implemented (new)** | `test_stats.py` | One-sided and two-sided Clopper–Pearson, risk–coverage/AURC/E-AURC, threshold *selection*, document-clustered bootstrap, document-level *certification*. |
-| `decide/evidence.py` | **Implemented (new)** | `test_decision.py` | Field-level evidence graph: observations (raw, normalised, operation, prompt id, page/region, abstention reason, best guess, logprobs, cache key) and checks. |
-| `decide/checks.py` | **Implemented (new)** | `test_decision.py` | 11 deterministic checks. Each gates one primary field; the other fields involved only get a feature. |
-| `decide/policy.py` | **Implemented (new)** | `test_decision.py` | Hard gates → logistic risk model → frozen τ. A best guess is never promoted to ACCEPT. With no calibrated model, the policy never ACCEPTs. |
-| `extract/parse.py` | Implemented | `test_parse.py` | JSON repair and abstention parser. Handles the blur tags and refusals **seen in real Playground outputs**. The open weights use the same forms in the pilot. |
-| `patram/client.py` | **Used in the pilot** | `test_client.py` | OpenAI-style client and response cache. Sends no system message, because Patram's template rejects one. |
-| `patram/prompts.py` | **v1 used in the pilot** | none | Schema read, targeted reads and page probes. |
-| `serving/patram_server.py`, `scripts/kaggle_run.py` | **Used in the pilot** | `scripts/check_reuse.py`, `results/reuse_check.json` | Transformers inference with token logprobs and image reuse, on Kaggle 2x T4. |
-| `serving/modal_app.py`, `scripts/pilot.py` | **Written, GPU part not run** | none | The same inference on Modal, with a spending guard. |
-| `pipeline.py` (R0 probes, R1 schema, R2 OCR 3.0 targeted, checks, R3 adaptive 2× crop re-read, decision) | **Used in the pilot** | `test_pipeline_plumbing.py` (stub client) | Wiring tested with a labelled test double; behaviour on the open weights seen on 20 dev documents only. |
-| `playground/registry_v2.py` | **Implemented, mostly executed** | asserts in `__main__` | 910 of 1,000 credits used. One chat and the Parse probe were not run. v1 (`registry.py`) is superseded. |
-| `evaluate/runner.py`, `scripts/run_evaluation.sh` | **Implemented, no real run** | `test_runner.py` (test double) | read → fit → evaluate, with hash checks, a provenance check and a once-only rule for test splits. |
-| `evaluate/systems.py` (B0–B3, S, 5 ablations) | **Implemented, no real run** | `test_runner.py` (test double) | All systems share one stored evidence file. |
-| `playground/analyse.py` | **Implemented** | `test_playground_analysis.py` | Scores the logged reads and replays them through the checks. |
-| Splits `calib`, `certify`, `test_heldout`, `stress` | **Generated 22 Dec. `calib` is being read; the others are untouched** | `datagen/verify.py` passes | 300, 400, 250 and 140 documents. No document image or answer of these splits has been looked at. |
-| `app/` landing page and review desk | **Implemented** | `test_app.py`, manual browser check | Shows stored evidence, records reviews, exports a result. **No upload:** reading a new document needs a live Patram server. |
-| Results / metrics | **Pilot and Playground observations only** | `test_playground_analysis.py`, `test_runner.py` | 20 dev documents on the open weights (`results/pilot_dev.json`) and 87 Playground rows. **No coverage, risk or certification result exists.** |
+| `patram/prompts.py` | Used, frozen at v1 | Indirect | Page questions, whole-invoice read, field reads |
+| `patram/client.py` | Used | `test_client.py` | Sends no system message, because Patram's template rejects one |
+| `pipeline.py` | Used | `test_pipeline_plumbing.py` | Tests use a labelled stand-in for the model |
+| `extract/parse.py` | Used | `test_parse.py` | Covers the unreadable-text tags and refusals seen in real answers |
+| `serving/patram_server.py`, `scripts/kaggle_run.py` | Used | `scripts/check_reuse.py`, `test_compare_reads.py` | Image reuse gave identical text on all 358 pilot answers and was 3.8 times faster (`results/reuse_check.json`) |
+| `serving/modal_app.py`, `scripts/pilot.py` | **Never run on a GPU** | None | Kaggle is used instead |
 
-## Corrections made to the documentation
-1. Serving: earlier docs said "vLLM on Modal". The code is a **Transformers** server. Transformers returns per-token logprobs without Docker. It was planned for Modal and runs on Kaggle. The official vLLM patch is not used. ARCHITECTURE, RESEARCH and DECISION are updated.
-2. Statistics: the v1 protocol took a guarantee from the same data used to choose τ. Fixed: τ is chosen on `calib` and certified once on an independent `certify` split, with a document-level bound. See EVALUATION_PROTOCOL v2.
-3. GST: rates are no longer called "valid". Structural validity is no longer conflated with registration, and consistency checks are explicitly *not* ITC-eligibility decisions.
-4. README "status" now lists only what is implemented and tested.
+## Evidence and decision
 
-## Known gaps and risks still open
-- For the open weights, native per-value confidence and multi-image syntax are **unverified**.
-- Synthetic handwriting is font-based. Real handwriting data with a clear licence has not been found yet.
-- Degradation severity is not calibrated to human legibility. Occlusion legibility is assumed from the overlay design and has not been verified by a human check.
-- CORD receipts: loader, receipt reading, checks and scoring are built and tested (`test_receipts.py`). **Patram has not read any receipt yet**, so there is no result.
-- DUDE was in the first plan and is dropped.
-- A GSTIN misread that lands on another valid GSTIN passes the checksum (seen on dev-0136).
+| Path | State | Tests | Notes |
+|---|---|---|---|
+| `validate/gst.py` | Used | `test_validators.py` | Check digit compared with python-stdnum on 5,000 random inputs. A valid structure is never presented as registration |
+| `validate/amounts.py` | Used | `test_validators.py` | Decimal money, and a parser for Indian amounts in words |
+| `decide/evidence.py` | Used | `test_decision.py` | Every reading is kept with its raw text, prompt, region and probabilities |
+| `decide/checks.py` | Used | `test_decision.py` | 11 invoice checks |
+| `decide/policy.py` | Used, frozen | `test_decision.py` | Fixed rules since 23 December. The first risk-model policy is kept for comparison |
+| `release.py` | In use, lock closed | `test_app.py`, `test_check.py` | Accepts nothing until certification passes |
+| `validate/receipts.py`, `patram/receipt_prompts.py` | **Tested, no receipt read** | `test_receipts.py` | For the CORD benchmark. Its prompts are not frozen yet |
+
+## Data and evaluation
+
+| Path | State | Tests | Notes |
+|---|---|---|---|
+| `datagen/invoice.py`, `templates.py`, `build.py` | Used | `test_generator.py`, `test_render_browser.py` | Six layouts, exact quotas, hashed images |
+| `datagen/degrade.py` | Used | Indirect | Seven kinds of damage. Severity has not been compared with what people can read |
+| `datagen/verify.py` | Used | `test_verify.py` | Recomputes the answers and checks hashes, quotas and overlap between sets |
+| `evaluate/runner.py` | `fit` used; `evaluate` **not yet used on a test set** | `test_runner.py` | Refuses a wrong model label, changed decision code and a second configuration |
+| `evaluate/systems.py` | Used on calibration | `test_runner.py` | Four baselines, Satyapan, five versions with a part removed or changed, and three baselines limited to the same fields |
+| `evaluate/stats.py` | Used | `test_stats.py` | Exact bounds counted per invoice |
+| `playground/` | Used | `test_playground_analysis.py` | Small early samples. They are not part of any evaluation set |
+
+| Set | Size | Read by Patram | Scored |
+|---|---:|---|---|
+| Development | 150 | 20 (the pilot) | Pilot counts only |
+| Calibration | 300 | 300 | Yes. The rules were chosen on it |
+| Certification | 400 | In progress | No |
+| Held-out layouts | 250 | None | No |
+| Stress | 140 | None | No |
+| CORD receipts | 100 | None | No |
+
+## Use
+
+| Path | State | Tests | Notes |
+|---|---|---|---|
+| `app/` | Works on stored answers | `test_app.py`, and a manual check in the browser | Records reviews and exports results. No upload |
+| `check.py` | Works on stored answers | `test_check.py` | **Reading a new invoice with the real model has not been run yet** |
+| `notebooks/check_your_invoice.ipynb` | **Not run on Kaggle yet** | None | Same model code, versions and prompts as the evaluation runs |
+| `deploy/` | Online | `test_static_site.py` | The test checks that the static version answers like the app |
+
+## Corrections made
+
+1. **Statistics.** The first protocol chose a threshold and stated its guarantee on the same data. Certification now uses a
+   separate set, once, and counts invoices rather than fields.
+2. **Decision policy.** The registered risk model accepted none of the 2,400 calibration fields. Fixed rules replaced it before
+   any certification invoice was read.
+3. **Document type.** Patram called 7 of 12 calibration documents that were not tax invoices "tax invoices". The rules now use the
+   title it transcribed.
+4. **Serving.** Early notes said vLLM on Modal. The code is a Transformers server that runs on Kaggle.
+5. **GST wording.** Rates are no longer called valid, and a consistent invoice is not described as eligible for tax credit.
+6. **Architecture notes (23 December).** They described a prompt telling Patram to ignore instructions on the page, a second
+   "injection-aware" read and a quantity times rate check. None of these exists in the code. The notes now describe what does.
+
+## Known gaps
+
+- The calibration result (1,005 values accepted, none unsafe) comes from the data the rules were chosen on. It is not evidence for
+  new invoices.
+- All invoices are synthetic and in English. The handwriting is drawn with fonts.
+- A misread that happens to form a valid GSTIN passes the check digit. `dev-0136` prints an invalid GSTIN with an I, and in the
+  Playground Patram read it as a 1, which makes it valid.
+- Patram missed 5 of the 25 planted instructions on the calibration set.
+- For an outside server set with `PATRAM_URL`, the client records the pinned revision but cannot verify what the server runs. The
+  command line says so. Our own runs check the weights' hashes.
+- Some comments at the top of `pipeline.py` still say that no calibrated result exists. The file is part of the frozen decision
+  code, so it stays unchanged until the test sets have been scored.
