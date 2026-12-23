@@ -76,7 +76,7 @@ const S = M.systems, five = n(S.satyapan.of);
 
 // ---- 3 solution ----
 {
-  const s = slide("Content dark", "The product", "Introducing Satyapan.", "Photographs of the running application, synthetic invoice calib-0027. It shows stored Patram 1.5 answers; uploading a new invoice is planned, not built.");
+  const s = slide("Content dark", "The product", "Introducing Satyapan.", "Photographs of the running application, synthetic invoice calib-0027. It shows stored Patram 1.5 answers and has no upload.");
   T(s, "A review desk that shows what Patram read, what the invoice itself says, and why a field needs a person.", X, 1.42, 11.8, 0.35, { fontSize: 16, color: MIST });
   s.addImage({ path: A("screenshots/review_desk_blurred_invoice.png"), x: X, y: 2.0, w: 6.75, h: 3.797, altText: "Satyapan review desk with a blurred invoice and its extracted fields" });
   s.addImage({ path: A("screenshots/evidence_total_amount.png"), x: 7.55, y: 2.0, w: 5.18, h: 3.604, altText: "Close-up: three readings of the total and two failed checks" });
@@ -153,7 +153,7 @@ const S = M.systems, five = n(S.satyapan.of);
   const R = (a, c, b, d, e, st) => [L(a, { bold: true }), L(n(c), { align: "center", bold: true }), L(b), L(d), L(e, st)];
   s.addTable([[H("Set"), H("Pages", { align: "center" }), H("What is in it"), H("Used to"), H("Status")],
     R("Development", sp.dev.n, "4 layouts", "Write the prompts", "20 used in pilot", done), R("Calibration", sp.calib.n, "Same 4 layouts", "Choose the rules", "Scored", done),
-    R("Certification", sp.certify.n, "Same layouts, new invoices", "Prove the rules, once", "Being read", wait), R("Held-out", sp.test_heldout.n, "2 layouts never seen", "Test new designs", "Not run", wait),
+    R("Certification", sp.certify.n, "Same layouts, new invoices", "Test the rules, once", "Being read", wait), R("Held-out", sp.test_heldout.n, "2 layouts never seen", "Test new designs", "Not run", wait),
     R("Stress", sp.stress.n, "Hard cases only", "Find where it breaks", "Not run", wait), R("CORD receipts", 100, "Real, public (CC-BY-4.0)", "Test real photographs", "Not run", wait)],
   { x: X, y: 1.55, w: 8.25, colW: [1.55, 0.75, 2.4, 2.05, 1.5], rowH: [0.34, 0.44, 0.44, 0.44, 0.44, 0.44, 0.44], margin: [0.03, 0.02, 0.03, 0.04], valign: "middle", objectName: "Test sets" });
   T(s, "The pass mark, fixed beforehand", 9.3, 1.6, 3.43, 0.28, { bold: true, color: DEEP });
@@ -167,7 +167,7 @@ const S = M.systems, five = n(S.satyapan.of);
 
 // ---- 8 results ----
 {
-  const s = slide("Content dark", "The evidence", "Show the evidence. Measure the trade-offs.", `Test set: 300 synthetic calibration invoices, ${five} values in five fields (two GSTINs, three amounts). Computed by presentation/metrics.py from results/evidence/calib.jsonl.`);
+  const s = slide("Content dark", "The evidence", "Show the evidence. Measure the trade-offs.", `Data: 300 synthetic calibration invoices, ${five} values in five fields (two GSTINs, three amounts). Computed by presentation/metrics.py from results/evidence/calib.jsonl.`);
   const axis = () => ({ catAxisLabelColor: IVORY, catAxisLabelFontSize: 12, catAxisLabelFontFace: "+mn-lt", dataLabelColor: IVORY, dataLabelFontSize: 14, dataLabelFontBold: true, dataLabelFontFace: "+mn-lt", showLegend: false });
   T(s, "Unsafe values accepted", X, 1.55, 6, 0.3, { fontSize: 16, bold: true, color: IVORY }); T(s, `In brackets: values accepted, of ${five}`, X, 1.87, 6, 0.25, { fontSize: 12, color: MIST });
   const rows = [["One Patram reading", S.one_read], ["Two readings agree", S.two_reads], ["Without invoice checks", S.no_checks], ["Satyapan", S.satyapan]];
@@ -192,8 +192,8 @@ const S = M.systems, five = n(S.satyapan.of);
   T(s, "Not on the page, so no value and no guess.", X, 5.67, 4.7, 0.3, { bold: true, color: INK });
   T(s, "A person decides. Every correction is saved.", X, 6.0, 4.7, 0.3, { color: SLATE });
   const col = (x, w, h, c, ic, items) => { icon(s, ic, x, 2.27, 0.3); T(s, h, x + 0.42, 2.25, w - 0.42, 0.34, { fontSize: 18, bold: true, color: c, valign: "middle" }); T(s, list(items, { paraSpaceAfter: 9 }), x, 2.82, w, 3.9, { color: INK }); };
-  col(5.75, 3.25, "Working today", DEEP, "accept_deep", ["Patram reads GST invoice images and scans in English", "Eight fields, line items, eleven checks", "Reasons and all readings shown for each field", "Confirm, correct and download the result", "One command to re-run each evaluation"]);
-  col(9.45, 3.28, "Not done yet", "8A4B00", "later_brown", ["Upload and live reading: the app shows stored answers", "Certified error rate and unseen layouts", "Tests on real invoices", "PDFs, several pages, other languages", "Registry lookup, fraud or tax-credit decisions: out of scope", "For production: hosted GPU, sign-in, audit log"]);
+  col(5.75, 3.25, "Working today", DEEP, "accept_deep", ["Patram reads GST invoice images in English", "Eight fields, line items, eleven checks", "Reasons and all readings shown for each field", "Confirm, correct and download the result", "Review desk online, with stored answers", "One command to re-run each evaluation"]);
+  col(9.45, 3.28, "Not done yet", "8A4B00", "later_brown", ["New invoices: a command is built, but not yet run live; the app has no upload", "Certified error rate and unseen layouts", "Tests on real invoices", "Invoices of several pages, other languages", "Registry lookup, fraud or tax-credit decisions: out of scope", "For production: hosted GPU, sign-in, audit log"]);
   line(s, 9.22, 2.25, 9.22, 6.75, RULE, false, 1);
 }
 
@@ -203,7 +203,7 @@ const S = M.systems, five = n(S.satyapan.of);
   s.addImage({ path: A("graphics/logo.png"), x: X, y: 0.72, w: 0.52, h: 0.52, altText: "Satyapan logo" });
   T(s, "Satyapan", X + 0.68, 0.72, 3, 0.52, { fontSize: 20, bold: true, color: IVORY, valign: "middle" });
   T(s, runs(["Know when to trust. ", { color: IVORY }], ["Know when not to guess.", { color: IVORY }]), X, 3.65, 10, 0.4, { fontSize: 20 });
-  [["Track 3", "Zero Silent Errors", null], ["Built with", "BharatGen Patram 1.5", null], ["Code, data and evaluation", "github.com/priyansh-narang2308/satyapan", "https://github.com/priyansh-narang2308/satyapan"], ["Film of the working app", "youtu.be/c8v992e_H70", "https://youtu.be/c8v992e_H70"]].forEach(([a, b, u], i) => { const x = [X, 3.0, 5.75, 10.35][i], w = [2.2, 2.6, 4.4, 2.4][i]; T(s, a, x, 5.95, w, 0.28, { fontSize: 13, color: MIST }); T(s, u ? [{ text: b, options: { hyperlink: { url: u }, color: IVORY } }] : b, x, 6.27, w, 0.32, { fontSize: 14, bold: true, color: IVORY }); });
+  [["Track 3", "Zero Silent Errors", null], ["Try it online", "Open the review desk", "https://priyansh2308-satyapan.static.hf.space"], ["Code, data and evaluation", "github.com/priyansh-narang2308/satyapan", "https://github.com/priyansh-narang2308/satyapan"], ["Film of the working app", "youtu.be/c8v992e_H70", "https://youtu.be/c8v992e_H70"]].forEach(([a, b, u], i) => { const x = [X, 3.0, 5.75, 10.35][i], w = [2.2, 2.6, 4.4, 2.4][i]; T(s, a, x, 5.95, w, 0.28, { fontSize: 13, color: MIST }); T(s, u ? [{ text: b, options: { hyperlink: { url: u }, color: IVORY } }] : b, x, 6.27, w, 0.32, { fontSize: 14, bold: true, color: IVORY }); });
 }
 
 // ---- a plain workbook behind each chart, rebuilt from the chart's own data (Keynote rejects the one pptxgenjs embeds) ----

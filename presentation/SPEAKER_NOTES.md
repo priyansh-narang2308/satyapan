@@ -56,12 +56,12 @@ Written by `generate_deck.js` from `notes.js`; the same text is in the notes pan
 **Technical detail**
 
 - Both pictures are photographs of the app at localhost:8321, invoice calib-0027, taken by presentation/capture.mjs.
-- The app shows stored Patram 1.5 answers. Uploading a new invoice is planned, not built.
+- The app shows stored Patram 1.5 answers and has no upload. The same review desk is online at priyansh2308-satyapan.static.hf.space, as static files.
 - Until certification passes, the app does not auto-accept anything: fields that pass every check are still shown for confirmation.
 
 **Likely questions**
 
-- *Can I upload my own invoice?* Not yet. The model needs a GPU with about 20 GB of memory, and we ran it in batches on Kaggle. The pipeline takes any image; the live service is the missing part.
+- *Can I upload my own invoice?* Not in the app. There is a command and a Kaggle notebook for that, using the same reading steps and rules. They are tested on stored answers and have not yet been run live on a new invoice. Patram needs one GPU with about 22 GB, or two with about 15 GB.
 
 ## 4. How it works
 
@@ -82,7 +82,7 @@ Written by `generate_deck.js` from `notes.js`; the same text is in the notes pan
 **Likely questions**
 
 - *Why not ask the model to check itself?* We tried on the development set. Patram said the sums add up on both invoices where they do not. Arithmetic belongs in code.
-- *What about PDFs?* One page image at a time today. PDFs and multi-page invoices are not supported.
+- *What about PDFs?* The command reads one chosen page of a PDF. Invoices that run over several pages are not supported.
 
 ## 5. Patram integration
 
@@ -139,6 +139,7 @@ Written by `generate_deck.js` from `notes.js`; the same text is in the notes pan
 **Technical detail**
 
 - Protocol: docs/EVALUATION_PROTOCOL.md, written on 21 December before any Patram output existed. Later changes are dated in docs/EXPERIMENTS.md.
+- What changed: the first design used a statistical risk model with a threshold. On calibration it could accept nothing, so fixed rules replaced it and were frozen before Patram read any certification invoice.
 - Zero failures in 299 independent invoices gives a one-sided 95% Clopper-Pearson upper bound of 1%.
 - Every image has a SHA-256 hash in data/manifests. The five sets use different random seeds.
 - Baselines run on the same stored Patram answers, so the comparison is fair.
@@ -146,6 +147,7 @@ Written by `generate_deck.js` from `notes.js`; the same text is in the notes pan
 **Likely questions**
 
 - *Why synthetic data?* Real invoices carry personal and business data, and we would not know the right answer for each hard case. The public receipts test real photographs.
+- *Did you change the rules after seeing results?* Yes, once, after calibration and before certification. The protocol records it. That is why certification uses 400 other invoices and is scored once.
 - *What if certification fails?* We report the bound we actually get and do not claim 1%.
 
 ## 8. Results
@@ -182,8 +184,8 @@ Written by `generate_deck.js` from `notes.js`; the same text is in the notes pan
 
 **Technical detail**
 
-- The review screen, evidence view, corrections and JSON export work today on stored reads.
-- Tests: 252 automated tests pass.
+- The review screen, evidence view, corrections and JSON export work today on stored reads, on a computer and online.
+- Tests: 275 automated tests pass.
 - Production would need a hosted GPU, access control, an audit log, tests on real invoices with permission, and links to accounting software.
 
 **Likely questions**
@@ -197,7 +199,7 @@ Written by `generate_deck.js` from `notes.js`; the same text is in the notes pan
 
 **The one message.** Patram reads the page. Satyapan verifies the evidence.
 
-**Say.** Patram reads the page. Satyapan verifies the evidence. The code, the data, the prompts and the evaluation are in the repository, and there is a film of the application running. Thank you.
+**Say.** Patram reads the page. Satyapan verifies the evidence. The code, the data, the prompts and the evaluation are in the repository. The review desk is online, and there is a film of the application running. Thank you.
 
 **Transition.** Questions.
 
@@ -205,7 +207,7 @@ Written by `generate_deck.js` from `notes.js`; the same text is in the notes pan
 
 - Repository: github.com/priyansh-narang2308/satyapan
 - Film: youtu.be/c8v992e_H70
-- There is no hosted live demo. The application runs locally from the repository.
+- Review desk: priyansh2308-satyapan.static.hf.space. It shows stored answers for 320 synthetic invoices and does not run the model.
 
 **Likely questions**
 
