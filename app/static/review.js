@@ -80,7 +80,7 @@ function details(f) {
   const list = el("ul", { className: "checks" }), rank = (c) => (c.passed === false ? 0 : c.passed ? 1 : 2);
   for (const c of f.checks.filter((c) => !c.name.endsWith("(supporting)")).sort((a, b) => rank(a) - rank(b))) {
     const [cls, say] = [["bad", "Failed: "], ["good", ""], ["skip", "Could not check: "]][rank(c)];
-    list.append(el("li", { className: cls }, icon(cls === "good" ? "ok" : cls), el("span", { textContent: say + checkName(c.name) })));
+    list.append(el("li", { className: cls }, icon(cls === "good" ? "ok" : cls), el("span", { textContent: say + checkName(c.name) + (c.name === "words_equal_figures" && S.doc.quality.words_amount ? `. The words say ${show("total_amount", S.doc.quality.words_amount)}` : "") })));
   }
   if (list.children.length) box.append(list);
   const act = el("div", { className: "do" });
@@ -139,6 +139,9 @@ function draw() {
     ...group("done", "ok", "Done", "", done));
   const q = d.quality, facts = { Title: d.doc_type.title ?? "None", Readable: q.patram_readable === true ? "Yes" : q.patram_readable === false ? "No" : "No answer", "Problems reported": q.patram_problems?.join(", ") || "None", "Tilt measured": `${Math.abs(q.skew_deg).toFixed(1)}°` };
   $("page-facts").replaceChildren(...Object.entries(facts).flatMap(([k, v]) => [el("dt", { textContent: k }), el("dd", { textContent: v })]));
+  const items = d.line_items || [], cells = (tag, xs) => el("tr", {}, ...xs.map((x) => el(tag, { textContent: x ?? "None" }))), num = (v) => typeof v === "number" ? v.toLocaleString("en-IN", { minimumFractionDigits: 2 }) : v;
+  $("items").hidden = !items.length;
+  $("item-rows").replaceChildren(...items.map((r) => cells("td", [r.description, r.hsn, r.qty, num(r.rate), num(r.amount)])));
   $("export-note").textContent = left ? `${left} open ${left > 1 ? "fields" : "field"} will download without a value.` : "Every field is settled.";
 }
 

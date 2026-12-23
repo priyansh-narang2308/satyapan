@@ -99,3 +99,13 @@ def test_both_pages_are_served_and_load_only_local_files(env):
 def test_landing_page_numbers_come_from_the_stored_pilot():
     from scripts import build_site_data
     assert json.loads(build_site_data.OUT.read_text()) == json.loads(json.dumps(build_site_data.data()))
+
+
+def test_a_changed_evidence_file_is_read_again(env):
+    """The app keeps a loaded set in memory, so it must notice when the evidence on disk changes."""
+    r, client = env
+    split = client.get("/api/status").json()["splits"][0]
+    before = client.get(f"/api/sets/{split}/documents").json()
+    p = r.evidence_path(split)
+    p.write_text("".join(p.read_text().splitlines(keepends=True)[:-1]))
+    assert len(client.get(f"/api/sets/{split}/documents").json()) == len(before) - 1

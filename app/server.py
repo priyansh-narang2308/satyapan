@@ -74,17 +74,29 @@ def create_app(runner: Runner | None = None) -> FastAPI:
         d = runner.results / "evidence"
         return sorted(p.stem for p in d.glob("*.jsonl")) if d.exists() else []
 
+    cache: dict[str, tuple] = {}
+
+    def stamp(split: str) -> tuple:
+        """Changes whenever a file that the answer depends on changes."""
+        files = (runner.evidence_path(split), runner.root / "data" / "manifests" / f"{split}.jsonl",
+                 runner.results / "frozen.json", runner.results / "certify" / "metrics.json")
+        return tuple((f.stat().st_mtime_ns, f.stat().st_size) if f.exists() else None for f in files)
+
     def load(split: str) -> tuple[dict[str, DocumentEvidence], dict]:
         if split not in splits():
             raise HTTPException(404, "There is no evidence for this set.")
         if hidden(split):
             raise HTTPException(403, "This test set stays hidden until it has been evaluated.")
+        now = stamp(split)
+        if split in cache and cache[split][0] == now:
+            return cache[split][1]
         try:
             docs, recs, _ = runner.load(split)
         except SystemExit as e:  # the runner refuses evidence it cannot trust; show its reason
             raise HTTPException(409, str(e)) from None
         released = certified(runner)
-        return {d.doc_id: decided(d, released) for d in docs}, recs
+        cache[split] = now, ({d.doc_id: decided(d, released) for d in docs}, recs)
+        return cache[split][1]
 
     def one(split: str, doc_id: str) -> tuple[DocumentEvidence, dict]:
         docs, recs = load(split)
