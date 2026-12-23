@@ -42,13 +42,48 @@ by_field = {f: Counter(d.fields[f].status for d in decided) for f in SCORED_FIEL
 manifest = lambda s: [json.loads(l) for l in open(r.root / "data/manifests" / f"{s}.jsonl")]
 splits = {s: {"n": len(m), "templates": sorted({x["template"] for x in m}), "scenarios": Counter(x["scenario"] for x in m),
               "damage": Counter(x["degradation"]["kind"] for x in m)}
-          for s in ("dev", "calib", "certify", "test_heldout", "stress") for m in [manifest(s)]}
+          for s in ("dev", "calib", "certify", "certify2", "test_heldout", "stress") for m in [manifest(s)]}
+
+
+def first_certification():
+    """The one scoring of `certify`, under the rules frozen at the time (version 2). Read from its stored report and not
+    recomputed, because the rules have changed since."""
+    rep = json.loads((r.results / "certify/metrics.json").read_text())
+    truth = {x["doc_id"]: x for x in manifest("certify")}
+    rows = [x for x in map(json.loads, open(r.results / "certify/per_field.jsonl")) if x["field"] in FIVE]
+    system = lambda name: [x for x in rows if x["system"] == name]
+    why = lambda x: "misread" if x["expected"] == "ACCEPT" else truth[x["doc_id"]]["scenario"]
+
+    def count(xs):
+        a = [x for x in xs if x["accepted"]]
+        w = [x for x in a if x["wrong_if_accepted"]]
+        return {"accepted": len(a), "of": len(xs), "unsafe": len(w), "invoices_with_unsafe": len({x["doc_id"] for x in w})}
+
+    ours = system("S")
+    conf = sorted((x for x in system("B2") if x["eligible"] and x["score"] is not None), key=lambda x: x["score"])
+    curve, bad = [], 0
+    for i, x in enumerate(conf, 1):
+        bad += x["wrong_if_accepted"]
+        if i % 25 == 0 or i == len(conf):
+            curve.append([i, bad])
+    damaged = lambda k: count([x for x in ours if truth[x["doc_id"]]["degradation"]["kind"] == k])
+    names = {"one_read": "B1", "two_reads": "B3", "no_checks": "S_no_checks", "satyapan": "S"}
+    return {"documents": rep["n_docs"], "frozen_sha256": rep["frozen_sha256"], "passed": rep["systems"]["S"]["certified"],
+            "upper95": rep["systems"]["S"]["unsafe_doc_rate_cp_upper95"],
+            "systems": {k: count(system(v)) for k, v in names.items()},
+            "unsafe_kinds_no_checks": Counter(why(x) for x in system("S_no_checks") if x["accepted"] and x["wrong_if_accepted"]),
+            "correct_values_held_for_review": sum(not x["accepted"] and not x["wrong_if_accepted"] for x in ours),
+            "confidence_curve": curve, "unsafe_among_most_confident": sum(x["wrong_if_accepted"] for x in conf[:count(ours)["accepted"]]),
+            "undamaged": damaged("none"), "motion_blur": damaged("motion_blur")}
+
+
 out = {"split": "calib", "documents": len(docs), "fields": len(docs) * len(SCORED_FIELDS), "status": status, "by_field": by_field,
        "systems": {"raw": tally(baseline_rows(docs, recs, b0)), "one_read": tally(one), "two_reads": tally(two),
                    "no_checks": tally(satyapan_rows(docs, recs, VARIANTS["S_no_checks"])), "satyapan": tally(S)},
        "unsafe_kinds_one_read": Counter(kind(x) for x in one if x.eligible and x.field in FIVE and x.wrong),
        "unsafe_kinds_two_reads": Counter(kind(x) for x in two if x.eligible and x.field in FIVE and x.wrong),
        "confidence_curve": curve, "splits": splits, "certified": certified(r.results),
+       "first_certification": first_certification(),
        "correct_values_held_for_review": sum(1 for x in S if x.field in FIVE and not x.eligible and not x.wrong)}
 (HERE / "metrics.json").write_text(json.dumps(out, indent=1) + "\n")
 print(json.dumps(out))

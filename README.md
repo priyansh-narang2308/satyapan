@@ -66,18 +66,20 @@ correctly every time. The invoice contradicts itself, so only a person can settl
 
 ## Status
 
-As of 23 December 2026:
+As of 24 December 2026:
 
 | Part | State |
 |---|---|
 | Reading, checks, decision rules, review desk, command line | Built and tested |
 | Pilot (20 invoices) and calibration (300 invoices) | Done |
-| Decision rules | Frozen, configuration `b94c1cb8bd1e` |
-| Certification (400 invoices) | **Being read by Patram. Not scored yet** |
+| First certification (400 unseen invoices) | **Not passed.** 2 invoices had a wrong accepted value. The limit was 0 |
+| Decision rules | Made stricter after that, and frozen again as `4cc14dc27033` |
+| Second certification (400 new invoices) | **Being read by Patram. Not scored yet** |
 | Held-out layouts, stress set, real receipts | Built, not yet run |
 
-**There is no certified error rate yet.** Until there is, the review desk and the command line accept nothing
-automatically: a field that passes every rule is still shown to a person.
+**The 1% target has not been met yet.** The first attempt supports a weaker statement: with 95% confidence, at most 1.57% of
+invoices like these contain a wrongly accepted value. Until the current rules pass, the
+review desk and the command line accept nothing automatically: a field that passes every rule is still shown to a person.
 
 ## How it works
 
@@ -112,6 +114,10 @@ no model calls.
 Invoice number, date and place of supply always go to a person, because nothing on the page can confirm them. A valid
 GSTIN means the number is well formed. It is not looked up in the government registry.
 
+The first certification added three rules. The three amounts are accepted only together, so one doubtful amount holds all
+three. Total tax must equal its parts to the paisa. And an amount needs at least one check that passed, not only an absence
+of failures.
+
 ## Architecture
 
 ![Architecture in four layers. Reading by Patram, evidence and cross-checks in ordinary code, a decision by fixed rules, and three ways to use the result.](docs/images/architecture.png)
@@ -138,25 +144,39 @@ More detail is in the [architecture notes](docs/ARCHITECTURE.md).
 
 ## Results so far
 
-![Bar chart of the calibration set. One Patram answer accepts 1,422 values, 241 unsafe. Two agreeing answers accept 1,252, 158 unsafe. Satyapan without checks accepts 1,096, 43 unsafe. Satyapan accepts 1,005, none unsafe.](docs/images/results.png)
+![Bar chart of the first certification. One Patram answer accepts 1,906 values, 330 unsafe. Two agreeing answers accept 1,662, 204 unsafe. Satyapan without checks accepts 1,484, 69 unsafe. Satyapan accepts 1,347, 2 unsafe.](docs/images/results.png)
 
-**These rules were chosen on this same set, so this is not evidence of how they do on new invoices.** Only certification can
-show that. A value is unsafe if it is wrong, or if the invoice needed a person, for example because its own figures
-contradict each other.
+### First certification: 400 unseen invoices, not passed
 
-| System | Values accepted, of 1,500 | Unsafe | Invoices affected, of 300 |
+The rules were frozen before Patram read any of these invoices, and the set was scored once. A value is unsafe if it is wrong,
+or if the invoice needed a person, for example because its own figures contradict each other.
+
+| System | Values accepted, of 2,000 | Unsafe | Invoices affected, of 400 |
 |---|---:|---:|---:|
-| One Patram answer, respecting "I don't know" | 1,422 | 241 | 142 |
-| Two answers agree | 1,252 | 158 | 101 |
-| Satyapan without the cross-checks | 1,096 | 43 | 40 |
-| **Satyapan** | **1,005** | **0** | **0** |
+| One Patram answer, respecting "I don't know" | 1,906 | 330 | 185 |
+| Two answers agree | 1,662 | 204 | 133 |
+| Satyapan without the cross-checks | 1,484 | 69 | 66 |
+| **Satyapan** | **1,347** | **2** | **2** |
 
-The comparison covers the five fields Satyapan may accept. Counting all eight fields, its rules accept 1,005 of 2,400,
-send 1,301 to a person and leave 94 without a value. The cost of caution: 219 correct values among the 1,500 were not
-accepted.
+The comparison covers the five fields Satyapan may accept. The cost of caution: 283 correct values among the 2,000 were not
+accepted. Two affected invoices in 400 give a 95% upper bound of 1.57%, so **we do not claim 1%**.
+
+The two mistakes:
+
+| Invoice | What happened |
+|---|---|
+| `certify-0158`, tilted page | All three answers gave the grand total as the taxable value, and the tax was read as 0. The sum still added up. The tax was held for a person, but the taxable value was accepted |
+| `certify-0272`, motion blur | The tax was read as 11.25 instead of 11.26. The check against CGST and SGST allowed 2 paise |
+
+### Second attempt: running
+
+The stricter rules accept 910 values on the calibration set and 1,229 on the first certification set, none unsafe. **They were
+chosen on those invoices, so this proves nothing about new ones.** Patram is reading 400 invoices it has never seen, which
+will be scored once. One unsafe invoice is enough to fail. Because this is a second try, the result will also be reported at
+97.5% confidence.
 
 The first design used a statistical risk model. On calibration it could accept nothing, so it was replaced by these rules
-before any certification invoice was read. The [protocol](docs/EVALUATION_PROTOCOL.md) records the change.
+before any certification invoice was read. The [protocol](docs/EVALUATION_PROTOCOL.md) records every change.
 
 ## Quick start
 
@@ -213,22 +233,23 @@ evaluation runs, which have.
 
 ## Evaluation
 
-![Evaluation plan. Development and calibration sets shape the rules, which are then frozen. Certification, held-out layouts, stress and real receipts are each used once.](docs/images/evaluation.png)
+![Evaluation plan. Development and calibration sets shape the rules, which are then frozen. Each certification set, the held-out layouts, the stress set and the real receipts are scored once.](docs/images/evaluation.png)
 
 | Set | Size | Used for | State |
 |---|---:|---|---|
 | Development | 150 | Prompts and rules. The pilot used 20 | Done |
 | Calibration | 300 | Choosing the rules | Done |
-| Certification | 400 | One test of the frozen system | Being read |
+| Certification, first attempt | 400 | One test of the first frozen rules | Done, not passed |
+| Certification, second attempt | 400 | One test of the stricter rules | Being read |
 | Held-out layouts | 250 | Two layouts absent from the sets above | Not run |
 | Stress | 140 | Difficult cases, 85% with image damage | Not run |
 | CORD receipts | 100 | Real receipts from a public dataset | Not run |
 
 - **What is counted.** Invoices with at least one wrongly accepted field, because errors on one page are related.
-- **What would prove 1%.** A one-sided 95% upper bound of 1% needs at least 299 invoices with no such error. Certification
-  has 400, and one unsafe invoice is enough to miss the target. If that happens, we report the bound we got.
+- **What would prove 1%.** A one-sided 95% upper bound of 1% needs at least 299 invoices with no such error. Each
+  certification set has 400, and one unsafe invoice is enough to miss the target. We then report the bound we got.
 - **What keeps it honest.** The runner refuses to score if the decision code changes after the freeze. It also refuses to
-  score any of the last four sets with a second frozen configuration.
+  score a certification, held-out, stress or receipt set with a second frozen configuration.
 
 ### Reproduce the numbers
 
@@ -237,13 +258,14 @@ After the installation above, all of these work from stored Patram answers and n
 ```bash
 .venv/bin/python -m playwright install chromium                  # some tests need a browser
 PYTHONPATH=src:. .venv/bin/python -m pytest -q tests             # all tests
-PYTHONPATH=src:. .venv/bin/python presentation/metrics.py        # calibration results
+PYTHONPATH=src:. .venv/bin/python presentation/metrics.py        # calibration and first certification
 PYTHONPATH=src .venv/bin/python scripts/build_site_data.py       # pilot results
 bash scripts/run_evaluation.sh                                   # full evaluation
 ```
 
 The last command repeats the calibration step, then stops with a message at the first set that has no stored answers yet.
-Today that is certification. To read invoices with the model yourself, see [scripts/kaggle_run.py](scripts/kaggle_run.py).
+Today that is the second certification. To repeat the scoring of the first one, check out commit `ae295c6`, which holds the
+rules it was judged with, and run `PYTHONPATH=src .venv/bin/python -m satyapan.evaluate.runner evaluate --split certify`. To read invoices with the model yourself, see [scripts/kaggle_run.py](scripts/kaggle_run.py).
 
 ## Repository layout
 
@@ -265,7 +287,7 @@ satyapan/
 
 | Document | What it holds |
 |---|---|
-| [Write-up](docs/WRITEUP.md) | Two-page summary: problem, approach, calibration results and failures |
+| [Write-up](docs/WRITEUP.md) | Two-page summary: problem, approach, results and failures |
 | [Evaluation protocol](docs/EVALUATION_PROTOCOL.md) | Sets, statistics, success criteria and dated changes |
 | [Experiment log](docs/EXPERIMENTS.md) | Every run, bug and decision |
 | [Audit](docs/AUDIT.md) | State of each module |
@@ -287,9 +309,12 @@ satyapan/
   character.
 - **Some errors pass every check.** In a small Playground sample with one reading per field, the checks caught 13 of 20 wrong
   values. The others included plausible invented values on a badly blurred page.
+- **A misread can still add up.** That is how both mistakes in the first certification got through. The stricter rules target
+  them, and the second attempt will show whether that is enough.
 - **A check digit can be fooled.** One invoice prints an invalid GSTIN with an I. Patram read it as a 1, which happens to make
   it valid.
-- **Planted instructions can go unnoticed.** Patram reported 2 of the 3 in the pilot. It followed none of them.
+- **Planted instructions can go unnoticed.** Patram reported 30 of the 33 in the first certification. Satyapan accepted no value
+  that a planted instruction asked for.
 - **One page per file.** Multi-page invoices are not supported.
 
 ## Data and licence

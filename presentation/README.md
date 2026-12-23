@@ -23,16 +23,16 @@ presentation/export_pdf.sh   # macOS with Keynote
 
 New photographs also need the app running (`uvicorn app.server:app --port 8321`) and `playwright-core`.
 
-## When certification finishes
+## When the second certification is scored
 
-Slides 7 and 8 state that certification is being read and has not been scored, as of 23 December 2026. Update those two slides, notes 7 and 8, and the "Not done yet" list on slide 9. Do not replace the calibration charts without saying which set each number comes from.
+Slides 7 and 8 show the first attempt, which did not pass, and say that the second is being read, as of 24 December 2026. Update those two slides, notes 3, 7 and 8, and the "Not done yet" list on slide 9. Keep the first attempt visible, and say which set each number comes from.
 
 ## Audit against the judging rubric
 
 | Criterion | Points | Where the deck answers it | What is still missing |
 |---|---|---|---|
-| Evaluation quality | 25 | Slide 7: separate sets, pass mark fixed beforehand, fair baselines, public receipts. Slide 8: what the result is not | Certification, held-out, stress and receipt results |
-| Results | 25 | Slide 8: four systems on the same answers, the confidence comparison, the cost in extra review | An independent result. Everything shown is calibration data |
+| Evaluation quality | 25 | Slide 7: separate sets, pass mark fixed beforehand, fair baselines, public receipts. Slide 8: what the result is not | A passed certification, and held-out, stress and receipt results |
+| Results | 25 | Slide 8: four systems on the same answers, the confidence comparison, the cost in extra review | The 1% target. The independent result shown (first certification) missed it |
 | Use of Patram 1.5 | 20 | Slides 4 and 5: five uses with real prompts and answers, and the abilities not used | Nothing planned |
 | Problem and impact | 15 | Slides 2 and 9 | Evidence from real users or real invoices |
 | Demo and documentation | 15 | Slides 3 and 9, film link on slide 10 | Upload in the app. The review desk is now online (link in the main README) |

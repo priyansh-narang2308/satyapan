@@ -135,12 +135,13 @@ def workflow():
 
 
 def decision():
-    c = Canvas(1000, "How a field is decided", "Five questions in order. A field must pass all of them to be accepted.")
+    c = Canvas(1126, "How a field is decided", "Six questions in order. A field must pass all of them to be accepted.")
     qs = [("Did any answer give a value?", "Best guesses count here, but are never accepted", "ABSTAIN", "No reliable value", "abstain"),
           ("Is the page titled Tax Invoice or Invoice?", "Judged on the printed title", "REVIEW", "Quotation, challan or other document", "review"),
           ("Can the page itself confirm this field?", "GSTINs have a check digit, and amounts appear in sums", "REVIEW", "Invoice number, date, place of supply", "review"),
           ("Do two or more answers agree, with none in doubt?", "Three are needed if the page contains instructions", "REVIEW", "Answers differ, or one was unsure", "review"),
-          ("Did every check that could run pass?", "Includes checks shared with another field", "REVIEW", "The page or the reading is wrong", "review")]
+          ("Did every check that could run pass?", "Includes checks shared with another field", "REVIEW", "The page or the reading is wrong", "review"),
+          ("For amounts: are the other two free of doubt?", "Taxable value, tax and total are accepted only together", "REVIEW", "One doubtful amount holds all three", "review")]
     for i, (q, sub, out, why, tone) in enumerate(qs):
         y = 126 + i * 126
         c.box(48, y, 620, 92, f"{i + 1}. {q}", sub)
@@ -149,9 +150,9 @@ def decision():
         c.text(668, y + 18, 112, "No", "", "text-align:center;font-weight:700")
         c.arrow((358, y + 92), (358, y + 124))
         c.text(374, y + 96, 60, "Yes", "", "font-weight:700")
-    c.box(48, 756, 620, 80, "ACCEPT", "All five answers were yes", "accept")
-    c.arrow((358, 836), (358, 874))
-    c.box(48, 876, 1104, 88, "Certification lock", "Until the frozen rules pass on 400 unseen invoices, the app and the command show ACCEPT fields as REVIEW.", "dark")
+    c.box(48, 882, 620, 80, "ACCEPT", "Every question that applies was answered yes", "accept")
+    c.arrow((358, 962), (358, 1000))
+    c.box(48, 1002, 1104, 88, "Certification lock", "Until the frozen rules pass on 400 unseen invoices, the app and the command show ACCEPT fields as REVIEW.", "dark")
     return c
 
 
@@ -163,8 +164,8 @@ def evaluation():
     c.arrow((348, 225), (448, 225))
     c.arrow((750, 225), (850, 225))
     c.arrow((1002, 300), (1002, 344))
-    c.band(346, 298, "Each set is used once with the frozen system")
-    for i, (t, n, b, tone) in enumerate([("Certification", "400 invoices", "New invoices in the same four layouts. Decides whether the 1% limit is met.", "card"),
+    c.band(346, 298, "Each set is scored once, with one frozen system")
+    for i, (t, n, b, tone) in enumerate([("Certification", "400 invoices per attempt", "First attempt: missed the 1% limit. Second: stricter rules, 400 new invoices.", "card"),
                                          ("Held-out layouts", "250 invoices", "Two layouts not used in any earlier set.", "card"),
                                          ("Stress", "140 invoices", "Difficult cases only, and 85% have image damage.", "card"),
                                          ("CORD receipts", "100 real receipts", "Public data, a different kind of document.", "card")]):
@@ -178,9 +179,10 @@ def evaluation():
 
 def results():
     m = json.loads((ROOT / "presentation/metrics.json").read_text())
-    assert m["split"] == "calib" and m["documents"] == 300
-    c = Canvas(560, "Unsafe values fall to zero, and fewer values are accepted",
-               "300 calibration invoices, 1,500 values: both GSTINs and three amounts on each. The rules were chosen on this set.")
+    m = m["first_certification"]
+    assert m["documents"] == 400 and not m["passed"]
+    c = Canvas(560, "On 400 unseen invoices, unsafe values fall from 330 to 2",
+               "First certification: 2,000 values, both GSTINs and three amounts on each invoice. The rules were frozen beforehand.")
     x0, full = 330, 640
     c.nodes += [f'<div style="left:330px;top:128px;width:16px;height:16px;border-radius:3px;background:#2A8F5F"></div>',
                 f'<div style="left:560px;top:128px;width:16px;height:16px;border-radius:3px;background:#B3261A"></div>']
@@ -190,8 +192,8 @@ def results():
     for i, (k, name, sub) in enumerate([("one_read", "One Patram answer", "Its own doubts respected"), ("two_reads", "Two answers agree", "Whole invoice and field alone"),
                                         ("no_checks", "Satyapan, no checks", "Rules without cross-checks"), ("satyapan", "Satyapan", "Rules and cross-checks")]):
         s, y = m["systems"][k], 176 + i * 84
-        assert s["of"] == 1500
-        ok, bad = (s["accepted"] - s["unsafe"]) / 1500 * full, s["unsafe"] / 1500 * full
+        assert s["of"] == 2000
+        ok, bad = (s["accepted"] - s["unsafe"]) / 2000 * full, max(s["unsafe"] / 2000 * full, 5)
         c.text(48, y - 4, 270, name, "", "font-weight:700;font-size:19px")
         c.text(48, y + 22, 270, sub, "s", "font-size:16px")
         c.nodes.append(f'<div style="left:{x0}px;top:{y}px;width:{full}px;height:40px;background:#E6E1D2;border-radius:4px"></div>')
@@ -199,7 +201,7 @@ def results():
         if bad:
             c.nodes.append(f'<div style="left:{x0 + ok + 2:.1f}px;top:{y}px;width:{bad - 2:.1f}px;height:40px;background:#B3261A;border-radius:0 4px 4px 0"></div>')
         c.text(990, y + 7, 162, f'{s["accepted"]:,} / {s["unsafe"]}', "", "text-align:right;font-weight:700;font-size:20px")
-    c.text(48, 510, 1104, "Unsafe: the value is wrong, or the invoice needed a person. Full bar width is 1,500 values. This is not the certification result.", "s", "font-size:16px")
+    c.text(48, 510, 1104, "Unsafe: the value is wrong, or the invoice needed a person. Full bar width: 2,000 values. The target was no unsafe value, so this did not pass.", "s", "font-size:16px")
     return c
 
 

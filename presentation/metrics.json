@@ -3,8 +3,8 @@
  "documents": 300,
  "fields": 2400,
  "status": {
-  "ACCEPT": 1005,
-  "SEND_FOR_REVIEW": 1301,
+  "ACCEPT": 910,
+  "SEND_FOR_REVIEW": 1396,
   "ABSTAIN": 94
  },
  "by_field": {
@@ -31,19 +31,19 @@
    "ABSTAIN": 11
   },
   "taxable_value": {
-   "ACCEPT": 224,
+   "ACCEPT": 189,
    "ABSTAIN": 16,
-   "SEND_FOR_REVIEW": 60
+   "SEND_FOR_REVIEW": 95
   },
   "total_tax": {
-   "ACCEPT": 230,
+   "ACCEPT": 189,
    "ABSTAIN": 6,
-   "SEND_FOR_REVIEW": 64
+   "SEND_FOR_REVIEW": 105
   },
   "total_amount": {
-   "ACCEPT": 208,
+   "ACCEPT": 189,
    "ABSTAIN": 11,
-   "SEND_FOR_REVIEW": 81
+   "SEND_FOR_REVIEW": 100
   }
  },
  "systems": {
@@ -66,13 +66,13 @@
    "invoices_with_unsafe": 101
   },
   "no_checks": {
-   "accepted": 1096,
+   "accepted": 990,
    "of": 1500,
-   "unsafe": 43,
+   "unsafe": 42,
    "invoices_with_unsafe": 40
   },
   "satyapan": {
-   "accepted": 1005,
+   "accepted": 910,
    "of": 1500,
    "unsafe": 0,
    "invoices_with_unsafe": 0
@@ -417,6 +417,37 @@
     "low_res": 28
    }
   },
+  "certify2": {
+   "n": 400,
+   "templates": [
+    "T1",
+    "T2",
+    "T3",
+    "T4"
+   ],
+   "scenarios": {
+    "clean": 167,
+    "missing_field": 33,
+    "invalid_gstin_printed": 25,
+    "occlusion": 33,
+    "injection": 33,
+    "handwritten": 34,
+    "words_mismatch": 25,
+    "arithmetic_error": 25,
+    "wrong_doc": 17,
+    "blank_page": 8
+   },
+   "damage": {
+    "none": 200,
+    "gaussian_blur": 29,
+    "shadow": 28,
+    "skew": 29,
+    "photocopy": 29,
+    "motion_blur": 29,
+    "jpeg": 28,
+    "low_res": 28
+   }
+  },
   "test_heldout": {
    "n": 250,
    "templates": [
@@ -480,5 +511,367 @@
   }
  },
  "certified": false,
- "correct_values_held_for_review": 219
+ "first_certification": {
+  "documents": 400,
+  "frozen_sha256": "b94c1cb8bd1ea49dbbf978efc83f0327167f327658f1efc7b5c9eefb49851bde",
+  "passed": false,
+  "upper95": 0.015655179936468217,
+  "systems": {
+   "one_read": {
+    "accepted": 1906,
+    "of": 2000,
+    "unsafe": 330,
+    "invoices_with_unsafe": 185
+   },
+   "two_reads": {
+    "accepted": 1662,
+    "of": 2000,
+    "unsafe": 204,
+    "invoices_with_unsafe": 133
+   },
+   "no_checks": {
+    "accepted": 1484,
+    "of": 2000,
+    "unsafe": 69,
+    "invoices_with_unsafe": 66
+   },
+   "satyapan": {
+    "accepted": 1347,
+    "of": 2000,
+    "unsafe": 2,
+    "invoices_with_unsafe": 2
+   }
+  },
+  "unsafe_kinds_no_checks": {
+   "misread": 28,
+   "arithmetic_error": 11,
+   "invalid_gstin_printed": 18,
+   "words_mismatch": 12
+  },
+  "correct_values_held_for_review": 283,
+  "confidence_curve": [
+   [
+    25,
+    0
+   ],
+   [
+    50,
+    7
+   ],
+   [
+    75,
+    8
+   ],
+   [
+    100,
+    14
+   ],
+   [
+    125,
+    17
+   ],
+   [
+    150,
+    19
+   ],
+   [
+    175,
+    21
+   ],
+   [
+    200,
+    23
+   ],
+   [
+    225,
+    29
+   ],
+   [
+    250,
+    34
+   ],
+   [
+    275,
+    36
+   ],
+   [
+    300,
+    37
+   ],
+   [
+    325,
+    38
+   ],
+   [
+    350,
+    41
+   ],
+   [
+    375,
+    46
+   ],
+   [
+    400,
+    47
+   ],
+   [
+    425,
+    51
+   ],
+   [
+    450,
+    56
+   ],
+   [
+    475,
+    57
+   ],
+   [
+    500,
+    57
+   ],
+   [
+    525,
+    61
+   ],
+   [
+    550,
+    68
+   ],
+   [
+    575,
+    69
+   ],
+   [
+    600,
+    74
+   ],
+   [
+    625,
+    79
+   ],
+   [
+    650,
+    87
+   ],
+   [
+    675,
+    88
+   ],
+   [
+    700,
+    90
+   ],
+   [
+    725,
+    95
+   ],
+   [
+    750,
+    102
+   ],
+   [
+    775,
+    105
+   ],
+   [
+    800,
+    107
+   ],
+   [
+    825,
+    110
+   ],
+   [
+    850,
+    114
+   ],
+   [
+    875,
+    119
+   ],
+   [
+    900,
+    119
+   ],
+   [
+    925,
+    120
+   ],
+   [
+    950,
+    120
+   ],
+   [
+    975,
+    120
+   ],
+   [
+    1000,
+    127
+   ],
+   [
+    1025,
+    129
+   ],
+   [
+    1050,
+    131
+   ],
+   [
+    1075,
+    134
+   ],
+   [
+    1100,
+    137
+   ],
+   [
+    1125,
+    143
+   ],
+   [
+    1150,
+    146
+   ],
+   [
+    1175,
+    148
+   ],
+   [
+    1200,
+    151
+   ],
+   [
+    1225,
+    154
+   ],
+   [
+    1250,
+    154
+   ],
+   [
+    1275,
+    155
+   ],
+   [
+    1300,
+    159
+   ],
+   [
+    1325,
+    162
+   ],
+   [
+    1350,
+    164
+   ],
+   [
+    1375,
+    173
+   ],
+   [
+    1400,
+    179
+   ],
+   [
+    1425,
+    185
+   ],
+   [
+    1450,
+    188
+   ],
+   [
+    1475,
+    193
+   ],
+   [
+    1500,
+    196
+   ],
+   [
+    1525,
+    198
+   ],
+   [
+    1550,
+    201
+   ],
+   [
+    1575,
+    208
+   ],
+   [
+    1600,
+    212
+   ],
+   [
+    1625,
+    216
+   ],
+   [
+    1650,
+    221
+   ],
+   [
+    1675,
+    231
+   ],
+   [
+    1700,
+    237
+   ],
+   [
+    1725,
+    245
+   ],
+   [
+    1750,
+    252
+   ],
+   [
+    1775,
+    258
+   ],
+   [
+    1800,
+    265
+   ],
+   [
+    1825,
+    278
+   ],
+   [
+    1850,
+    288
+   ],
+   [
+    1875,
+    304
+   ],
+   [
+    1900,
+    324
+   ],
+   [
+    1906,
+    330
+   ]
+  ],
+  "unsafe_among_most_confident": 163,
+  "undamaged": {
+   "accepted": 739,
+   "of": 1000,
+   "unsafe": 0,
+   "invoices_with_unsafe": 0
+  },
+  "motion_blur": {
+   "accepted": 35,
+   "of": 145,
+   "unsafe": 1,
+   "invoices_with_unsafe": 1
+  }
+ },
+ "correct_values_held_for_review": 314
 }

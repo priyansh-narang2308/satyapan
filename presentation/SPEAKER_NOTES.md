@@ -57,7 +57,7 @@ Written by `generate_deck.js` from `notes.js`; the same text is in the notes pan
 
 - Both pictures are photographs of the app at localhost:8321, invoice calib-0027, taken by presentation/capture.mjs.
 - The app shows stored Patram 1.5 answers and has no upload. The same review desk is online at priyansh2308-satyapan.static.hf.space, as static files.
-- Until certification passes, the app does not auto-accept anything: fields that pass every check are still shown for confirmation.
+- The first certification did not pass. Until one does, the app does not auto-accept anything: fields that pass every check are still shown for confirmation.
 
 **Likely questions**
 
@@ -119,7 +119,7 @@ Written by `generate_deck.js` from `notes.js`; the same text is in the notes pan
 
 - Invoice calib-0027. Taxable 23,538.00 plus tax 4,002.84 is 27,540.84; the invoice rounds to 27,541. The check allows ₹1 for rounding.
 - Only the two GSTINs and three amounts can ever be accepted. Invoice number, date and place of supply have no cross-check on the page, so a person always confirms them.
-- Outcomes on calibration (2,400 fields): 1,005 accept, 1,301 review, 94 abstain.
+- Outcomes on calibration with the current rules (2,400 fields): 910 accept, 1,396 review, 94 abstain.
 
 **Likely questions**
 
@@ -132,45 +132,49 @@ Written by `generate_deck.js` from `notes.js`; the same text is in the notes pan
 
 **The one message.** Data used to build the rules is never used to prove them.
 
-**Say.** We generated 1,240 synthetic invoices in five separate sets, because no public GST invoice set has labels for when a system should refuse. The rules were chosen on the calibration set and then frozen. Certification uses 400 different invoices and is scored once. The pass mark was fixed beforehand: no invoice with an unsafe accepted field, out of at least 299. After that come two layouts the system has never seen, a stress set, and 100 real public receipts.
+**Say.** We generated 1,640 synthetic invoices in six separate sets, because no public GST invoice set has labels for when a system should refuse. The rules were chosen on the calibration set and then frozen. Certification uses 400 different invoices and is scored once. The pass mark was fixed beforehand: no invoice with an unsafe accepted field, out of at least 299. Our first attempt had two, so it failed, and we say so. We made the rules stricter and built 400 more invoices for a second attempt, which is being read now. After that come two layouts the system has never seen, a stress set, and 100 real public receipts.
 
 **Transition.** Here is what we can show today.
 
 **Technical detail**
 
 - Protocol: docs/EVALUATION_PROTOCOL.md, written on 21 December before any Patram output existed. Later changes are dated in docs/EXPERIMENTS.md.
-- What changed: the first design used a statistical risk model with a threshold. On calibration it could accept nothing, so fixed rules replaced it and were frozen before Patram read any certification invoice.
+- What changed: the first design used a statistical risk model with a threshold. On calibration it could accept nothing, so fixed rules replaced it and were frozen before Patram read any certification invoice. After the first certification failed, the amount rules were made stricter and frozen again.
+- The runner refuses to score a used set with new rules. The second attempt is also reported at 97.5% confidence, because it is a second try.
 - Zero failures in 299 independent invoices gives a one-sided 95% Clopper-Pearson upper bound of 1%.
-- Every image has a SHA-256 hash in data/manifests. The five sets use different random seeds.
+- Every image has a SHA-256 hash in data/manifests. The six sets use different random seeds.
 - Baselines run on the same stored Patram answers, so the comparison is fair.
 
 **Likely questions**
 
 - *Why synthetic data?* Real invoices carry personal and business data, and we would not know the right answer for each hard case. The public receipts test real photographs.
-- *Did you change the rules after seeing results?* Yes, once, after calibration and before certification. The protocol records it. That is why certification uses 400 other invoices and is scored once.
-- *What if certification fails?* We report the bound we actually get and do not claim 1%.
+- *Did you change the rules after seeing results?* Yes, twice: after calibration, and after the first certification failed. The protocol dates both. Each time, the new rules are tested on invoices nobody has used.
+- *What if the second attempt fails too?* We report both results and the bound we actually get, and do not claim 1%.
 
 ## 8. Results
 
 **Purpose.** Give the numbers, the cost and the gap.
 
-**The one message.** The checks remove the unsafe values on the calibration set, at the cost of more review.
+**The one message.** On unseen invoices, unsafe values fall from 330 to 2. That is a large gain, and still not enough for our own target.
 
-**Say.** On 300 calibration invoices, one reading let 241 unsafe values through. Requiring two readings to agree left 158. Satyapan accepted 1,005 values and none was unsafe. If we instead take Patram's 1,005 most confident answers, about 129 are unsafe. The price is 219 correct values that a person had to look at. And the important caution: we chose the rules on these same invoices. The certification test on 400 others has not been scored.
+**Say.** These are 400 invoices the rules had never seen. One Patram reading let 330 unsafe values through. Requiring two readings to agree left 204. Satyapan accepted 1,347 values, and 2 were wrong. If we instead take Patram's 1,347 most confident answers, 163 are unsafe. The price is 283 correct values that a person had to look at. Now the honest part. Our own limit was zero, so this did not pass. In both cases the wrong amount was hidden by another figure on the page. We made the rules for amounts stricter, and a second test on 400 new invoices is running.
 
 **Transition.** What can this do today, and what can it not do?
 
 **Technical detail**
 
-- Denominator: 1,500 values, five fields on 300 invoices. Accepted: one reading 1,422, two readings 1,252, Satyapan with invoice checks off 1,096, Satyapan 1,005.
-- Invoices with at least one unsafe accepted value: 142, 101, 40 and 0 of 300.
-- All numbers come from presentation/metrics.json, computed from results/evidence/calib.jsonl by presentation/metrics.py.
-- The confidence curve ranks single readings by mean token log-probability. Tied scores make the count at 1,005 either 129 or 130.
+- Denominator: 2,000 values, five fields on 400 invoices. Accepted: one reading 1,906, two readings 1,662, Satyapan with invoice checks off 1,484, Satyapan 1,347.
+- Invoices with at least one unsafe accepted value: 185, 133, 66 and 2 of 400. The 95% upper bound for Satyapan is 1.57%.
+- certify-0158, tilted: all three readings gave the grand total as the taxable value, and the tax was read as 0, so the sum still added up.
+- certify-0272, blurred: the tax was read as 11.25 instead of 11.26. The check allowed 2 paise.
+- The stricter rules accept 910 of 1,500 values on calibration and 1,229 of 2,000 on this set, none unsafe. They were chosen on those invoices, so that is not evidence.
+- Numbers come from presentation/metrics.json, computed from results/certify by presentation/metrics.py. The confidence curve ranks single readings by mean token log-probability.
 
 **Likely questions**
 
-- *So is it 100% accurate?* No. Zero unsafe values on data used to choose the rules is what you would hope to see, not proof. The certification result will be the first fair number.
-- *Is one third of values going to review too many?* Of the 495 held, 219 were correct. The others were wrong, missing or on pages that need a person.
+- *So is it safe enough?* Not by our own standard yet. With 95% confidence, at most 1.57% of invoices like these contain a wrong accepted value. We wanted 1%. The product accepts nothing on its own until a test passes.
+- *Did you just tune until it passes?* No. The used invoices can't be scored again. The stricter rules face 400 new ones, once, and we report both attempts.
+- *Is one third of values going to review too many?* Of the 653 held, 283 were correct. The others were wrong, missing or on pages that need a person. The stricter rules hold about 9% more.
 
 ## 9. Use and limits
 
@@ -185,7 +189,7 @@ Written by `generate_deck.js` from `notes.js`; the same text is in the notes pan
 **Technical detail**
 
 - The review screen, evidence view, corrections and JSON export work today on stored reads, on a computer and online.
-- Tests: 275 automated tests pass.
+- Tests: 279 automated tests pass.
 - Production would need a hosted GPU, access control, an audit log, tests on real invoices with permission, and links to accounting software.
 
 **Likely questions**

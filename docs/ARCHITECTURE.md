@@ -51,13 +51,16 @@ A field is `ACCEPT` only if **all** of these hold:
 4. No reading said "I don't know" or found nothing, and the value is not just a best guess.
 5. No check that involves the field failed, including checks that mainly concern another field.
 6. If Patram found instructions printed on the page, at least three readings agree instead of two.
+7. For an amount: at least one check on it passed, total tax equals CGST + SGST + IGST to the paisa, and the other two amounts
+   meet rules 1 to 6 as well. The three amounts are accepted together or not at all.
 
 Otherwise:
 
 - `SEND_FOR_REVIEW`: there is a value or a best guess. The reviewer sees it with every reason that blocked it.
 - `ABSTAIN`: no reading gave a value or a best guess.
 
-A check that can't run, because one of its inputs is missing, counts as neither passed nor failed. It does not block a field.
+A check that can't run, because one of its inputs is missing, counts as neither passed nor failed. It does not block a
+field by itself. Rule 7 was added on 24 December, after the first certification.
 
 **Which value is suggested.** The one most readings gave. For a GSTIN whose leading value fails its check digit, the single
 reading that passes is suggested instead, unless a reading gave that number to the other party. The readings still disagree, so
@@ -69,12 +72,12 @@ it could accept nothing. Its code remains and is still reported as `S_registered
 
 ## What is locked
 
-- **Acceptance.** `release.py` turns every `ACCEPT` into `SEND_FOR_REVIEW` until the frozen system has passed on the
-  certification set. The review desk and the command line share this lock.
+- **Acceptance.** `release.py` turns every `ACCEPT` into `SEND_FOR_REVIEW` until the system that is frozen now has passed on a
+  certification set. The first attempt did not pass, so the lock is closed. The review desk and the command line share this lock.
 - **Decision code.** `results/frozen.json` holds a hash of the eight files that turn answers into decisions. If one changes,
   the runner refuses to evaluate.
 - **Model.** The runner refuses evidence that is not labelled with the pinned Patram revision.
-- **Test sets.** Certification, held-out layouts, stress and CORD receipts can each be scored with one frozen configuration
+- **Test sets.** Each certification set, held-out layouts, stress and CORD receipts can each be scored with one frozen configuration
   only. The app keeps them hidden until they have been scored.
 
 ## Security: a page is untrusted data
