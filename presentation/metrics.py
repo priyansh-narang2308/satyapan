@@ -8,6 +8,7 @@ from satyapan.datagen.invoice import SCORED_FIELDS
 from satyapan.decide.policy import RULES, decide_document
 from satyapan.evaluate.runner import Runner
 from satyapan.evaluate.systems import VARIANTS, b0, b1, b2, b3, baseline_rows, satyapan_rows
+from satyapan.release import certified
 
 HERE = Path(__file__).resolve().parent
 r = Runner()
@@ -47,7 +48,7 @@ out = {"split": "calib", "documents": len(docs), "fields": len(docs) * len(SCORE
                    "no_checks": tally(satyapan_rows(docs, recs, VARIANTS["S_no_checks"])), "satyapan": tally(S)},
        "unsafe_kinds_one_read": Counter(kind(x) for x in one if x.eligible and x.field in FIVE and x.wrong),
        "unsafe_kinds_two_reads": Counter(kind(x) for x in two if x.eligible and x.field in FIVE and x.wrong),
-       "confidence_curve": curve, "splits": splits, "certified": (r.results / "certify" / "metrics.json").exists(),
+       "confidence_curve": curve, "splits": splits, "certified": certified(r.results),
        "correct_values_held_for_review": sum(1 for x in S if x.field in FIVE and not x.eligible and not x.wrong)}
 (HERE / "metrics.json").write_text(json.dumps(out, indent=1) + "\n")
 print(json.dumps(out))

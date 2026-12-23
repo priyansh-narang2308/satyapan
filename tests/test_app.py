@@ -85,6 +85,23 @@ def test_nothing_is_accepted_until_the_frozen_system_is_certified(env):
         assert ("ACCEPT" in statuses()) is accepts and c.get("/api/status").json()["calibrated"] is accepts
 
 
+def test_only_the_system_frozen_now_counts_and_the_second_set_can_release_it(env):
+    from satyapan.release import certified
+    run, _ = env
+    res = run.results
+    rep = lambda sha, ok: json.dumps({"frozen_sha256": sha, "systems": {"S": {"certified": ok}}})
+    for s in ("certify", "certify2"):
+        (res / s).mkdir(exist_ok=True)
+    (res / "frozen.json").write_text(json.dumps({"frozen_sha256": "new"}))
+    (res / "certify/metrics.json").write_text(rep("old", True))
+    (res / "certify2/metrics.json").write_text(rep("new", False))
+    assert not certified(res)
+    (res / "certify2/metrics.json").write_text(rep("new", True))
+    assert certified(res)
+    for s in ("certify", "certify2"):
+        (res / s / "metrics.json").unlink()
+
+
 def test_both_pages_are_served_and_load_only_local_files(env):
     _, c = env
     for path, asset in (("/", "landing"), ("/review", "review")):

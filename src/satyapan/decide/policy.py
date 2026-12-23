@@ -14,6 +14,7 @@ import json
 import math
 import re
 from dataclasses import dataclass
+from decimal import Decimal
 from pathlib import Path
 
 import numpy as np
@@ -24,11 +25,16 @@ ACCEPT, REVIEW, ABSTAIN = "ACCEPT", "SEND_FOR_REVIEW", "ABSTAIN"
 FIELD_TYPES = ["gstin", "amount", "date", "number", "state"]
 
 
-# The rules of 23 Dec, chosen on `calib` only. A document states these fields twice (check digit, arithmetic, words), so a
-# misread can be caught. Invoice number, date and place of supply are printed once, and always go to a person.
-RULES = {"version": 2,
+# Version 2 (23 Dec) was chosen on `calib` and failed certification: 2 of 400 `certify` invoices had a wrong accepted
+# amount. Version 3 (24 Dec) adds AMOUNTS_TOGETHER, chosen on `calib` and that used `certify` set.
+# A document states these fields twice (check digit, arithmetic, words), so a misread can be caught. Invoice number,
+# date and place of supply are printed once, and always go to a person.
+AMOUNTS = ("taxable_value", "total_tax", "total_amount")
+RULES = {"version": 3,
          "auto_fields": ["supplier_gstin", "buyer_gstin", "taxable_value", "total_tax", "total_amount", *RECEIPT_FIELDS],
-         "title_pattern": r"(TAX )?INVOICE", "any_failed_check_blocks": True}
+         "title_pattern": r"(TAX )?INVOICE", "any_failed_check_blocks": True,
+         "amounts_accepted_only_together": True, "tax_equals_components_exactly": True,
+         "amount_needs_a_passed_check": True}
 
 
 def title_is_tax_invoice(title) -> bool:
@@ -145,8 +151,7 @@ def gates(fe: FieldEvidence, doc: DocumentEvidence, min_support: int = 2) -> lis
     return r
 
 
-def rule_gates(fe: FieldEvidence, doc: DocumentEvidence, min_support: int = 2) -> list[str]:
-    """`gates` plus the rules of 23 Dec. An empty list means ACCEPT."""
+def _own_rule_gates(fe: FieldEvidence, doc: DocumentEvidence, min_support: int) -> list[str]:
     r = gates(fe, doc, min_support)
     if doc.doc_type and not title_is_tax_invoice(doc.doc_type.get("title")):   # receipts are not asked for a title
         r.append("title_is_not_tax_invoice")
@@ -154,6 +159,27 @@ def rule_gates(fe: FieldEvidence, doc: DocumentEvidence, min_support: int = 2) -
         r.append("a_related_check_failed")
     if fe.field not in RULES["auto_fields"]:
         r.append("field_has_no_cross_check")
+    if fe.field in AMOUNTS and fe.checks and not any(c.passed for c in fe.checks):
+        r.append("no_check_confirms_this_amount")
+    return r
+
+
+def tax_differs_from_components(doc: DocumentEvidence) -> bool:
+    """Total tax must equal CGST + SGST + IGST to the paisa. The check itself allows 2 paise, which let 11.25 pass for
+    11.26 (certify-0272). It is left as it is, because it also chooses which fields are read again."""
+    v = [doc.fields[f].candidate if f in doc.fields else None for f in ("total_tax", "cgst", "sgst", "igst")]
+    return None not in v and Decimal(v[0]) != sum(map(Decimal, v[1:]))
+
+
+def rule_gates(fe: FieldEvidence, doc: DocumentEvidence, min_support: int = 2) -> list[str]:
+    """`gates` plus the fixed rules (`RULES`). An empty list means ACCEPT."""
+    r = _own_rule_gates(fe, doc, min_support)
+    if fe.field in AMOUNTS:
+        if fe.checks and tax_differs_from_components(doc):
+            r.append("tax_differs_from_its_components")
+        others = [doc.fields.get(f) for f in AMOUNTS if f != fe.field]
+        if any(o is None or o.candidate is None or _own_rule_gates(o, doc, min_support) for o in others):
+            r.append("another_amount_is_in_doubt")
     return r
 
 

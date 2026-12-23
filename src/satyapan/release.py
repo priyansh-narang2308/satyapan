@@ -7,15 +7,22 @@ from pathlib import Path
 
 from satyapan.decide.evidence import DocumentEvidence
 from satyapan.decide.policy import ACCEPT, REVIEW, RULES, decide_document
+from satyapan.evaluate.runner import CERTIFYING
 
 
 def certified(results: Path) -> bool:
-    """True once the frozen system has passed on the certify set. Until then nothing is accepted automatically."""
-    f, m = results / "frozen.json", results / "certify" / "metrics.json"
-    if not (f.exists() and m.exists()):
+    """True once the system that is frozen NOW has passed on a certification set. Until then nothing is accepted
+    automatically. A pass by an earlier frozen system does not count."""
+    f = results / "frozen.json"
+    if not f.exists():
         return False
-    rep = json.loads(m.read_text())
-    return rep["frozen_sha256"] == json.loads(f.read_text())["frozen_sha256"] and rep["systems"]["S"]["certified"] is True
+    frozen = json.loads(f.read_text())["frozen_sha256"]
+    reports = [json.loads(m.read_text()) for m in certification_reports(results) if m.exists()]
+    return any(r["frozen_sha256"] == frozen and r["systems"]["S"]["certified"] is True for r in reports)
+
+
+def certification_reports(results: Path) -> list[Path]:
+    return [results / s / "metrics.json" for s in CERTIFYING]
 
 
 def decided(doc: DocumentEvidence, released: bool) -> DocumentEvidence:

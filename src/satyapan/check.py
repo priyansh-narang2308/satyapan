@@ -61,6 +61,9 @@ REASONS = {"candidate_is_only_a_best_guess": "This is only Patram's best guess."
            "waiting_for_certification": "Passed every check. Automatic acceptance is off until certification is done.",
            "field_has_no_cross_check": "Printed only once, so nothing on the page can confirm it.",
            "a_related_check_failed": "A related check failed.",
+           "no_check_confirms_this_amount": "No check on the page confirms this amount.",
+           "tax_differs_from_its_components": "Total tax does not equal CGST, SGST and IGST exactly.",
+           "another_amount_is_in_doubt": "Another amount on this invoice is in doubt.",
            "title_is_not_tax_invoice": "The title does not say this is a tax invoice.",
            "all_checks_passed": "Passed every check.", "no_read_produced_a_value": "Patram gave no value."}
 

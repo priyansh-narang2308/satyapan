@@ -7,7 +7,8 @@ export PYTHONPATH=src
 PY=${PYTHON:-.venv/bin/python}
 if [[ -n "${PATRAM_URL:-}" ]]; then
   $PY -m satyapan.datagen.verify
-  for s in calib certify test_heldout stress cord_test; do $PY -m satyapan.evaluate.runner read --split "$s"; done
+  for s in calib certify2 test_heldout stress cord_test; do $PY -m satyapan.evaluate.runner read --split "$s"; done
 fi
 $PY -m satyapan.evaluate.runner fit
-for s in certify test_heldout stress cord_test; do $PY -m satyapan.evaluate.runner evaluate --split "$s"; done
+# The first attempt (rules version 2 on `certify`) is recorded in results/certify. To repeat it: git checkout ae295c6
+for s in certify2 test_heldout stress cord_test; do $PY -m satyapan.evaluate.runner evaluate --split "$s"; done

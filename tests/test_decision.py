@@ -80,6 +80,40 @@ def test_rules_hold_a_field_when_a_related_check_fails_but_do_not_change_which_f
     assert d.fields["supplier_gstin"].reasons == ["a_related_check_failed"]
 
 
+AMOUNTS = ("taxable_value", "total_tax", "total_amount")
+
+
+def amounts_accepted(d):
+    decide_document(with_title(d), RULES)
+    return {f for f in AMOUNTS if d.fields[f].status == ACCEPT}
+
+
+def test_total_read_as_taxable_value_with_zero_tax_is_held():
+    """What went wrong on certify-0158: the sum still adds up, but the kind of tax does not fit the states."""
+    d = doc_with(dict(CLEAN, taxable_value="1180.00", total_tax="0.00", igst="0"))
+    assert d.fields["taxable_value"].agreement["support"] == 2 and gates(d.fields["taxable_value"], d) == []
+    assert amounts_accepted(d) == set()
+    assert "another_amount_is_in_doubt" in d.fields["taxable_value"].reasons
+
+
+def test_tax_one_paisa_off_its_components_is_held():
+    """What went wrong on certify-0272: 5.63 + 5.63 is 11.26, and 11.25 passed the 2 paise tolerance."""
+    vals = dict(CLEAN, buyer_gstin=make_gstin("27", "XYZFM5678Q"), place_of_supply="Maharashtra (27)", taxable_value="225.00",
+                total_tax="11.25", cgst="5.63", sgst="5.63", igst="0", total_amount="236.00")
+    d = doc_with(vals)
+    assert gates(d.fields["total_tax"], d) == []          # so the same fields are read again as before
+    assert amounts_accepted(d) == set()
+    assert "tax_differs_from_its_components" in d.fields["total_tax"].reasons
+    assert amounts_accepted(doc_with(dict(vals, total_tax="11.26"))) == set(AMOUNTS)
+
+
+def test_one_doubtful_or_missing_amount_holds_the_others_but_not_the_gstins():
+    for extra in ([obs("total_amount", "1180.00"), obs("total_amount", "1100.00", "ocr3_targeted")], []):
+        d = doc_with({k: v for k, v in CLEAN.items() if k != "total_amount"}, extra_obs=extra)
+        assert amounts_accepted(d) == set()
+        assert d.fields["supplier_gstin"].status == d.fields["buyer_gstin"].status == ACCEPT
+
+
 def test_missing_field_abstains():
     d = doc_with({k: v for k, v in CLEAN.items() if k != "buyer_gstin"},
                  extra_obs=[obs("buyer_gstin", "null"), obs("buyer_gstin", "I don't know: not on the page", "ocr3_targeted",

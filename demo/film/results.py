@@ -9,6 +9,7 @@ from satyapan.datagen.invoice import SCORED_FIELDS
 from satyapan.decide.policy import RULES, decide_document
 from satyapan.evaluate.runner import Runner
 from satyapan.evaluate.systems import VARIANTS, b1, b3, is_wrong, satyapan_rows
+from satyapan.release import certified
 r = Runner()
 split = "calib"
 docs, recs, _ = r.load(split)
@@ -29,7 +30,7 @@ rows = [r for r in satyapan_rows(docs, recs, VARIANTS["S"]) if r.eligible]
 assert all(r.field in CHECKABLE for r in rows) and len(rows) == status["ACCEPT"]
 sat = {"n": len(rows), "unsafe": sum(r.wrong for r in rows)}
 out = {"split": split, "documents": len(docs), "fields": sum(status.values()), "status": status,
-       "patram_one_read": tally(b1), "patram_two_reads_agree": tally(b3), "satyapan": sat, "certified": (r.results / "certify" / "metrics.json").exists(),
+       "patram_one_read": tally(b1), "patram_two_reads_agree": tally(b3), "satyapan": sat, "certified": certified(r.results),
        "templates": len({x["template"] for x in recs.values()}), "scenarios": Counter(x["scenario"] for x in recs.values())}
 (Path(__file__).parent / "results.json").write_text(json.dumps(out, indent=1) + "\n")
 print(json.dumps(out))

@@ -10,7 +10,7 @@ usage: python -m satyapan.evaluate.runner {read,fit,evaluate} [--split dev] [--l
 Rules enforced in code, not by convention:
   - images must match the hashes in the manifest;
   - `fit` reads `calib` and nothing else;
-  - certify, test_heldout, stress and cord_test can be evaluated with ONE frozen configuration. A second, different one is
+  - certify, certify2, test_heldout, stress and cord_test can be evaluated with ONE frozen configuration. A second, different one is
     refused, because it would turn the split into tuning data;
   - the frozen file holds a hash of the decision code. If that code changes, `evaluate` refuses to run;
   - evidence records which model produced it. Evidence that is not from the pinned Patram revision is refused.
@@ -36,7 +36,8 @@ from satyapan.patram.client import MODEL_ID, MODEL_REVISION, PatramClient
 from satyapan.patram.prompts import VERSION as PROMPT_VERSION
 
 ROOT = Path(__file__).resolve().parents[3]
-ONCE_ONLY = {"certify", "test_heldout", "stress", "cord_test"}
+CERTIFYING = ("certify", "certify2")   # certify2: the second attempt, after rules version 2 failed on certify
+ONCE_ONLY = {*CERTIFYING, "test_heldout", "stress", "cord_test"}
 PATRAM = {"model": MODEL_ID, "revision": MODEL_REVISION}
 
 
@@ -154,9 +155,9 @@ class Runner:
                   "frozen_sha256": frozen["frozen_sha256"],
                   "systems": {n: self._metrics(rows, recs, frozen["alpha"]) for n, rows in systems.items()},
                   "S_minus_baseline": {b: self._paired(systems["S"], systems[b]) for b in ("B0", "B1", "B2", "B3", "B0_checked", "B1_checked", "B3_checked")}}
-        if split != "certify":
+        if split not in CERTIFYING:
             for m in report["systems"].values():
-                m["certified"] = None  # only the certify split can certify
+                m["certified"] = None  # only a certification split can certify
         report = _no_nan(report)       # an undefined rate (nothing accepted) is null, not NaN
         self._write(split, report, systems, recs, prompts)
         return report

@@ -2,7 +2,7 @@
 
 usage: PYTHONPATH=src:. python -m uvicorn app.server:app --port 8321
 
-It never calls the model and never invents a value. A split that may be used only once (certify, test_heldout,
+It never calls the model and never invents a value. A split that may be used only once (certify, certify2, test_heldout,
 stress) stays hidden until the runner has evaluated it. Reviews are appended to results/reviews/<split>.jsonl.
 """
 from __future__ import annotations
@@ -22,7 +22,7 @@ from satyapan.datagen.invoice import SCORED_FIELDS
 from satyapan.decide.evidence import DocumentEvidence, normalise
 from satyapan.decide.policy import ACCEPT
 from satyapan.evaluate.runner import ONCE_ONLY, PATRAM, ROOT, Runner
-from satyapan.release import certified, decided
+from satyapan.release import certification_reports, certified, decided
 from satyapan.validate.gst import STATE_CODES, check_gstin
 
 STATIC = ROOT / "app" / "static"
@@ -62,7 +62,7 @@ def create_app(runner: Runner | None = None) -> FastAPI:
     def stamp(split: str) -> tuple:
         """Changes whenever a file that the answer depends on changes."""
         files = (runner.evidence_path(split), runner.root / "data" / "manifests" / f"{split}.jsonl",
-                 runner.results / "frozen.json", runner.results / "certify" / "metrics.json")
+                 runner.results / "frozen.json", *certification_reports(runner.results))
         return tuple((f.stat().st_mtime_ns, f.stat().st_size) if f.exists() else None for f in files)
 
     def load(split: str) -> tuple[dict[str, DocumentEvidence], dict]:

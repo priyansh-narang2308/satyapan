@@ -36,6 +36,7 @@ def main() -> None:
     ap.add_argument("--skip", type=int, default=0, help="leave out the first N documents (to continue a cut-off run)")
     ap.add_argument("--hours", type=float, default=3)
     ap.add_argument("--reuse", type=int, default=3, help="images kept computed; 0 = the official single call")
+    ap.add_argument("--kernel", default=SLUG_KERNEL, help="notebook name; a new push replaces that notebook's output")
     a = ap.parse_args()
     user = json.loads((Path.home() / ".kaggle/kaggle.json").read_text())["username"]
     ign = shutil.ignore_patterns("__pycache__", ".DS_Store")
@@ -71,7 +72,7 @@ def main() -> None:
                "max_seconds": int(a.hours * 3600) - 600}
         (k / "run.py").write_text((ROOT / "scripts/kaggle_kernel.py").read_text().replace("__JOB__", json.dumps(job)))
         (k / "kernel-metadata.json").write_text(json.dumps(
-            {"id": f"{user}/{SLUG_KERNEL}", "title": SLUG_KERNEL, "code_file": "run.py", "language": "python",
+            {"id": f"{user}/{a.kernel}", "title": a.kernel, "code_file": "run.py", "language": "python",
              "kernel_type": "script", "is_private": True, "enable_gpu": True, "enable_internet": True,
              "dataset_sources": [f"{user}/{SLUG_DATA}"]}))
         print(kaggle("kernels", "push", "-p", str(k), "--accelerator", "NvidiaTeslaT4", "-t", str(int(a.hours * 3600))))

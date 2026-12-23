@@ -81,6 +81,7 @@ SPLITS = {  # name: (n, seed, templates, scenario_mix, degrade_p).  See docs/EVA
     "dev": (150, 101, ["T1", "T2", "T3", "T4"], SCENARIOS, 0.5),        # engineering, prompt work, Playground
     "calib": (300, 202, ["T1", "T2", "T3", "T4"], SCENARIOS, 0.5),      # fit risk model + choose threshold
     "certify": (400, 303, ["T1", "T2", "T3", "T4"], SCENARIOS, 0.5),    # frozen threshold, certification only
+    "certify2": (400, 606, ["T1", "T2", "T3", "T4"], SCENARIOS, 0.5),   # second attempt, after `certify` was used and failed
     "test_heldout": (250, 404, ["T5", "T6"], SCENARIOS, 0.5),           # unseen layouts
     "stress": (140, 505, ["T1", "T2", "T3", "T4", "T5", "T6"], STRESS_SCENARIOS, 0.85),  # adversarial
 }

@@ -1,17 +1,17 @@
 {
- "frozen_sha256": "b94c1cb8bd1ea49dbbf978efc83f0327167f327658f1efc7b5c9eefb49851bde",
+ "frozen_sha256": "4cc14dc27033da5e2367303b1f7a3e4ce21923e3202b38bc45073cadf77e1f80",
  "alpha": 0.01,
  "prompt_version": "v1",
  "source": {
   "model": "bharatgenai/Patram1.5-7B",
   "revision": "02bef1fe7f87ee19288aacca852a7314567e3d96"
  },
- "decision_code_sha256": "04e4fe8a5f62c9b1a1b26b429e0330b23b7f9968b8cc8390144e8d06b26e858a",
+ "decision_code_sha256": "7a492e83a7dbf3e5d5950da936a187609c77f4369db46c106012dfa8bd7fd972",
  "calib_evidence_sha256": "5ad5c2cb3cb421e001b29fd0896ca29c583d092d07517c7a221c13c323fb87b1",
  "systems": {
   "S": {
    "rules": {
-    "version": 2,
+    "version": 3,
     "auto_fields": [
      "supplier_gstin",
      "buyer_gstin",
@@ -23,16 +23,19 @@
      "receipt_tax"
     ],
     "title_pattern": "(TAX )?INVOICE",
-    "any_failed_check_blocks": true
+    "any_failed_check_blocks": true,
+    "amounts_accepted_only_together": true,
+    "tax_equals_components_exactly": true,
+    "amount_needs_a_passed_check": true
    },
    "model": null,
    "threshold": null,
-   "n_fit": 1005,
+   "n_fit": 910,
    "n_wrong": 0
   },
   "S_no_checks": {
    "rules": {
-    "version": 2,
+    "version": 3,
     "auto_fields": [
      "supplier_gstin",
      "buyer_gstin",
@@ -44,16 +47,19 @@
      "receipt_tax"
     ],
     "title_pattern": "(TAX )?INVOICE",
-    "any_failed_check_blocks": true
+    "any_failed_check_blocks": true,
+    "amounts_accepted_only_together": true,
+    "tax_equals_components_exactly": true,
+    "amount_needs_a_passed_check": true
    },
    "model": null,
    "threshold": null,
-   "n_fit": 1096,
-   "n_wrong": 43
+   "n_fit": 990,
+   "n_wrong": 42
   },
   "S_no_targeted": {
    "rules": {
-    "version": 2,
+    "version": 3,
     "auto_fields": [
      "supplier_gstin",
      "buyer_gstin",
@@ -65,16 +71,19 @@
      "receipt_tax"
     ],
     "title_pattern": "(TAX )?INVOICE",
-    "any_failed_check_blocks": true
+    "any_failed_check_blocks": true,
+    "amounts_accepted_only_together": true,
+    "tax_equals_components_exactly": true,
+    "amount_needs_a_passed_check": true
    },
    "model": null,
    "threshold": null,
-   "n_fit": 1029,
-   "n_wrong": 2
+   "n_fit": 952,
+   "n_wrong": 1
   },
   "S_no_crops": {
    "rules": {
-    "version": 2,
+    "version": 3,
     "auto_fields": [
      "supplier_gstin",
      "buyer_gstin",
@@ -86,16 +95,19 @@
      "receipt_tax"
     ],
     "title_pattern": "(TAX )?INVOICE",
-    "any_failed_check_blocks": true
+    "any_failed_check_blocks": true,
+    "amounts_accepted_only_together": true,
+    "tax_equals_components_exactly": true,
+    "amount_needs_a_passed_check": true
    },
    "model": null,
    "threshold": null,
-   "n_fit": 943,
+   "n_fit": 875,
    "n_wrong": 0
   },
   "S_no_probes": {
    "rules": {
-    "version": 2,
+    "version": 3,
     "auto_fields": [
      "supplier_gstin",
      "buyer_gstin",
@@ -107,11 +119,14 @@
      "receipt_tax"
     ],
     "title_pattern": "(TAX )?INVOICE",
-    "any_failed_check_blocks": true
+    "any_failed_check_blocks": true,
+    "amounts_accepted_only_together": true,
+    "tax_equals_components_exactly": true,
+    "amount_needs_a_passed_check": true
    },
    "model": null,
    "threshold": null,
-   "n_fit": 1059,
+   "n_fit": 964,
    "n_wrong": 54
   },
   "S_registered": {

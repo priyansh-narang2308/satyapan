@@ -97,5 +97,7 @@ def test_stratified_quotas():
     rng = random.Random(0)
     out = stratified(rng, 140, {k: v for k, v in SCENARIOS.items()})
     assert len(out) == 140 and set(out) == set(SCENARIOS)
-    assert set(SPLITS) == {"dev", "calib", "certify", "test_heldout", "stress"}
-    assert not {"T5", "T6"} & set(SPLITS["dev"][2] + SPLITS["calib"][2] + SPLITS["certify"][2])
+    assert set(SPLITS) == {"dev", "calib", "certify", "certify2", "test_heldout", "stress"}
+    assert not {"T5", "T6"} & set(SPLITS["dev"][2] + SPLITS["calib"][2] + SPLITS["certify"][2] + SPLITS["certify2"][2])
+    assert SPLITS["certify2"][0] == SPLITS["certify"][0] and SPLITS["certify2"][2:] == SPLITS["certify"][2:]
+    assert len({s[1] for s in SPLITS.values()}) == len(SPLITS)   # every split has its own seed

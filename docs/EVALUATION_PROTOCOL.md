@@ -88,3 +88,21 @@ On `calib` these rules accept 1,005 of 2,400 fields with 0 wrong. **They were ch
 What does not change: prompts, reads, which fields are read again, the splits, the definition of an unsafe acceptance, α = 1%, one use of `certify`, and the success criteria. Criterion 3 is judged against B1 as registered; the `_checked` baselines are extra. The frozen file holds a hash of the decision code, and the runner refuses to evaluate if that code changes. If `certify` shows any unsafe invoice, we report the actual bound and do not claim 1%.
 
 CORD receipts: the three receipt amounts may be accepted under the same rules. The title rule does not apply, because the question is not asked.
+
+## Amendment, 24 Dec (after `certify` was scored, before any `certify2` invoice was read)
+**The first certification failed.** Rules version 2 (`b94c1cb8bd1e`) accepted 1,347 values on `certify` and 2 were wrong, on 2 of 400 invoices. The 95% upper bound is 1.57%, so the 1% claim is not made for that system. The result stays in `results/certify`.
+
+The two mistakes:
+- `certify-0158`: all three reads gave the grand total as the taxable value, and the tax was read as 0. Taxable value plus tax still equalled the total. The tax amount was held, but the taxable value was not.
+- `certify-0272`: the tax was read as 11.25 instead of 11.26. The check against CGST and SGST allows 2 paise.
+
+Rules version 3 (`4cc14dc27033`) adds:
+1. **The three amounts are accepted only together.** If one is in doubt for any reason, all three go to a person.
+2. **Total tax must equal CGST + SGST + IGST to the paisa.**
+3. **An amount needs at least one check that passed**, not just no check that failed.
+
+Chosen on `calib` (1,005 accepted before, 910 now, 0 wrong) and on the used `certify` set (1,347 before, 1,229 now, 0 wrong). **Both sets were used to choose the rules, so neither says how safe they are.**
+
+The second attempt uses `certify2`: 400 new invoices, seed 606, same layouts, quotas and damage as `certify`. Prompts, model, reads, which fields are read again, and the definition of an unsafe acceptance do not change. It is scored once, with all 400 read, and nothing is looked at in between.
+
+**This is a second try, so the bar is reported at 97.5% confidence as well as 95%.** With 400 invoices both need 0 unsafe invoices: the bounds are then 0.92% and 0.75%. One unsafe invoice fails (1.18% at 95%). Both attempts are reported whatever the result.

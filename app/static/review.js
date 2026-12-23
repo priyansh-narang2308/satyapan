@@ -6,7 +6,7 @@ const NAMES = { supplier_gstin: "Supplier GSTIN", buyer_gstin: "Buyer GSTIN", in
   place_of_supply: "Place of supply", taxable_value: "Taxable value", total_tax: "Total tax", total_amount: "Total amount" };
 const MONEY = new Set(["taxable_value", "total_tax", "total_amount"]);
 const READS = { kv_schema: "Whole invoice", ocr3_targeted: "Field alone", ocr3_crop: "Enlarged" };
-const SETS = { dev: "Development", calib: "Calibration", certify: "Certification", test_heldout: "New layouts", stress: "Stress test" };
+const SETS = { dev: "Development", calib: "Calibration", certify: "Certification, first attempt", certify2: "Certification, second attempt", test_heldout: "New layouts", stress: "Stress test" };
 const CHECKS = { supplier_gstin_checksum: "GSTIN check digit", buyer_gstin_checksum: "GSTIN check digit", supplier_gstin_structure: "GSTIN format",
   buyer_gstin_structure: "GSTIN format", buyer_differs_from_supplier: "Buyer and supplier differ", date_plausible: "Date is plausible",
   total_equals_taxable_plus_tax: "Taxable value plus tax equals total", words_equal_figures: "Amount in words matches figures",
@@ -44,6 +44,9 @@ const reason = (r) => {
     document_is_not_a_tax_invoice: "This is not a tax invoice.", instructions_on_page_require_three_agreeing_reads: "The page contains instructions, so three matching reads are needed.",
     waiting_for_certification: "Passed every check. Automatic acceptance is off until certification is done.",
     field_has_no_cross_check: "Printed only once, so nothing on the page can confirm it.", a_related_check_failed: "A related check failed.",
+    no_check_confirms_this_amount: "No check on the page confirms this amount.",
+    tax_differs_from_its_components: "Total tax does not equal CGST, SGST and IGST exactly.",
+    another_amount_is_in_doubt: "Another amount on this invoice is in doubt.",
     title_is_not_tax_invoice: "The title does not say this is a tax invoice.", all_checks_passed: "Passed every check.",
     no_read_produced_a_value: "Patram gave no value" + (because ? ` because ${because}.` : "."), all_gates_passed: "Passed every check." }[k]
     || (r.startsWith("risk ") ? (r.includes("≤") ? "Estimated risk is below the limit." : "Estimated risk is above the limit.") : r);

@@ -7,7 +7,7 @@ Read channels (each one Patram call, cached):
   R2  OCR 3.0 targeted read per scored field + amount in words  → independent observations
   R3  adaptive re-read: only for fields still gated after R1+R2, on 2× upscaled halves of the page
 
-STATUS: ran on the open weights in the 20-document pilot (22 Dec 2026). No calibrated result exists yet.
+STATUS: ran on the open weights for every result in results/. See docs/EXPERIMENTS.md.
 """
 from __future__ import annotations
 
