@@ -38,7 +38,29 @@ PYTHONPATH=src:. .venv/bin/python -m uvicorn app.server:app --port 8321
 ```
 
 Open http://localhost:8321 for the introduction and http://localhost:8321/review for the review desk. The desk shows the
-stored Patram reads of the 20 pilot invoices. It does not call the model, so it can't read a new upload.
+stored Patram reads of the 20 pilot invoices. It does not call the model, so it can't read a new upload. The next section can.
+
+## Check your own invoice
+
+```bash
+PYTHONPATH=src .venv/bin/python -m satyapan.check data/generated/dev/images/dev-0000.png
+```
+
+This prints each field with its decision, the reason, and Patram's answers where they differ. `--json result.json` saves
+everything. For the pilot invoices it uses the stored answers. A new PNG, JPG or PDF needs Patram itself:
+
+| Where Patram runs | How |
+|---|---|
+| Kaggle's free GPUs | Open [notebooks/check_your_invoice.ipynb](notebooks/check_your_invoice.ipynb) in Kaggle and follow its three steps |
+| Your NVIDIA GPU (one with about 22 GB, or two with 15 GB) | Add `--gpu --download`, with `HF_TOKEN` set for an account that has access to the weights. Install the package versions from the notebook first |
+| A Patram 1.5 server with the OpenAI chat format | Set `PATRAM_URL`, and `PATRAM_API_KEY` if it needs one |
+
+If Patram can't be reached, the command says so and gives no result. An invoice took about two minutes on average on 2x T4.
+Answers about your files are kept in `~/.cache/satyapan/answers`, outside the repository. The command reads one page per
+file, scales large photos down to 1,800 pixels, and has been tested on synthetic English invoices only.
+
+The live GPU path of this command has not been run yet. It uses the same model code, versions and prompts as our Kaggle
+evaluation runs, which have.
 
 ## Reproduce the numbers
 

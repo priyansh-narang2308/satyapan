@@ -7,7 +7,6 @@ stress) stays hidden until the runner has evaluated it. Reviews are appended to 
 """
 from __future__ import annotations
 
-import copy
 import json
 import re
 from datetime import datetime, timezone
@@ -21,8 +20,9 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from satyapan.datagen.invoice import SCORED_FIELDS
 from satyapan.decide.evidence import DocumentEvidence, normalise
-from satyapan.decide.policy import ACCEPT, REVIEW, RULES, decide_document
+from satyapan.decide.policy import ACCEPT
 from satyapan.evaluate.runner import ONCE_ONLY, PATRAM, ROOT, Runner
+from satyapan.release import certified, decided
 from satyapan.validate.gst import STATE_CODES, check_gstin
 
 STATIC = ROOT / "app" / "static"
@@ -36,23 +36,6 @@ class Review(BaseModel):
 
 
 HOLDS = (["waiting_for_certification"], ["field_has_no_cross_check"])   # nothing is wrong; a person still confirms
-
-
-def certified(runner: Runner) -> bool:
-    """True once the frozen system has passed on the certify set. Until then nothing is accepted automatically."""
-    f, m = runner.results / "frozen.json", runner.results / "certify" / "metrics.json"
-    if not (f.exists() and m.exists()):
-        return False
-    rep = json.loads(m.read_text())
-    return rep["frozen_sha256"] == json.loads(f.read_text())["frozen_sha256"] and rep["systems"]["S"]["certified"] is True
-
-
-def decided(doc: DocumentEvidence, released: bool) -> DocumentEvidence:
-    d = decide_document(copy.deepcopy(doc), RULES)
-    for fe in d.fields.values():
-        if fe.status == ACCEPT and not released:
-            fe.status, fe.reasons = REVIEW, ["waiting_for_certification"]
-    return d
 
 
 def create_app(runner: Runner | None = None) -> FastAPI:
@@ -94,7 +77,7 @@ def create_app(runner: Runner | None = None) -> FastAPI:
             docs, recs, _ = runner.load(split)
         except SystemExit as e:  # the runner refuses evidence it cannot trust; show its reason
             raise HTTPException(409, str(e)) from None
-        released = certified(runner)
+        released = certified(runner.results)
         cache[split] = now, ({d.doc_id: decided(d, released) for d in docs}, recs)
         return cache[split][1]
 
@@ -122,7 +105,7 @@ def create_app(runner: Runner | None = None) -> FastAPI:
     def status():
         return {"splits": [s for s in splits() if not hidden(s)], "hidden_splits": [s for s in splits() if hidden(s)],
                 "source": runner.expected_source, "is_patram": runner.expected_source == PATRAM,
-                "calibrated": certified(runner), "states": STATE_CODES}
+                "calibrated": certified(runner.results), "states": STATE_CODES}
 
     @app.get("/api/sets/{split}/documents")
     def documents(split: str):

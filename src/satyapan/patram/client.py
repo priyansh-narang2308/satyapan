@@ -37,8 +37,10 @@ class PatramResponse:
 
 class PatramClient:
     def __init__(self, url: str | None = None, api_key: str | None = None, offline: bool = False,
-                 served_name: str = "patram", timeout: float = 180.0, transport=None):
-        """transport: optional callable body -> response dict, used instead of HTTP (see scripts/pilot.py)."""
+                 served_name: str = "patram", timeout: float = 180.0, transport=None,
+                 cache_dir: Path | None = None):
+        """transport: optional callable body -> response dict, used instead of HTTP (see scripts/pilot.py).
+        cache_dir: where answers are kept, if not with the evaluation results."""
         self.url = (url or os.environ.get("PATRAM_URL", "")).rstrip("/")
         self.api_key = api_key or os.environ.get("PATRAM_API_KEY", "none")
         self.offline = offline or not (self.url or transport)
@@ -46,7 +48,8 @@ class PatramClient:
         self.served_name = served_name
         self.http = httpx.Client(timeout=timeout)
         self.provenance = {"model": MODEL_ID, "revision": MODEL_REVISION, "decoding": DECODING}
-        CACHE_DIR.mkdir(parents=True, exist_ok=True)
+        self.cache_dir = cache_dir or CACHE_DIR
+        self.cache_dir.mkdir(parents=True, exist_ok=True)
 
     @staticmethod
     def _key(image_bytes: list[bytes], prompt_id: str, prompt: str, params: dict) -> str:
@@ -62,7 +65,7 @@ class PatramClient:
         different machines, so keying it by its bytes would lose the cache when moving from the GPU host."""
         params = dict(DECODING, max_tokens=max_tokens or DECODING["max_tokens"])
         key = self._key([i.encode() for i in image_ids] if image_ids else images, prompt_id, prompt, params)
-        path = CACHE_DIR / key[:2] / f"{key}.json"
+        path = self.cache_dir / key[:2] / f"{key}.json"
         if path.exists():
             d = json.loads(path.read_text())
             return PatramResponse(d["text"], d.get("token_logprobs"), d.get("tokens"), d["latency_s"], True, key)
