@@ -37,6 +37,8 @@ def main() -> None:
     ap.add_argument("--hours", type=float, default=3)
     ap.add_argument("--reuse", type=int, default=3, help="images kept computed; 0 = the official single call")
     ap.add_argument("--kernel", default=SLUG_KERNEL, help="notebook name; a new push replaces that notebook's output")
+    ap.add_argument("--data", default=SLUG_DATA, help="dataset name; runs that overlap in time need different ones")
+    ap.add_argument("--margin", type=int, default=600, help="seconds kept free at the end of the session")
     a = ap.parse_args()
     user = json.loads((Path.home() / ".kaggle/kaggle.json").read_text())["username"]
     ign = shutil.ignore_patterns("__pycache__", ".DS_Store")
@@ -58,24 +60,27 @@ def main() -> None:
             (d / "patram_small" / p).parent.mkdir(parents=True, exist_ok=True)
             (d / "patram_small" / p).write_bytes(b)
         (d / "dataset-metadata.json").write_text(json.dumps(
-            {"id": f"{user}/{SLUG_DATA}", "title": SLUG_DATA, "licenses": [{"name": "other"}]}))
-        exists = f"{user}/{SLUG_DATA}" in kaggle("datasets", "list", "-m", "--search", SLUG_DATA)
+            {"id": f"{user}/{a.data}", "title": a.data, "licenses": [{"name": "other"}]}))
+        exists = f"{user}/{a.data}" in kaggle("datasets", "list", "-m", "--search", a.data).split()
         print(kaggle("datasets", *(["version", "-m", "update"] if exists else ["create"]), "-p", str(d), "-r", "zip"))
         for _ in range(40):
             time.sleep(6)
-            if "ready" in kaggle("datasets", "status", f"{user}/{SLUG_DATA}"):
+            if "ready" in kaggle("datasets", "status", f"{user}/{a.data}"):
                 break
         else:
             raise SystemExit("the dataset is still processing; try again")
         k.mkdir()
         job = {"files": big, "split": a.split, "limit": a.limit, "reuse": a.reuse,
-               "max_seconds": int(a.hours * 3600) - 600}
+               "max_seconds": int(a.hours * 3600) - a.margin}
         (k / "run.py").write_text((ROOT / "scripts/kaggle_kernel.py").read_text().replace("__JOB__", json.dumps(job)))
         (k / "kernel-metadata.json").write_text(json.dumps(
             {"id": f"{user}/{a.kernel}", "title": a.kernel, "code_file": "run.py", "language": "python",
              "kernel_type": "script", "is_private": True, "enable_gpu": True, "enable_internet": True,
-             "dataset_sources": [f"{user}/{SLUG_DATA}"]}))
-        print(kaggle("kernels", "push", "-p", str(k), "--accelerator", "NvidiaTeslaT4", "-t", str(int(a.hours * 3600))))
+             "dataset_sources": [f"{user}/{a.data}"]}))
+        out = kaggle("kernels", "push", "-p", str(k), "--accelerator", "NvidiaTeslaT4", "-t", str(int(a.hours * 3600)))
+        print(out)
+        if "successfully pushed" not in out:  # Kaggle reports a full quota or too many sessions with exit code 0
+            raise SystemExit("the notebook was not started")
 
 
 if __name__ == "__main__":
