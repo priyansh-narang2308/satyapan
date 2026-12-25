@@ -54,7 +54,11 @@ def transport(body):
 client = PatramClient(transport=transport)
 client.provenance.update(serving="kaggle/transformers", reuse_images=JOB["reuse"], **{k: info[k] for k in ("gpu", "torch", "transformers")})
 try:
-    log(Runner(WORK, results=OUT / "results").read(JOB["split"], client, JOB["limit"]), "documents read")
+    if JOB["split"] == "deep":
+        from satyapan.deep import read_all
+        log(read_all(WORK, client, OUT / "results" / "deep.jsonl"), "documents read in depth")
+    else:
+        log(Runner(WORK, results=OUT / "results").read(JOB["split"], client, JOB["limit"]), "documents read")
 except BaseException as e:  # keep finished documents, and make the reason visible in the log
     import traceback
     traceback.print_exc()

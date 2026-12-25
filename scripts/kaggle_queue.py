@@ -19,6 +19,7 @@ LANES = [
     [("certify2-b", ["--split", "certify2", "--skip", "80", "--hours", "12"])],
     [("cord-val", ["--split", "cord_val", "--limit", "20", "--hours", "1.5"]),
      ("stress", ["--split", "stress", "--hours", "7"]),
+     ("deep", ["--split", "deep", "--hours", "0.9", "--margin", "120"]),
      ("heldout", ["--split", "test_heldout", "--hours", "11"])],
 ]
 

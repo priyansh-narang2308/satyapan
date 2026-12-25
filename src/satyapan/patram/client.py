@@ -60,20 +60,28 @@ class PatramClient:
         return h.hexdigest()
 
     def ask(self, images: list[bytes], prompt: str, prompt_id: str, max_tokens: int | None = None,
-            image_ids: list[str] | None = None) -> PatramResponse:
+            image_ids: list[str] | None = None, history: list[tuple[str, str]] | None = None) -> PatramResponse:
         """image_ids: stable names for images we derive ourselves. The same crop encodes to different PNG bytes on
-        different machines, so keying it by its bytes would lose the cache when moving from the GPU host."""
+        different machines, so keying it by its bytes would lose the cache when moving from the GPU host.
+        history: earlier (question, answer) pairs about the same images, for a follow-up question."""
         params = dict(DECODING, max_tokens=max_tokens or DECODING["max_tokens"])
-        key = self._key([i.encode() for i in image_ids] if image_ids else images, prompt_id, prompt, params)
+        asked = json.dumps([*history, prompt]) if history else prompt  # without history the key is unchanged
+        key = self._key([i.encode() for i in image_ids] if image_ids else images, prompt_id, asked, params)
         path = self.cache_dir / key[:2] / f"{key}.json"
         if path.exists():
             d = json.loads(path.read_text())
             return PatramResponse(d["text"], d.get("token_logprobs"), d.get("tokens"), d["latency_s"], True, key)
         if self.offline:
             raise LookupError(f"cache miss for {prompt_id} (offline; set PATRAM_URL to run live)")
-        content = [{"type": "image_url", "image_url": {"url": "data:image/png;base64," + base64.b64encode(b).decode()}}
-                   for b in images] + [{"type": "text", "text": prompt}]
-        body = {"model": self.served_name, "messages": [{"role": "user", "content": content}], **params}
+        messages: list[dict] = []
+        for question, answer in [*(history or []), (prompt, None)]:
+            messages.append({"role": "user", "content": [{"type": "text", "text": question}]})
+            if answer is not None:
+                messages.append({"role": "assistant", "content": answer})
+        messages[0]["content"] = [
+            {"type": "image_url", "image_url": {"url": "data:image/png;base64," + base64.b64encode(b).decode()}}
+            for b in images] + messages[0]["content"]
+        body = {"model": self.served_name, "messages": messages, **params}
         t0 = time.time()
         for attempt in range(4):
             if self.transport:
