@@ -8,6 +8,7 @@
 | `DESIGN_SYSTEM.md` | Colours, type, grid and rules |
 | `generate_deck.js`, `notes.js` | Build the deck and the notes |
 | `metrics.py`, `metrics.json` | Compute the results on slides 2, 6, 7 and 8 from the stored evidence |
+| `submission/`, `snapshots.py` | The 15 submission snapshots, and the script that photographs the running app for them |
 | `capture.mjs`, `graphics.py`, `export_pdf.sh` | App photographs, invoice crops and icons, PDF export |
 
 **Fonts.** Install the two files in `assets/fonts` before editing the PowerPoint file. Without them PowerPoint substitutes another font; the layout has room for that, but the PDF is the reference.
