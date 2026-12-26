@@ -1,0 +1,18 @@
+{
+ "evaluated_at": "2026-12-26T15:15:04+00:00",
+ "git_sha": "8ff95d8535e51e87043dae6dd15d9136b7813268",
+ "git_dirty": true,
+ "source": {
+  "model": "bharatgenai/Patram1.5-7B",
+  "revision": "02bef1fe7f87ee19288aacca852a7314567e3d96"
+ },
+ "prompt_version": "v1",
+ "frozen_sha256": "4cc14dc27033da5e2367303b1f7a3e4ce21923e3202b38bc45073cadf77e1f80",
+ "evidence_sha256": "047a8b792471b59ff91711c7ca5a39818fadec71d1cc4d44c51104d5c0fdd2c4",
+ "python": "3.12.12",
+ "packages": {
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "scikit-learn": "1.10.0"
+ }
+}

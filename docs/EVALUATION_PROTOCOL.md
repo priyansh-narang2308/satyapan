@@ -38,6 +38,7 @@ Generation is stratified: every split has exact quotas per scenario and per degr
 - A field whose label is a list or cannot be parsed is left out of every system, and the number left out is reported.
 - **Transfer test:** the risk model and every threshold are the frozen GST ones. Nothing is fitted on receipts. The checks are receipt arithmetic: subtotal, service, discount and tax against the total, and cash minus change against the total, both within 100 rupiah.
 - The questions "is this a tax invoice" and "amount in words" do not apply and are not asked.
+- **Prompts frozen 26 Dec** as `rc1`, unchanged, after 20 `validation` receipts and before any `test` receipt was read.
 - 100 receipts cannot certify 1%: even with no error the 95% upper bound is about 3%. This is a benchmark, not a certification.
 
 ## Systems (all share the same cached Patram responses)

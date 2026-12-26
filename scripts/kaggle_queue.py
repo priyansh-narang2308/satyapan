@@ -18,7 +18,8 @@ from threading import Thread
 ROOT = Path(__file__).resolve().parents[1]
 IST = timezone(timedelta(hours=5, minutes=30))
 LANES = [
-    [("certify2-b", ["--split", "certify2", "--skip", "80", "--hours", "12"])],
+    [("certify2-b", ["--split", "certify2", "--skip", "80", "--hours", "12"]),
+     ("cord-test", ["--split", "cord_test", "--hours", "4"])],   # prompts rc1 frozen on cord_val, 26 Dec
     [("cord-val", ["--split", "cord_val", "--limit", "20", "--hours", "1.5"]),
      ("stress", ["--split", "stress", "--hours", "7"]),
      ("deep", ["--split", "deep", "--hours", "0.9", "--margin", "120"]),

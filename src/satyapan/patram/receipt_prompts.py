@@ -1,4 +1,5 @@
-"""Prompts for the CORD receipt benchmark. Refined on CORD `validation` only, never on `test`."""
+"""Prompts for the CORD receipt benchmark. Refined on CORD `validation` only, never on `test`.
+Frozen as rc1 on 26 Dec after 20 validation receipts, before any test receipt was read."""
 
 VERSION = "rc1"
 AMOUNT = 'as a string, exactly as printed, keeping every dot and comma'

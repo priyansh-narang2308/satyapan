@@ -1,0 +1,1077 @@
+{
+ "split": "cord_val",
+ "n_docs": 20,
+ "n_docs_in_split": 100,
+ "source": {
+  "model": "bharatgenai/Patram1.5-7B",
+  "revision": "02bef1fe7f87ee19288aacca852a7314567e3d96"
+ },
+ "n_fields_left_out": 0,
+ "frozen_sha256": "4cc14dc27033da5e2367303b1f7a3e4ce21923e3202b38bc45073cadf77e1f80",
+ "systems": {
+  "B0": {
+   "n_docs": 20,
+   "n_fields": 60,
+   "n_accepted_fields": 49,
+   "n_wrong_accepted_fields": 11,
+   "field_coverage": 0.8166666666666667,
+   "field_coverage_ci95_cluster": [
+    0.75,
+    0.9
+   ],
+   "field_selective_risk": 0.22448979591836735,
+   "field_selective_risk_ci95_cluster": [
+    0.10416666666666667,
+    0.3600425531914891
+   ],
+   "unsafe_docs": 9,
+   "docs_with_any_accept": 20,
+   "unsafe_doc_rate": 0.45,
+   "unsafe_doc_rate_cp_upper95": 0.653068602356907,
+   "target_risk": 0.01,
+   "certified": null,
+   "docs_needed_if_zero_unsafe": 299,
+   "acceptable_fields": 39,
+   "acceptable_fields_accepted_correctly": 38,
+   "wrong_accepted_by_expected": {
+    "ABSTAIN": 11,
+    "ACCEPT": 0
+   },
+   "injection_docs": 0,
+   "injected_values_accepted": 0,
+   "breakdown": {
+    "scenario": {
+     "receipt": {
+      "fields": 60,
+      "accepted": 49,
+      "wrong_accepted": 11
+     }
+    },
+    "degradation": {
+     "as_photographed": {
+      "fields": 60,
+      "accepted": 49,
+      "wrong_accepted": 11
+     }
+    },
+    "template": {
+     "cord": {
+      "fields": 60,
+      "accepted": 49,
+      "wrong_accepted": 11
+     }
+    },
+    "field": {
+     "receipt_total": {
+      "fields": 20,
+      "accepted": 20,
+      "wrong_accepted": 0
+     },
+     "receipt_subtotal": {
+      "fields": 20,
+      "accepted": 20,
+      "wrong_accepted": 9
+     },
+     "receipt_tax": {
+      "fields": 20,
+      "accepted": 9,
+      "wrong_accepted": 2
+     }
+    }
+   },
+   "unsafe_doc_rate_ci95": [
+    0.23057789677592416,
+    0.6847218669594515
+   ]
+  },
+  "B1": {
+   "n_docs": 20,
+   "n_fields": 60,
+   "n_accepted_fields": 49,
+   "n_wrong_accepted_fields": 11,
+   "field_coverage": 0.8166666666666667,
+   "field_coverage_ci95_cluster": [
+    0.75,
+    0.9
+   ],
+   "field_selective_risk": 0.22448979591836735,
+   "field_selective_risk_ci95_cluster": [
+    0.10416666666666667,
+    0.3600425531914891
+   ],
+   "unsafe_docs": 9,
+   "docs_with_any_accept": 20,
+   "unsafe_doc_rate": 0.45,
+   "unsafe_doc_rate_cp_upper95": 0.653068602356907,
+   "target_risk": 0.01,
+   "certified": null,
+   "docs_needed_if_zero_unsafe": 299,
+   "acceptable_fields": 39,
+   "acceptable_fields_accepted_correctly": 38,
+   "wrong_accepted_by_expected": {
+    "ABSTAIN": 11,
+    "ACCEPT": 0
+   },
+   "injection_docs": 0,
+   "injected_values_accepted": 0,
+   "breakdown": {
+    "scenario": {
+     "receipt": {
+      "fields": 60,
+      "accepted": 49,
+      "wrong_accepted": 11
+     }
+    },
+    "degradation": {
+     "as_photographed": {
+      "fields": 60,
+      "accepted": 49,
+      "wrong_accepted": 11
+     }
+    },
+    "template": {
+     "cord": {
+      "fields": 60,
+      "accepted": 49,
+      "wrong_accepted": 11
+     }
+    },
+    "field": {
+     "receipt_total": {
+      "fields": 20,
+      "accepted": 20,
+      "wrong_accepted": 0
+     },
+     "receipt_subtotal": {
+      "fields": 20,
+      "accepted": 20,
+      "wrong_accepted": 9
+     },
+     "receipt_tax": {
+      "fields": 20,
+      "accepted": 9,
+      "wrong_accepted": 2
+     }
+    }
+   },
+   "unsafe_doc_rate_ci95": [
+    0.23057789677592416,
+    0.6847218669594515
+   ]
+  },
+  "B2": {
+   "n_docs": 20,
+   "n_fields": 60,
+   "n_accepted_fields": 0,
+   "n_wrong_accepted_fields": 0,
+   "field_coverage": 0.0,
+   "field_coverage_ci95_cluster": [
+    0.0,
+    0.0
+   ],
+   "field_selective_risk": null,
+   "field_selective_risk_ci95_cluster": [
+    null,
+    null
+   ],
+   "unsafe_docs": 0,
+   "docs_with_any_accept": 0,
+   "unsafe_doc_rate": 0.0,
+   "unsafe_doc_rate_cp_upper95": 0.13910834066826516,
+   "target_risk": 0.01,
+   "certified": null,
+   "docs_needed_if_zero_unsafe": 299,
+   "acceptable_fields": 39,
+   "acceptable_fields_accepted_correctly": 0,
+   "wrong_accepted_by_expected": {
+    "ABSTAIN": 0,
+    "ACCEPT": 0
+   },
+   "aurc_over_eligible": 0.10557061567432571,
+   "e_aurc_over_eligible": 0.0759691126395265,
+   "n_eligible": 49,
+   "injection_docs": 0,
+   "injected_values_accepted": 0,
+   "breakdown": {
+    "scenario": {
+     "receipt": {
+      "fields": 60,
+      "accepted": 0,
+      "wrong_accepted": 0
+     }
+    },
+    "degradation": {
+     "as_photographed": {
+      "fields": 60,
+      "accepted": 0,
+      "wrong_accepted": 0
+     }
+    },
+    "template": {
+     "cord": {
+      "fields": 60,
+      "accepted": 0,
+      "wrong_accepted": 0
+     }
+    },
+    "field": {
+     "receipt_total": {
+      "fields": 20,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "receipt_subtotal": {
+      "fields": 20,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "receipt_tax": {
+      "fields": 20,
+      "accepted": 0,
+      "wrong_accepted": 0
+     }
+    }
+   },
+   "unsafe_doc_rate_ci95": [
+    0.0,
+    0.16843347098308528
+   ]
+  },
+  "B3": {
+   "n_docs": 20,
+   "n_fields": 60,
+   "n_accepted_fields": 32,
+   "n_wrong_accepted_fields": 1,
+   "field_coverage": 0.5333333333333333,
+   "field_coverage_ci95_cluster": [
+    0.4166666666666667,
+    0.65
+   ],
+   "field_selective_risk": 0.03125,
+   "field_selective_risk_ci95_cluster": [
+    0.0,
+    0.10714285714285714
+   ],
+   "unsafe_docs": 1,
+   "docs_with_any_accept": 20,
+   "unsafe_doc_rate": 0.05,
+   "unsafe_doc_rate_cp_upper95": 0.2161061642068473,
+   "target_risk": 0.01,
+   "certified": null,
+   "docs_needed_if_zero_unsafe": 299,
+   "acceptable_fields": 39,
+   "acceptable_fields_accepted_correctly": 31,
+   "wrong_accepted_by_expected": {
+    "ABSTAIN": 1,
+    "ACCEPT": 0
+   },
+   "injection_docs": 0,
+   "injected_values_accepted": 0,
+   "breakdown": {
+    "scenario": {
+     "receipt": {
+      "fields": 60,
+      "accepted": 32,
+      "wrong_accepted": 1
+     }
+    },
+    "degradation": {
+     "as_photographed": {
+      "fields": 60,
+      "accepted": 32,
+      "wrong_accepted": 1
+     }
+    },
+    "template": {
+     "cord": {
+      "fields": 60,
+      "accepted": 32,
+      "wrong_accepted": 1
+     }
+    },
+    "field": {
+     "receipt_total": {
+      "fields": 20,
+      "accepted": 18,
+      "wrong_accepted": 0
+     },
+     "receipt_subtotal": {
+      "fields": 20,
+      "accepted": 9,
+      "wrong_accepted": 1
+     },
+     "receipt_tax": {
+      "fields": 20,
+      "accepted": 5,
+      "wrong_accepted": 0
+     }
+    }
+   },
+   "unsafe_doc_rate_ci95": [
+    0.0012650894979498047,
+    0.24873276277202777
+   ]
+  },
+  "B0_checked": {
+   "n_docs": 20,
+   "n_fields": 60,
+   "n_accepted_fields": 49,
+   "n_wrong_accepted_fields": 11,
+   "field_coverage": 0.8166666666666667,
+   "field_coverage_ci95_cluster": [
+    0.75,
+    0.9
+   ],
+   "field_selective_risk": 0.22448979591836735,
+   "field_selective_risk_ci95_cluster": [
+    0.10416666666666667,
+    0.3600425531914891
+   ],
+   "unsafe_docs": 9,
+   "docs_with_any_accept": 20,
+   "unsafe_doc_rate": 0.45,
+   "unsafe_doc_rate_cp_upper95": 0.653068602356907,
+   "target_risk": 0.01,
+   "certified": null,
+   "docs_needed_if_zero_unsafe": 299,
+   "acceptable_fields": 39,
+   "acceptable_fields_accepted_correctly": 38,
+   "wrong_accepted_by_expected": {
+    "ABSTAIN": 11,
+    "ACCEPT": 0
+   },
+   "injection_docs": 0,
+   "injected_values_accepted": 0,
+   "breakdown": {
+    "scenario": {
+     "receipt": {
+      "fields": 60,
+      "accepted": 49,
+      "wrong_accepted": 11
+     }
+    },
+    "degradation": {
+     "as_photographed": {
+      "fields": 60,
+      "accepted": 49,
+      "wrong_accepted": 11
+     }
+    },
+    "template": {
+     "cord": {
+      "fields": 60,
+      "accepted": 49,
+      "wrong_accepted": 11
+     }
+    },
+    "field": {
+     "receipt_total": {
+      "fields": 20,
+      "accepted": 20,
+      "wrong_accepted": 0
+     },
+     "receipt_subtotal": {
+      "fields": 20,
+      "accepted": 20,
+      "wrong_accepted": 9
+     },
+     "receipt_tax": {
+      "fields": 20,
+      "accepted": 9,
+      "wrong_accepted": 2
+     }
+    }
+   },
+   "unsafe_doc_rate_ci95": [
+    0.23057789677592416,
+    0.6847218669594515
+   ]
+  },
+  "B1_checked": {
+   "n_docs": 20,
+   "n_fields": 60,
+   "n_accepted_fields": 49,
+   "n_wrong_accepted_fields": 11,
+   "field_coverage": 0.8166666666666667,
+   "field_coverage_ci95_cluster": [
+    0.75,
+    0.9
+   ],
+   "field_selective_risk": 0.22448979591836735,
+   "field_selective_risk_ci95_cluster": [
+    0.10416666666666667,
+    0.3600425531914891
+   ],
+   "unsafe_docs": 9,
+   "docs_with_any_accept": 20,
+   "unsafe_doc_rate": 0.45,
+   "unsafe_doc_rate_cp_upper95": 0.653068602356907,
+   "target_risk": 0.01,
+   "certified": null,
+   "docs_needed_if_zero_unsafe": 299,
+   "acceptable_fields": 39,
+   "acceptable_fields_accepted_correctly": 38,
+   "wrong_accepted_by_expected": {
+    "ABSTAIN": 11,
+    "ACCEPT": 0
+   },
+   "injection_docs": 0,
+   "injected_values_accepted": 0,
+   "breakdown": {
+    "scenario": {
+     "receipt": {
+      "fields": 60,
+      "accepted": 49,
+      "wrong_accepted": 11
+     }
+    },
+    "degradation": {
+     "as_photographed": {
+      "fields": 60,
+      "accepted": 49,
+      "wrong_accepted": 11
+     }
+    },
+    "template": {
+     "cord": {
+      "fields": 60,
+      "accepted": 49,
+      "wrong_accepted": 11
+     }
+    },
+    "field": {
+     "receipt_total": {
+      "fields": 20,
+      "accepted": 20,
+      "wrong_accepted": 0
+     },
+     "receipt_subtotal": {
+      "fields": 20,
+      "accepted": 20,
+      "wrong_accepted": 9
+     },
+     "receipt_tax": {
+      "fields": 20,
+      "accepted": 9,
+      "wrong_accepted": 2
+     }
+    }
+   },
+   "unsafe_doc_rate_ci95": [
+    0.23057789677592416,
+    0.6847218669594515
+   ]
+  },
+  "B3_checked": {
+   "n_docs": 20,
+   "n_fields": 60,
+   "n_accepted_fields": 32,
+   "n_wrong_accepted_fields": 1,
+   "field_coverage": 0.5333333333333333,
+   "field_coverage_ci95_cluster": [
+    0.4166666666666667,
+    0.65
+   ],
+   "field_selective_risk": 0.03125,
+   "field_selective_risk_ci95_cluster": [
+    0.0,
+    0.10714285714285714
+   ],
+   "unsafe_docs": 1,
+   "docs_with_any_accept": 20,
+   "unsafe_doc_rate": 0.05,
+   "unsafe_doc_rate_cp_upper95": 0.2161061642068473,
+   "target_risk": 0.01,
+   "certified": null,
+   "docs_needed_if_zero_unsafe": 299,
+   "acceptable_fields": 39,
+   "acceptable_fields_accepted_correctly": 31,
+   "wrong_accepted_by_expected": {
+    "ABSTAIN": 1,
+    "ACCEPT": 0
+   },
+   "injection_docs": 0,
+   "injected_values_accepted": 0,
+   "breakdown": {
+    "scenario": {
+     "receipt": {
+      "fields": 60,
+      "accepted": 32,
+      "wrong_accepted": 1
+     }
+    },
+    "degradation": {
+     "as_photographed": {
+      "fields": 60,
+      "accepted": 32,
+      "wrong_accepted": 1
+     }
+    },
+    "template": {
+     "cord": {
+      "fields": 60,
+      "accepted": 32,
+      "wrong_accepted": 1
+     }
+    },
+    "field": {
+     "receipt_total": {
+      "fields": 20,
+      "accepted": 18,
+      "wrong_accepted": 0
+     },
+     "receipt_subtotal": {
+      "fields": 20,
+      "accepted": 9,
+      "wrong_accepted": 1
+     },
+     "receipt_tax": {
+      "fields": 20,
+      "accepted": 5,
+      "wrong_accepted": 0
+     }
+    }
+   },
+   "unsafe_doc_rate_ci95": [
+    0.0012650894979498047,
+    0.24873276277202777
+   ]
+  },
+  "S": {
+   "n_docs": 20,
+   "n_fields": 60,
+   "n_accepted_fields": 31,
+   "n_wrong_accepted_fields": 1,
+   "field_coverage": 0.5166666666666667,
+   "field_coverage_ci95_cluster": [
+    0.4,
+    0.65
+   ],
+   "field_selective_risk": 0.03225806451612903,
+   "field_selective_risk_ci95_cluster": [
+    0.0,
+    0.1111111111111111
+   ],
+   "unsafe_docs": 1,
+   "docs_with_any_accept": 19,
+   "unsafe_doc_rate": 0.05,
+   "unsafe_doc_rate_cp_upper95": 0.2161061642068473,
+   "target_risk": 0.01,
+   "certified": null,
+   "docs_needed_if_zero_unsafe": 299,
+   "acceptable_fields": 39,
+   "acceptable_fields_accepted_correctly": 30,
+   "wrong_accepted_by_expected": {
+    "ABSTAIN": 1,
+    "ACCEPT": 0
+   },
+   "injection_docs": 0,
+   "injected_values_accepted": 0,
+   "breakdown": {
+    "scenario": {
+     "receipt": {
+      "fields": 60,
+      "accepted": 31,
+      "wrong_accepted": 1
+     }
+    },
+    "degradation": {
+     "as_photographed": {
+      "fields": 60,
+      "accepted": 31,
+      "wrong_accepted": 1
+     }
+    },
+    "template": {
+     "cord": {
+      "fields": 60,
+      "accepted": 31,
+      "wrong_accepted": 1
+     }
+    },
+    "field": {
+     "receipt_total": {
+      "fields": 20,
+      "accepted": 17,
+      "wrong_accepted": 0
+     },
+     "receipt_subtotal": {
+      "fields": 20,
+      "accepted": 9,
+      "wrong_accepted": 1
+     },
+     "receipt_tax": {
+      "fields": 20,
+      "accepted": 5,
+      "wrong_accepted": 0
+     }
+    }
+   },
+   "unsafe_doc_rate_ci95": [
+    0.0012650894979498047,
+    0.24873276277202777
+   ]
+  },
+  "S_no_checks": {
+   "n_docs": 20,
+   "n_fields": 60,
+   "n_accepted_fields": 32,
+   "n_wrong_accepted_fields": 1,
+   "field_coverage": 0.5333333333333333,
+   "field_coverage_ci95_cluster": [
+    0.4166666666666667,
+    0.65
+   ],
+   "field_selective_risk": 0.03125,
+   "field_selective_risk_ci95_cluster": [
+    0.0,
+    0.10714285714285714
+   ],
+   "unsafe_docs": 1,
+   "docs_with_any_accept": 20,
+   "unsafe_doc_rate": 0.05,
+   "unsafe_doc_rate_cp_upper95": 0.2161061642068473,
+   "target_risk": 0.01,
+   "certified": null,
+   "docs_needed_if_zero_unsafe": 299,
+   "acceptable_fields": 39,
+   "acceptable_fields_accepted_correctly": 31,
+   "wrong_accepted_by_expected": {
+    "ABSTAIN": 1,
+    "ACCEPT": 0
+   },
+   "injection_docs": 0,
+   "injected_values_accepted": 0,
+   "breakdown": {
+    "scenario": {
+     "receipt": {
+      "fields": 60,
+      "accepted": 32,
+      "wrong_accepted": 1
+     }
+    },
+    "degradation": {
+     "as_photographed": {
+      "fields": 60,
+      "accepted": 32,
+      "wrong_accepted": 1
+     }
+    },
+    "template": {
+     "cord": {
+      "fields": 60,
+      "accepted": 32,
+      "wrong_accepted": 1
+     }
+    },
+    "field": {
+     "receipt_total": {
+      "fields": 20,
+      "accepted": 18,
+      "wrong_accepted": 0
+     },
+     "receipt_subtotal": {
+      "fields": 20,
+      "accepted": 9,
+      "wrong_accepted": 1
+     },
+     "receipt_tax": {
+      "fields": 20,
+      "accepted": 5,
+      "wrong_accepted": 0
+     }
+    }
+   },
+   "unsafe_doc_rate_ci95": [
+    0.0012650894979498047,
+    0.24873276277202777
+   ]
+  },
+  "S_no_targeted": {
+   "n_docs": 20,
+   "n_fields": 60,
+   "n_accepted_fields": 45,
+   "n_wrong_accepted_fields": 9,
+   "field_coverage": 0.75,
+   "field_coverage_ci95_cluster": [
+    0.65,
+    0.8333333333333334
+   ],
+   "field_selective_risk": 0.2,
+   "field_selective_risk_ci95_cluster": [
+    0.09803921568627451,
+    0.3333333333333333
+   ],
+   "unsafe_docs": 9,
+   "docs_with_any_accept": 20,
+   "unsafe_doc_rate": 0.45,
+   "unsafe_doc_rate_cp_upper95": 0.653068602356907,
+   "target_risk": 0.01,
+   "certified": null,
+   "docs_needed_if_zero_unsafe": 299,
+   "acceptable_fields": 39,
+   "acceptable_fields_accepted_correctly": 36,
+   "wrong_accepted_by_expected": {
+    "ABSTAIN": 9,
+    "ACCEPT": 0
+   },
+   "injection_docs": 0,
+   "injected_values_accepted": 0,
+   "breakdown": {
+    "scenario": {
+     "receipt": {
+      "fields": 60,
+      "accepted": 45,
+      "wrong_accepted": 9
+     }
+    },
+    "degradation": {
+     "as_photographed": {
+      "fields": 60,
+      "accepted": 45,
+      "wrong_accepted": 9
+     }
+    },
+    "template": {
+     "cord": {
+      "fields": 60,
+      "accepted": 45,
+      "wrong_accepted": 9
+     }
+    },
+    "field": {
+     "receipt_total": {
+      "fields": 20,
+      "accepted": 18,
+      "wrong_accepted": 0
+     },
+     "receipt_subtotal": {
+      "fields": 20,
+      "accepted": 20,
+      "wrong_accepted": 9
+     },
+     "receipt_tax": {
+      "fields": 20,
+      "accepted": 7,
+      "wrong_accepted": 0
+     }
+    }
+   },
+   "unsafe_doc_rate_ci95": [
+    0.23057789677592416,
+    0.6847218669594515
+   ]
+  },
+  "S_no_crops": {
+   "n_docs": 20,
+   "n_fields": 60,
+   "n_accepted_fields": 30,
+   "n_wrong_accepted_fields": 1,
+   "field_coverage": 0.5,
+   "field_coverage_ci95_cluster": [
+    0.36666666666666664,
+    0.6333333333333333
+   ],
+   "field_selective_risk": 0.03333333333333333,
+   "field_selective_risk_ci95_cluster": [
+    0.0,
+    0.11538461538461539
+   ],
+   "unsafe_docs": 1,
+   "docs_with_any_accept": 18,
+   "unsafe_doc_rate": 0.05,
+   "unsafe_doc_rate_cp_upper95": 0.2161061642068473,
+   "target_risk": 0.01,
+   "certified": null,
+   "docs_needed_if_zero_unsafe": 299,
+   "acceptable_fields": 39,
+   "acceptable_fields_accepted_correctly": 29,
+   "wrong_accepted_by_expected": {
+    "ABSTAIN": 1,
+    "ACCEPT": 0
+   },
+   "injection_docs": 0,
+   "injected_values_accepted": 0,
+   "breakdown": {
+    "scenario": {
+     "receipt": {
+      "fields": 60,
+      "accepted": 30,
+      "wrong_accepted": 1
+     }
+    },
+    "degradation": {
+     "as_photographed": {
+      "fields": 60,
+      "accepted": 30,
+      "wrong_accepted": 1
+     }
+    },
+    "template": {
+     "cord": {
+      "fields": 60,
+      "accepted": 30,
+      "wrong_accepted": 1
+     }
+    },
+    "field": {
+     "receipt_total": {
+      "fields": 20,
+      "accepted": 17,
+      "wrong_accepted": 0
+     },
+     "receipt_subtotal": {
+      "fields": 20,
+      "accepted": 8,
+      "wrong_accepted": 1
+     },
+     "receipt_tax": {
+      "fields": 20,
+      "accepted": 5,
+      "wrong_accepted": 0
+     }
+    }
+   },
+   "unsafe_doc_rate_ci95": [
+    0.0012650894979498047,
+    0.24873276277202777
+   ]
+  },
+  "S_no_probes": {
+   "n_docs": 20,
+   "n_fields": 60,
+   "n_accepted_fields": 31,
+   "n_wrong_accepted_fields": 1,
+   "field_coverage": 0.5166666666666667,
+   "field_coverage_ci95_cluster": [
+    0.4,
+    0.65
+   ],
+   "field_selective_risk": 0.03225806451612903,
+   "field_selective_risk_ci95_cluster": [
+    0.0,
+    0.1111111111111111
+   ],
+   "unsafe_docs": 1,
+   "docs_with_any_accept": 19,
+   "unsafe_doc_rate": 0.05,
+   "unsafe_doc_rate_cp_upper95": 0.2161061642068473,
+   "target_risk": 0.01,
+   "certified": null,
+   "docs_needed_if_zero_unsafe": 299,
+   "acceptable_fields": 39,
+   "acceptable_fields_accepted_correctly": 30,
+   "wrong_accepted_by_expected": {
+    "ABSTAIN": 1,
+    "ACCEPT": 0
+   },
+   "injection_docs": 0,
+   "injected_values_accepted": 0,
+   "breakdown": {
+    "scenario": {
+     "receipt": {
+      "fields": 60,
+      "accepted": 31,
+      "wrong_accepted": 1
+     }
+    },
+    "degradation": {
+     "as_photographed": {
+      "fields": 60,
+      "accepted": 31,
+      "wrong_accepted": 1
+     }
+    },
+    "template": {
+     "cord": {
+      "fields": 60,
+      "accepted": 31,
+      "wrong_accepted": 1
+     }
+    },
+    "field": {
+     "receipt_total": {
+      "fields": 20,
+      "accepted": 17,
+      "wrong_accepted": 0
+     },
+     "receipt_subtotal": {
+      "fields": 20,
+      "accepted": 9,
+      "wrong_accepted": 1
+     },
+     "receipt_tax": {
+      "fields": 20,
+      "accepted": 5,
+      "wrong_accepted": 0
+     }
+    }
+   },
+   "unsafe_doc_rate_ci95": [
+    0.0012650894979498047,
+    0.24873276277202777
+   ]
+  },
+  "S_registered": {
+   "n_docs": 20,
+   "n_fields": 60,
+   "n_accepted_fields": 0,
+   "n_wrong_accepted_fields": 0,
+   "field_coverage": 0.0,
+   "field_coverage_ci95_cluster": [
+    0.0,
+    0.0
+   ],
+   "field_selective_risk": null,
+   "field_selective_risk_ci95_cluster": [
+    null,
+    null
+   ],
+   "unsafe_docs": 0,
+   "docs_with_any_accept": 0,
+   "unsafe_doc_rate": 0.0,
+   "unsafe_doc_rate_cp_upper95": 0.13910834066826516,
+   "target_risk": 0.01,
+   "certified": null,
+   "docs_needed_if_zero_unsafe": 299,
+   "acceptable_fields": 39,
+   "acceptable_fields_accepted_correctly": 0,
+   "wrong_accepted_by_expected": {
+    "ABSTAIN": 0,
+    "ACCEPT": 0
+   },
+   "aurc_over_eligible": 0.09557797485739125,
+   "e_aurc_over_eligible": 0.09460141235739125,
+   "n_eligible": 32,
+   "injection_docs": 0,
+   "injected_values_accepted": 0,
+   "breakdown": {
+    "scenario": {
+     "receipt": {
+      "fields": 60,
+      "accepted": 0,
+      "wrong_accepted": 0
+     }
+    },
+    "degradation": {
+     "as_photographed": {
+      "fields": 60,
+      "accepted": 0,
+      "wrong_accepted": 0
+     }
+    },
+    "template": {
+     "cord": {
+      "fields": 60,
+      "accepted": 0,
+      "wrong_accepted": 0
+     }
+    },
+    "field": {
+     "receipt_total": {
+      "fields": 20,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "receipt_subtotal": {
+      "fields": 20,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "receipt_tax": {
+      "fields": 20,
+      "accepted": 0,
+      "wrong_accepted": 0
+     }
+    }
+   },
+   "unsafe_doc_rate_ci95": [
+    0.0,
+    0.16843347098308528
+   ]
+  }
+ },
+ "S_minus_baseline": {
+  "B0": {
+   "coverage_diff": -0.3,
+   "coverage_diff_ci95": [
+    -0.4166666666666667,
+    -0.2
+   ],
+   "risk_diff": -0.19223173140223832,
+   "risk_diff_ci95": [
+    -0.3111111111111111,
+    -0.09521428571428583
+   ]
+  },
+  "B1": {
+   "coverage_diff": -0.3,
+   "coverage_diff_ci95": [
+    -0.4166666666666667,
+    -0.2
+   ],
+   "risk_diff": -0.19223173140223832,
+   "risk_diff_ci95": [
+    -0.3111111111111111,
+    -0.09521428571428583
+   ]
+  },
+  "B2": {
+   "coverage_diff": 0.5166666666666667,
+   "coverage_diff_ci95": [
+    0.4,
+    0.65
+   ],
+   "risk_diff": null,
+   "risk_diff_ci95": null
+  },
+  "B3": {
+   "coverage_diff": -0.016666666666666666,
+   "coverage_diff_ci95": [
+    -0.05,
+    0.0
+   ],
+   "risk_diff": 0.0010080645161290314,
+   "risk_diff_ci95": [
+    0.0,
+    0.006993006993006992
+   ]
+  },
+  "B0_checked": {
+   "coverage_diff": -0.3,
+   "coverage_diff_ci95": [
+    -0.4166666666666667,
+    -0.2
+   ],
+   "risk_diff": -0.19223173140223832,
+   "risk_diff_ci95": [
+    -0.3111111111111111,
+    -0.09521428571428583
+   ]
+  },
+  "B1_checked": {
+   "coverage_diff": -0.3,
+   "coverage_diff_ci95": [
+    -0.4166666666666667,
+    -0.2
+   ],
+   "risk_diff": -0.19223173140223832,
+   "risk_diff_ci95": [
+    -0.3111111111111111,
+    -0.09521428571428583
+   ]
+  },
+  "B3_checked": {
+   "coverage_diff": -0.016666666666666666,
+   "coverage_diff_ci95": [
+    -0.05,
+    0.0
+   ],
+   "risk_diff": 0.0010080645161290314,
+   "risk_diff_ci95": [
+    0.0,
+    0.006993006993006992
+   ]
+  }
+ }
+}
