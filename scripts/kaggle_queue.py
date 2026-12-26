@@ -1,13 +1,15 @@
 """Start several Patram runs on Kaggle, two at a time, once the weekly GPU quota has reset.
 
 usage: PYTHONPATH=src python scripts/kaggle_queue.py --after 2026-12-26T05:31 --out <folder>
-Each lane is one GPU session after another. A run that already has a notebook is never pushed again, so the queue can be
-restarted. Evidence is downloaded when a run ends. Nothing is scored here.
+Each lane is one GPU session after another. A run that already has a notebook is not pushed again, so the queue can be
+restarted. The one exception: a run that failed before reading a single document is pushed again, up to 6 times. The links
+to the weights last about an hour, and the wait for a GPU can be longer. Evidence is downloaded when a run ends. Nothing is scored here.
 """
 import argparse
 import json
 import subprocess
 import sys
+import tempfile
 import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -39,14 +41,32 @@ def state(ref: str) -> str:
     return "unknown"
 
 
+def push(name: str, args: list[str]) -> None:
+    r = subprocess.run([sys.executable, "scripts/kaggle_run.py", *args, "--kernel", f"satyapan-patram-{name}",
+                        "--data", f"satyapan-input-{name}"], cwd=ROOT, capture_output=True, text=True)
+    log(name, "started" if r.returncode == 0 else "not started, trying again: " + r.stderr.strip()[-160:].split("http")[0])
+
+
+def read_nothing(ref: str) -> bool:
+    """True only if the output was downloaded, has a log, and holds no document. No internet counts as False."""
+    with tempfile.TemporaryDirectory() as t:
+        r = subprocess.run(["uvx", "kaggle", "kernels", "output", ref, "-p", t, "--file-pattern", "^(?!.*raw_cache).*$"],
+                           capture_output=True)
+        return r.returncode == 0 and any(Path(t).rglob("*.log")) and not any(Path(t).rglob("*.jsonl"))
+
+
 def lane(jobs, user: str, out: Path) -> None:
     for name, args in jobs:
-        ref, seen = f"{user}/satyapan-patram-{name}", None
-        while (s := state(ref)) not in ("done", "failed"):
-            if s == "none":
-                r = subprocess.run([sys.executable, "scripts/kaggle_run.py", *args, "--kernel", f"satyapan-patram-{name}",
-                                    "--data", f"satyapan-input-{name}"], cwd=ROOT, capture_output=True, text=True)
-                log(name, "started" if r.returncode == 0 else "not started, trying again: " + r.stderr.strip()[-160:].split("http")[0])
+        ref, seen, again = f"{user}/satyapan-patram-{name}", None, 0
+        while (s := state(ref)) != "done":
+            if s == "failed":
+                if again == 6 or not read_nothing(ref):
+                    break
+                again += 1
+                log(name, "failed before reading anything; pushing again with fresh links, attempt", again)
+                push(name, args)
+            elif s == "none":
+                push(name, args)
             elif s != seen:
                 log(name, s)
             seen = s
