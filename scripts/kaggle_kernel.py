@@ -1,10 +1,12 @@
 """Runs inside a private Kaggle notebook (2x T4). Started by scripts/kaggle_run.py; do not run it by hand."""
+import hashlib
 import json
 import os
 import shutil
 import subprocess
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 START = time.time()
@@ -29,6 +31,26 @@ from patram_server import PatramModel, fetch, two_gpu_map  # noqa: E402
 
 model_dir = Path("/tmp/patram")
 shutil.copytree(DATA / "patram_small", model_dir, dirs_exist_ok=True)
+
+
+def stored(f) -> bool:
+    """Use the private copy of a weight file, after checking its sha256 again."""
+    src = next((d / f["path"] for d in Path("/kaggle/input").rglob("patram_weights") if (d / f["path"]).exists()), None)
+    if src is None:
+        return False
+    h = hashlib.sha256()
+    with open(src, "rb") as s:
+        while chunk := s.read(1 << 24):
+            h.update(chunk)
+    if h.hexdigest() != f["sha256"]:
+        raise RuntimeError(f"{f['path']}: the stored copy does not match the pinned revision")
+    (model_dir / f["path"]).symlink_to(src)
+    return True
+
+
+with ThreadPoolExecutor(4) as ex:
+    kept = list(ex.map(stored, JOB["files"]))
+log(sum(kept), "of", len(kept), "weight files from the private copy")
 log(fetch(JOB["files"], str(model_dir)))
 model = PatramModel(str(model_dir), device_map=two_gpu_map(), reuse_images=JOB["reuse"])
 info = model.info()

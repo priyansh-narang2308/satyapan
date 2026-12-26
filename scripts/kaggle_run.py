@@ -4,7 +4,8 @@ usage: PYTHONPATH=src python scripts/kaggle_run.py --split dev --limit 20 --hour
 Then:  uvx kaggle kernels status <user>/satyapan-patram-read
        uvx kaggle kernels output <user>/satyapan-patram-read -p <folder>
 Uploads our code, synthetic images and the model's small files as a private dataset. The notebook fetches the weights
-through links that expire, and checks their sha256.
+from the private copy made by scripts/kaggle_weights.py if there is one, otherwise through links that expire. Both are
+checked against the sha256 of the pinned revision.
 """
 import argparse
 import json
@@ -19,6 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "serving"), str(ROOT / "scripts")]
 from hf_links import signed_files  # noqa: E402
 
+WEIGHTS = "satyapan-patram-weights"
 SLUG_DATA, SLUG_KERNEL = "satyapan-patram-input", "satyapan-patram-read"
 
 
@@ -70,13 +72,19 @@ def main() -> None:
         else:
             raise SystemExit("the dataset is still processing; try again")
         k.mkdir()
+        try:
+            stored = "COMPLETE" in kaggle("kernels", "status", f"{user}/{WEIGHTS}").upper()
+        except SystemExit:
+            stored = False
+        print("weights:", "private copy on Kaggle" if stored else "links that expire")
         job = {"files": big, "split": a.split, "limit": a.limit, "reuse": a.reuse,
                "max_seconds": int(a.hours * 3600) - a.margin}
         (k / "run.py").write_text((ROOT / "scripts/kaggle_kernel.py").read_text().replace("__JOB__", json.dumps(job)))
         (k / "kernel-metadata.json").write_text(json.dumps(
             {"id": f"{user}/{a.kernel}", "title": a.kernel, "code_file": "run.py", "language": "python",
              "kernel_type": "script", "is_private": True, "enable_gpu": True, "enable_internet": True,
-             "dataset_sources": [f"{user}/{a.data}"]}))
+             "dataset_sources": [f"{user}/{a.data}"],
+             "kernel_sources": [f"{user}/{WEIGHTS}"] if stored else []}))
         out = kaggle("kernels", "push", "-p", str(k), "--accelerator", "NvidiaTeslaT4", "-t", str(int(a.hours * 3600)))
         print(out)
         if "successfully pushed" not in out:  # Kaggle reports a full quota or too many sessions with exit code 0
