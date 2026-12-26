@@ -8,7 +8,7 @@ import numpy as np
 import pytest
 
 from satyapan.datagen.invoice import SCORED_FIELDS, make_invoice, manifest_record
-from satyapan.evaluate.runner import Runner, follows_injection, sha
+from satyapan.evaluate.runner import Runner, follows_injection, sha, summary
 from satyapan.evaluate.stats import paired_difference, select_threshold, select_threshold_docs
 from satyapan.evaluate.systems import Row
 from test_pipeline_plumbing import R, Stub
@@ -77,6 +77,15 @@ def test_end_to_end_and_consistent_counts(ran):
 def test_forty_documents_cannot_certify_one_percent(ran):
     s = ran[1]["systems"]["S"]
     assert s["unsafe_docs"] == 0 and s["certified"] is False and s["docs_needed_if_zero_unsafe"] == 299
+
+
+def test_second_attempt_also_reports_the_975_bound(ran):
+    run, _ = ran
+    assert run.read("certify2", build(run.root, "certify2", 10, 3)) == 10
+    rep = run.evaluate("certify2")
+    s = rep["systems"]["S"]
+    assert s["unsafe_docs"] == 0 and s["unsafe_doc_rate_cp_upper975"] == pytest.approx(1 - 0.025 ** (1 / 10))
+    assert "97.5%" in summary(rep) and "97.5%" not in summary(run.evaluate("certify"))
 
 
 def test_read_resumes_and_evaluate_is_repeatable(ran):

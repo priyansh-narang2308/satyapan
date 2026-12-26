@@ -30,7 +30,7 @@ from importlib.metadata import version
 from pathlib import Path
 
 from satyapan.decide.evidence import DocumentEvidence, normalise
-from satyapan.evaluate.stats import certify, cp_interval, paired_difference, risk_coverage
+from satyapan.evaluate.stats import certify, cp_interval, cp_upper, paired_difference, risk_coverage
 from satyapan.evaluate.systems import Row, apply, fit
 from satyapan.patram.client import MODEL_ID, MODEL_REVISION, PatramClient
 from satyapan.patram.prompts import VERSION as PROMPT_VERSION
@@ -155,6 +155,9 @@ class Runner:
                   "frozen_sha256": frozen["frozen_sha256"],
                   "systems": {n: self._metrics(rows, recs, frozen["alpha"]) for n, rows in systems.items()},
                   "S_minus_baseline": {b: self._paired(systems["S"], systems[b]) for b in ("B0", "B1", "B2", "B3", "B0_checked", "B1_checked", "B3_checked")}}
+        if split == "certify2":            # a second try: the plan asks for 97.5% as well
+            for m in report["systems"].values():
+                m["unsafe_doc_rate_cp_upper975"] = cp_upper(m["unsafe_docs"], m["n_docs"], 0.975)
         if split not in CERTIFYING:
             for m in report["systems"].values():
                 m["certified"] = None  # only a certification split can certify
@@ -287,7 +290,8 @@ def summary(report: dict) -> str:
     for n, m in report["systems"].items():
         out.append(f"  {n:14s} accepted {m['n_accepted_fields']}/{m['n_fields']}  wrong {m['n_wrong_accepted_fields']}"
                    f"  unsafe docs {m['unsafe_docs']}/{m['n_docs']} (95% upper bound {m['unsafe_doc_rate_cp_upper95']:.4f})"
-                   f"  certified {m['certified']}")
+                   + (f" (97.5%: {m['unsafe_doc_rate_cp_upper975']:.4f})" if "unsafe_doc_rate_cp_upper975" in m else "")
+                   + f"  certified {m['certified']}")
     return "\n".join(out)
 
 
