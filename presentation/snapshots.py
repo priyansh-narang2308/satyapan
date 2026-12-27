@@ -117,7 +117,7 @@ def main():
             pdf.render(scale=2560 / pdf.get_width()).to_pil().save(OUT / f"{name}.png", optimize=True)
         for name, src in (("10_what_happens_to_one_invoice", "workflow"), ("11_system_architecture", "architecture"),
                           ("12_how_a_field_is_decided", "decision"), ("13_how_it_is_tested", "evaluation"),
-                          ("14_results_400_unseen_invoices", "results")):
+                          ("14_results_400_unseen_invoices", "results"), ("15_safety_against_coverage", "tradeoff")):
             if not want or name in want:
                 frame(b, name, img((ROOT / f"docs/images/{src}.png").read_bytes(), "fig"))
         b.close()
