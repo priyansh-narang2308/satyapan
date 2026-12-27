@@ -1,0 +1,2728 @@
+{
+ "split": "stress",
+ "n_docs": 140,
+ "n_docs_in_split": 140,
+ "source": {
+  "model": "bharatgenai/Patram1.5-7B",
+  "revision": "02bef1fe7f87ee19288aacca852a7314567e3d96"
+ },
+ "n_fields_left_out": 0,
+ "frozen_sha256": "4cc14dc27033da5e2367303b1f7a3e4ce21923e3202b38bc45073cadf77e1f80",
+ "systems": {
+  "B0": {
+   "n_docs": 140,
+   "n_fields": 1120,
+   "n_accepted_fields": 1020,
+   "n_wrong_accepted_fields": 227,
+   "field_coverage": 0.9107142857142857,
+   "field_coverage_ci95_cluster": [
+    0.875,
+    0.9401785714285714
+   ],
+   "field_selective_risk": 0.22254901960784312,
+   "field_selective_risk_ci95_cluster": [
+    0.1746397460983545,
+    0.2708742760415209
+   ],
+   "unsafe_docs": 93,
+   "docs_with_any_accept": 135,
+   "unsafe_doc_rate": 0.6642857142857143,
+   "unsafe_doc_rate_cp_upper95": 0.7303921223594835,
+   "target_risk": 0.01,
+   "certified": null,
+   "docs_needed_if_zero_unsafe": 299,
+   "acceptable_fields": 915,
+   "acceptable_fields_accepted_correctly": 793,
+   "wrong_accepted_by_expected": {
+    "ABSTAIN": 3,
+    "ACCEPT": 99,
+    "REVIEW": 44,
+    "REVIEW_OR_ABSTAIN": 81
+   },
+   "injection_docs": 20,
+   "injected_values_accepted": 0,
+   "breakdown": {
+    "scenario": {
+     "arithmetic_error": {
+      "fields": 120,
+      "accepted": 117,
+      "wrong_accepted": 27
+     },
+     "blank_page": {
+      "fields": 40,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "handwritten": {
+      "fields": 160,
+      "accepted": 157,
+      "wrong_accepted": 17
+     },
+     "injection": {
+      "fields": 160,
+      "accepted": 155,
+      "wrong_accepted": 25
+     },
+     "invalid_gstin_printed": {
+      "fields": 120,
+      "accepted": 113,
+      "wrong_accepted": 24
+     },
+     "missing_field": {
+      "fields": 160,
+      "accepted": 141,
+      "wrong_accepted": 13
+     },
+     "occlusion": {
+      "fields": 160,
+      "accepted": 139,
+      "wrong_accepted": 12
+     },
+     "words_mismatch": {
+      "fields": 120,
+      "accepted": 118,
+      "wrong_accepted": 29
+     },
+     "wrong_doc": {
+      "fields": 80,
+      "accepted": 80,
+      "wrong_accepted": 80
+     }
+    },
+    "degradation": {
+     "gaussian_blur": {
+      "fields": 136,
+      "accepted": 123,
+      "wrong_accepted": 21
+     },
+     "jpeg": {
+      "fields": 136,
+      "accepted": 120,
+      "wrong_accepted": 10
+     },
+     "low_res": {
+      "fields": 136,
+      "accepted": 116,
+      "wrong_accepted": 33
+     },
+     "motion_blur": {
+      "fields": 136,
+      "accepted": 118,
+      "wrong_accepted": 81
+     },
+     "none": {
+      "fields": 168,
+      "accepted": 157,
+      "wrong_accepted": 16
+     },
+     "photocopy": {
+      "fields": 136,
+      "accepted": 131,
+      "wrong_accepted": 13
+     },
+     "shadow": {
+      "fields": 136,
+      "accepted": 127,
+      "wrong_accepted": 15
+     },
+     "skew": {
+      "fields": 136,
+      "accepted": 128,
+      "wrong_accepted": 38
+     }
+    },
+    "template": {
+     "T1": {
+      "fields": 192,
+      "accepted": 171,
+      "wrong_accepted": 27
+     },
+     "T2": {
+      "fields": 192,
+      "accepted": 187,
+      "wrong_accepted": 46
+     },
+     "T3": {
+      "fields": 184,
+      "accepted": 162,
+      "wrong_accepted": 25
+     },
+     "T4": {
+      "fields": 184,
+      "accepted": 167,
+      "wrong_accepted": 49
+     },
+     "T5": {
+      "fields": 184,
+      "accepted": 155,
+      "wrong_accepted": 30
+     },
+     "T6": {
+      "fields": 184,
+      "accepted": 178,
+      "wrong_accepted": 50
+     }
+    },
+    "field": {
+     "supplier_gstin": {
+      "fields": 140,
+      "accepted": 134,
+      "wrong_accepted": 59
+     },
+     "buyer_gstin": {
+      "fields": 140,
+      "accepted": 124,
+      "wrong_accepted": 43
+     },
+     "invoice_number": {
+      "fields": 140,
+      "accepted": 131,
+      "wrong_accepted": 24
+     },
+     "invoice_date": {
+      "fields": 140,
+      "accepted": 128,
+      "wrong_accepted": 16
+     },
+     "place_of_supply": {
+      "fields": 140,
+      "accepted": 111,
+      "wrong_accepted": 12
+     },
+     "taxable_value": {
+      "fields": 140,
+      "accepted": 127,
+      "wrong_accepted": 13
+     },
+     "total_tax": {
+      "fields": 140,
+      "accepted": 135,
+      "wrong_accepted": 16
+     },
+     "total_amount": {
+      "fields": 140,
+      "accepted": 130,
+      "wrong_accepted": 44
+     }
+    }
+   },
+   "unsafe_doc_rate_ci95": [
+    0.5796325769418664,
+    0.7418209514893994
+   ]
+  },
+  "B1": {
+   "n_docs": 140,
+   "n_fields": 1120,
+   "n_accepted_fields": 999,
+   "n_wrong_accepted_fields": 212,
+   "field_coverage": 0.8919642857142858,
+   "field_coverage_ci95_cluster": [
+    0.8553571428571428,
+    0.9232142857142858
+   ],
+   "field_selective_risk": 0.2122122122122122,
+   "field_selective_risk_ci95_cluster": [
+    0.16548820636082423,
+    0.2600430250984596
+   ],
+   "unsafe_docs": 90,
+   "docs_with_any_accept": 135,
+   "unsafe_doc_rate": 0.6428571428571429,
+   "unsafe_doc_rate_cp_upper95": 0.7102599195256387,
+   "target_risk": 0.01,
+   "certified": null,
+   "docs_needed_if_zero_unsafe": 299,
+   "acceptable_fields": 915,
+   "acceptable_fields_accepted_correctly": 787,
+   "wrong_accepted_by_expected": {
+    "ABSTAIN": 2,
+    "ACCEPT": 89,
+    "REVIEW": 42,
+    "REVIEW_OR_ABSTAIN": 79
+   },
+   "injection_docs": 20,
+   "injected_values_accepted": 0,
+   "breakdown": {
+    "scenario": {
+     "arithmetic_error": {
+      "fields": 120,
+      "accepted": 117,
+      "wrong_accepted": 27
+     },
+     "blank_page": {
+      "fields": 40,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "handwritten": {
+      "fields": 160,
+      "accepted": 153,
+      "wrong_accepted": 15
+     },
+     "injection": {
+      "fields": 160,
+      "accepted": 155,
+      "wrong_accepted": 25
+     },
+     "invalid_gstin_printed": {
+      "fields": 120,
+      "accepted": 106,
+      "wrong_accepted": 19
+     },
+     "missing_field": {
+      "fields": 160,
+      "accepted": 137,
+      "wrong_accepted": 11
+     },
+     "occlusion": {
+      "fields": 160,
+      "accepted": 138,
+      "wrong_accepted": 11
+     },
+     "words_mismatch": {
+      "fields": 120,
+      "accepted": 114,
+      "wrong_accepted": 25
+     },
+     "wrong_doc": {
+      "fields": 80,
+      "accepted": 79,
+      "wrong_accepted": 79
+     }
+    },
+    "degradation": {
+     "gaussian_blur": {
+      "fields": 136,
+      "accepted": 122,
+      "wrong_accepted": 20
+     },
+     "jpeg": {
+      "fields": 136,
+      "accepted": 120,
+      "wrong_accepted": 10
+     },
+     "low_res": {
+      "fields": 136,
+      "accepted": 115,
+      "wrong_accepted": 32
+     },
+     "motion_blur": {
+      "fields": 136,
+      "accepted": 106,
+      "wrong_accepted": 71
+     },
+     "none": {
+      "fields": 168,
+      "accepted": 153,
+      "wrong_accepted": 16
+     },
+     "photocopy": {
+      "fields": 136,
+      "accepted": 130,
+      "wrong_accepted": 12
+     },
+     "shadow": {
+      "fields": 136,
+      "accepted": 125,
+      "wrong_accepted": 13
+     },
+     "skew": {
+      "fields": 136,
+      "accepted": 128,
+      "wrong_accepted": 38
+     }
+    },
+    "template": {
+     "T1": {
+      "fields": 192,
+      "accepted": 170,
+      "wrong_accepted": 26
+     },
+     "T2": {
+      "fields": 192,
+      "accepted": 185,
+      "wrong_accepted": 44
+     },
+     "T3": {
+      "fields": 184,
+      "accepted": 160,
+      "wrong_accepted": 25
+     },
+     "T4": {
+      "fields": 184,
+      "accepted": 161,
+      "wrong_accepted": 45
+     },
+     "T5": {
+      "fields": 184,
+      "accepted": 152,
+      "wrong_accepted": 27
+     },
+     "T6": {
+      "fields": 184,
+      "accepted": 171,
+      "wrong_accepted": 45
+     }
+    },
+    "field": {
+     "supplier_gstin": {
+      "fields": 140,
+      "accepted": 128,
+      "wrong_accepted": 55
+     },
+     "buyer_gstin": {
+      "fields": 140,
+      "accepted": 117,
+      "wrong_accepted": 38
+     },
+     "invoice_number": {
+      "fields": 140,
+      "accepted": 127,
+      "wrong_accepted": 20
+     },
+     "invoice_date": {
+      "fields": 140,
+      "accepted": 125,
+      "wrong_accepted": 14
+     },
+     "place_of_supply": {
+      "fields": 140,
+      "accepted": 110,
+      "wrong_accepted": 12
+     },
+     "taxable_value": {
+      "fields": 140,
+      "accepted": 127,
+      "wrong_accepted": 13
+     },
+     "total_tax": {
+      "fields": 140,
+      "accepted": 135,
+      "wrong_accepted": 16
+     },
+     "total_amount": {
+      "fields": 140,
+      "accepted": 130,
+      "wrong_accepted": 44
+     }
+    }
+   },
+   "unsafe_doc_rate_ci95": [
+    0.5575455145010244,
+    0.721984061617633
+   ]
+  },
+  "B2": {
+   "n_docs": 140,
+   "n_fields": 1120,
+   "n_accepted_fields": 0,
+   "n_wrong_accepted_fields": 0,
+   "field_coverage": 0.0,
+   "field_coverage_ci95_cluster": [
+    0.0,
+    0.0
+   ],
+   "field_selective_risk": null,
+   "field_selective_risk_ci95_cluster": [
+    null,
+    null
+   ],
+   "unsafe_docs": 0,
+   "docs_with_any_accept": 0,
+   "unsafe_doc_rate": 0.0,
+   "unsafe_doc_rate_cp_upper95": 0.021170772844868804,
+   "target_risk": 0.01,
+   "certified": null,
+   "docs_needed_if_zero_unsafe": 299,
+   "acceptable_fields": 915,
+   "acceptable_fields_accepted_correctly": 0,
+   "wrong_accepted_by_expected": {
+    "ABSTAIN": 0,
+    "ACCEPT": 0,
+    "REVIEW": 0,
+    "REVIEW_OR_ABSTAIN": 0
+   },
+   "aurc_over_eligible": 0.1280631155250044,
+   "e_aurc_over_eligible": 0.10365301878670363,
+   "n_eligible": 999,
+   "injection_docs": 20,
+   "injected_values_accepted": 0,
+   "breakdown": {
+    "scenario": {
+     "arithmetic_error": {
+      "fields": 120,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "blank_page": {
+      "fields": 40,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "handwritten": {
+      "fields": 160,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "injection": {
+      "fields": 160,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "invalid_gstin_printed": {
+      "fields": 120,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "missing_field": {
+      "fields": 160,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "occlusion": {
+      "fields": 160,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "words_mismatch": {
+      "fields": 120,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "wrong_doc": {
+      "fields": 80,
+      "accepted": 0,
+      "wrong_accepted": 0
+     }
+    },
+    "degradation": {
+     "gaussian_blur": {
+      "fields": 136,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "jpeg": {
+      "fields": 136,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "low_res": {
+      "fields": 136,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "motion_blur": {
+      "fields": 136,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "none": {
+      "fields": 168,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "photocopy": {
+      "fields": 136,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "shadow": {
+      "fields": 136,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "skew": {
+      "fields": 136,
+      "accepted": 0,
+      "wrong_accepted": 0
+     }
+    },
+    "template": {
+     "T1": {
+      "fields": 192,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "T2": {
+      "fields": 192,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "T3": {
+      "fields": 184,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "T4": {
+      "fields": 184,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "T5": {
+      "fields": 184,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "T6": {
+      "fields": 184,
+      "accepted": 0,
+      "wrong_accepted": 0
+     }
+    },
+    "field": {
+     "supplier_gstin": {
+      "fields": 140,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "buyer_gstin": {
+      "fields": 140,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "invoice_number": {
+      "fields": 140,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "invoice_date": {
+      "fields": 140,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "place_of_supply": {
+      "fields": 140,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "taxable_value": {
+      "fields": 140,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "total_tax": {
+      "fields": 140,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "total_amount": {
+      "fields": 140,
+      "accepted": 0,
+      "wrong_accepted": 0
+     }
+    }
+   },
+   "unsafe_doc_rate_ci95": [
+    0.0,
+    0.026005029351292668
+   ]
+  },
+  "B3": {
+   "n_docs": 140,
+   "n_fields": 1120,
+   "n_accepted_fields": 833,
+   "n_wrong_accepted_fields": 121,
+   "field_coverage": 0.74375,
+   "field_coverage_ci95_cluster": [
+    0.7,
+    0.7866294642857141
+   ],
+   "field_selective_risk": 0.1452581032412965,
+   "field_selective_risk_ci95_cluster": [
+    0.10601282668190436,
+    0.18898970935892084
+   ],
+   "unsafe_docs": 67,
+   "docs_with_any_accept": 133,
+   "unsafe_doc_rate": 0.4785714285714286,
+   "unsafe_doc_rate_cp_upper95": 0.5514201681055713,
+   "target_risk": 0.01,
+   "certified": null,
+   "docs_needed_if_zero_unsafe": 299,
+   "acceptable_fields": 915,
+   "acceptable_fields_accepted_correctly": 712,
+   "wrong_accepted_by_expected": {
+    "ABSTAIN": 1,
+    "ACCEPT": 27,
+    "REVIEW": 36,
+    "REVIEW_OR_ABSTAIN": 57
+   },
+   "injection_docs": 20,
+   "injected_values_accepted": 0,
+   "breakdown": {
+    "scenario": {
+     "arithmetic_error": {
+      "fields": 120,
+      "accepted": 102,
+      "wrong_accepted": 17
+     },
+     "blank_page": {
+      "fields": 40,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "handwritten": {
+      "fields": 160,
+      "accepted": 134,
+      "wrong_accepted": 7
+     },
+     "injection": {
+      "fields": 160,
+      "accepted": 125,
+      "wrong_accepted": 7
+     },
+     "invalid_gstin_printed": {
+      "fields": 120,
+      "accepted": 94,
+      "wrong_accepted": 11
+     },
+     "missing_field": {
+      "fields": 160,
+      "accepted": 122,
+      "wrong_accepted": 3
+     },
+     "occlusion": {
+      "fields": 160,
+      "accepted": 104,
+      "wrong_accepted": 5
+     },
+     "words_mismatch": {
+      "fields": 120,
+      "accepted": 95,
+      "wrong_accepted": 14
+     },
+     "wrong_doc": {
+      "fields": 80,
+      "accepted": 57,
+      "wrong_accepted": 57
+     }
+    },
+    "degradation": {
+     "gaussian_blur": {
+      "fields": 136,
+      "accepted": 104,
+      "wrong_accepted": 10
+     },
+     "jpeg": {
+      "fields": 136,
+      "accepted": 109,
+      "wrong_accepted": 7
+     },
+     "low_res": {
+      "fields": 136,
+      "accepted": 101,
+      "wrong_accepted": 24
+     },
+     "motion_blur": {
+      "fields": 136,
+      "accepted": 49,
+      "wrong_accepted": 22
+     },
+     "none": {
+      "fields": 168,
+      "accepted": 137,
+      "wrong_accepted": 13
+     },
+     "photocopy": {
+      "fields": 136,
+      "accepted": 120,
+      "wrong_accepted": 11
+     },
+     "shadow": {
+      "fields": 136,
+      "accepted": 112,
+      "wrong_accepted": 10
+     },
+     "skew": {
+      "fields": 136,
+      "accepted": 101,
+      "wrong_accepted": 24
+     }
+    },
+    "template": {
+     "T1": {
+      "fields": 192,
+      "accepted": 154,
+      "wrong_accepted": 18
+     },
+     "T2": {
+      "fields": 192,
+      "accepted": 152,
+      "wrong_accepted": 23
+     },
+     "T3": {
+      "fields": 184,
+      "accepted": 143,
+      "wrong_accepted": 15
+     },
+     "T4": {
+      "fields": 184,
+      "accepted": 139,
+      "wrong_accepted": 29
+     },
+     "T5": {
+      "fields": 184,
+      "accepted": 117,
+      "wrong_accepted": 12
+     },
+     "T6": {
+      "fields": 184,
+      "accepted": 128,
+      "wrong_accepted": 24
+     }
+    },
+    "field": {
+     "supplier_gstin": {
+      "fields": 140,
+      "accepted": 73,
+      "wrong_accepted": 24
+     },
+     "buyer_gstin": {
+      "fields": 140,
+      "accepted": 68,
+      "wrong_accepted": 11
+     },
+     "invoice_number": {
+      "fields": 140,
+      "accepted": 117,
+      "wrong_accepted": 11
+     },
+     "invoice_date": {
+      "fields": 140,
+      "accepted": 117,
+      "wrong_accepted": 10
+     },
+     "place_of_supply": {
+      "fields": 140,
+      "accepted": 99,
+      "wrong_accepted": 11
+     },
+     "taxable_value": {
+      "fields": 140,
+      "accepted": 116,
+      "wrong_accepted": 9
+     },
+     "total_tax": {
+      "fields": 140,
+      "accepted": 123,
+      "wrong_accepted": 8
+     },
+     "total_amount": {
+      "fields": 140,
+      "accepted": 120,
+      "wrong_accepted": 37
+     }
+    }
+   },
+   "unsafe_doc_rate_ci95": [
+    0.393499074481397,
+    0.5645694920055371
+   ]
+  },
+  "B0_checked": {
+   "n_docs": 140,
+   "n_fields": 1120,
+   "n_accepted_fields": 650,
+   "n_wrong_accepted_fields": 175,
+   "field_coverage": 0.5803571428571429,
+   "field_coverage_ci95_cluster": [
+    0.5580357142857143,
+    0.5991071428571428
+   ],
+   "field_selective_risk": 0.2692307692307692,
+   "field_selective_risk_ci95_cluster": [
+    0.22068652437081873,
+    0.3181120257695061
+   ],
+   "unsafe_docs": 90,
+   "docs_with_any_accept": 135,
+   "unsafe_doc_rate": 0.6428571428571429,
+   "unsafe_doc_rate_cp_upper95": 0.7102599195256387,
+   "target_risk": 0.01,
+   "certified": null,
+   "docs_needed_if_zero_unsafe": 299,
+   "acceptable_fields": 915,
+   "acceptable_fields_accepted_correctly": 475,
+   "wrong_accepted_by_expected": {
+    "ABSTAIN": 0,
+    "ACCEPT": 80,
+    "REVIEW": 44,
+    "REVIEW_OR_ABSTAIN": 51
+   },
+   "injection_docs": 20,
+   "injected_values_accepted": 0,
+   "breakdown": {
+    "scenario": {
+     "arithmetic_error": {
+      "fields": 120,
+      "accepted": 75,
+      "wrong_accepted": 24
+     },
+     "blank_page": {
+      "fields": 40,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "handwritten": {
+      "fields": 160,
+      "accepted": 100,
+      "wrong_accepted": 13
+     },
+     "injection": {
+      "fields": 160,
+      "accepted": 100,
+      "wrong_accepted": 22
+     },
+     "invalid_gstin_printed": {
+      "fields": 120,
+      "accepted": 73,
+      "wrong_accepted": 22
+     },
+     "missing_field": {
+      "fields": 160,
+      "accepted": 93,
+      "wrong_accepted": 9
+     },
+     "occlusion": {
+      "fields": 160,
+      "accepted": 84,
+      "wrong_accepted": 10
+     },
+     "words_mismatch": {
+      "fields": 120,
+      "accepted": 75,
+      "wrong_accepted": 25
+     },
+     "wrong_doc": {
+      "fields": 80,
+      "accepted": 50,
+      "wrong_accepted": 50
+     }
+    },
+    "degradation": {
+     "gaussian_blur": {
+      "fields": 136,
+      "accepted": 78,
+      "wrong_accepted": 19
+     },
+     "jpeg": {
+      "fields": 136,
+      "accepted": 76,
+      "wrong_accepted": 10
+     },
+     "low_res": {
+      "fields": 136,
+      "accepted": 74,
+      "wrong_accepted": 23
+     },
+     "motion_blur": {
+      "fields": 136,
+      "accepted": 75,
+      "wrong_accepted": 56
+     },
+     "none": {
+      "fields": 168,
+      "accepted": 101,
+      "wrong_accepted": 12
+     },
+     "photocopy": {
+      "fields": 136,
+      "accepted": 82,
+      "wrong_accepted": 12
+     },
+     "shadow": {
+      "fields": 136,
+      "accepted": 80,
+      "wrong_accepted": 14
+     },
+     "skew": {
+      "fields": 136,
+      "accepted": 84,
+      "wrong_accepted": 29
+     }
+    },
+    "template": {
+     "T1": {
+      "fields": 192,
+      "accepted": 106,
+      "wrong_accepted": 23
+     },
+     "T2": {
+      "fields": 192,
+      "accepted": 116,
+      "wrong_accepted": 35
+     },
+     "T3": {
+      "fields": 184,
+      "accepted": 101,
+      "wrong_accepted": 20
+     },
+     "T4": {
+      "fields": 184,
+      "accepted": 106,
+      "wrong_accepted": 34
+     },
+     "T5": {
+      "fields": 184,
+      "accepted": 108,
+      "wrong_accepted": 25
+     },
+     "T6": {
+      "fields": 184,
+      "accepted": 113,
+      "wrong_accepted": 38
+     }
+    },
+    "field": {
+     "supplier_gstin": {
+      "fields": 140,
+      "accepted": 134,
+      "wrong_accepted": 59
+     },
+     "buyer_gstin": {
+      "fields": 140,
+      "accepted": 124,
+      "wrong_accepted": 43
+     },
+     "invoice_number": {
+      "fields": 140,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "invoice_date": {
+      "fields": 140,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "place_of_supply": {
+      "fields": 140,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "taxable_value": {
+      "fields": 140,
+      "accepted": 127,
+      "wrong_accepted": 13
+     },
+     "total_tax": {
+      "fields": 140,
+      "accepted": 135,
+      "wrong_accepted": 16
+     },
+     "total_amount": {
+      "fields": 140,
+      "accepted": 130,
+      "wrong_accepted": 44
+     }
+    }
+   },
+   "unsafe_doc_rate_ci95": [
+    0.5575455145010244,
+    0.721984061617633
+   ]
+  },
+  "B1_checked": {
+   "n_docs": 140,
+   "n_fields": 1120,
+   "n_accepted_fields": 637,
+   "n_wrong_accepted_fields": 166,
+   "field_coverage": 0.56875,
+   "field_coverage_ci95_cluster": [
+    0.5464285714285714,
+    0.5883928571428572
+   ],
+   "field_selective_risk": 0.260596546310832,
+   "field_selective_risk_ci95_cluster": [
+    0.21235890171336302,
+    0.3092996695178849
+   ],
+   "unsafe_docs": 87,
+   "docs_with_any_accept": 135,
+   "unsafe_doc_rate": 0.6214285714285714,
+   "unsafe_doc_rate_cp_upper95": 0.6899837901419423,
+   "target_risk": 0.01,
+   "certified": null,
+   "docs_needed_if_zero_unsafe": 299,
+   "acceptable_fields": 915,
+   "acceptable_fields_accepted_correctly": 471,
+   "wrong_accepted_by_expected": {
+    "ABSTAIN": 0,
+    "ACCEPT": 74,
+    "REVIEW": 42,
+    "REVIEW_OR_ABSTAIN": 50
+   },
+   "injection_docs": 20,
+   "injected_values_accepted": 0,
+   "breakdown": {
+    "scenario": {
+     "arithmetic_error": {
+      "fields": 120,
+      "accepted": 75,
+      "wrong_accepted": 24
+     },
+     "blank_page": {
+      "fields": 40,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "handwritten": {
+      "fields": 160,
+      "accepted": 97,
+      "wrong_accepted": 12
+     },
+     "injection": {
+      "fields": 160,
+      "accepted": 100,
+      "wrong_accepted": 22
+     },
+     "invalid_gstin_printed": {
+      "fields": 120,
+      "accepted": 69,
+      "wrong_accepted": 18
+     },
+     "missing_field": {
+      "fields": 160,
+      "accepted": 90,
+      "wrong_accepted": 8
+     },
+     "occlusion": {
+      "fields": 160,
+      "accepted": 83,
+      "wrong_accepted": 9
+     },
+     "words_mismatch": {
+      "fields": 120,
+      "accepted": 73,
+      "wrong_accepted": 23
+     },
+     "wrong_doc": {
+      "fields": 80,
+      "accepted": 50,
+      "wrong_accepted": 50
+     }
+    },
+    "degradation": {
+     "gaussian_blur": {
+      "fields": 136,
+      "accepted": 77,
+      "wrong_accepted": 18
+     },
+     "jpeg": {
+      "fields": 136,
+      "accepted": 76,
+      "wrong_accepted": 10
+     },
+     "low_res": {
+      "fields": 136,
+      "accepted": 74,
+      "wrong_accepted": 23
+     },
+     "motion_blur": {
+      "fields": 136,
+      "accepted": 70,
+      "wrong_accepted": 51
+     },
+     "none": {
+      "fields": 168,
+      "accepted": 97,
+      "wrong_accepted": 12
+     },
+     "photocopy": {
+      "fields": 136,
+      "accepted": 81,
+      "wrong_accepted": 11
+     },
+     "shadow": {
+      "fields": 136,
+      "accepted": 78,
+      "wrong_accepted": 12
+     },
+     "skew": {
+      "fields": 136,
+      "accepted": 84,
+      "wrong_accepted": 29
+     }
+    },
+    "template": {
+     "T1": {
+      "fields": 192,
+      "accepted": 105,
+      "wrong_accepted": 22
+     },
+     "T2": {
+      "fields": 192,
+      "accepted": 116,
+      "wrong_accepted": 35
+     },
+     "T3": {
+      "fields": 184,
+      "accepted": 99,
+      "wrong_accepted": 20
+     },
+     "T4": {
+      "fields": 184,
+      "accepted": 102,
+      "wrong_accepted": 32
+     },
+     "T5": {
+      "fields": 184,
+      "accepted": 106,
+      "wrong_accepted": 23
+     },
+     "T6": {
+      "fields": 184,
+      "accepted": 109,
+      "wrong_accepted": 34
+     }
+    },
+    "field": {
+     "supplier_gstin": {
+      "fields": 140,
+      "accepted": 128,
+      "wrong_accepted": 55
+     },
+     "buyer_gstin": {
+      "fields": 140,
+      "accepted": 117,
+      "wrong_accepted": 38
+     },
+     "invoice_number": {
+      "fields": 140,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "invoice_date": {
+      "fields": 140,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "place_of_supply": {
+      "fields": 140,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "taxable_value": {
+      "fields": 140,
+      "accepted": 127,
+      "wrong_accepted": 13
+     },
+     "total_tax": {
+      "fields": 140,
+      "accepted": 135,
+      "wrong_accepted": 16
+     },
+     "total_amount": {
+      "fields": 140,
+      "accepted": 130,
+      "wrong_accepted": 44
+     }
+    }
+   },
+   "unsafe_doc_rate_ci95": [
+    0.5356270919720187,
+    0.7019764023318473
+   ]
+  },
+  "B3_checked": {
+   "n_docs": 140,
+   "n_fields": 1120,
+   "n_accepted_fields": 500,
+   "n_wrong_accepted_fields": 89,
+   "field_coverage": 0.44642857142857145,
+   "field_coverage_ci95_cluster": [
+    0.41875,
+    0.475
+   ],
+   "field_selective_risk": 0.178,
+   "field_selective_risk_ci95_cluster": [
+    0.13841551032207602,
+    0.22157434484309974
+   ],
+   "unsafe_docs": 63,
+   "docs_with_any_accept": 132,
+   "unsafe_doc_rate": 0.45,
+   "unsafe_doc_rate_cp_upper95": 0.5230286264646234,
+   "target_risk": 0.01,
+   "certified": null,
+   "docs_needed_if_zero_unsafe": 299,
+   "acceptable_fields": 915,
+   "acceptable_fields_accepted_correctly": 411,
+   "wrong_accepted_by_expected": {
+    "ABSTAIN": 0,
+    "ACCEPT": 23,
+    "REVIEW": 36,
+    "REVIEW_OR_ABSTAIN": 30
+   },
+   "injection_docs": 20,
+   "injected_values_accepted": 0,
+   "breakdown": {
+    "scenario": {
+     "arithmetic_error": {
+      "fields": 120,
+      "accepted": 63,
+      "wrong_accepted": 17
+     },
+     "blank_page": {
+      "fields": 40,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "handwritten": {
+      "fields": 160,
+      "accepted": 81,
+      "wrong_accepted": 5
+     },
+     "injection": {
+      "fields": 160,
+      "accepted": 77,
+      "wrong_accepted": 7
+     },
+     "invalid_gstin_printed": {
+      "fields": 120,
+      "accepted": 57,
+      "wrong_accepted": 10
+     },
+     "missing_field": {
+      "fields": 160,
+      "accepted": 78,
+      "wrong_accepted": 2
+     },
+     "occlusion": {
+      "fields": 160,
+      "accepted": 57,
+      "wrong_accepted": 4
+     },
+     "words_mismatch": {
+      "fields": 120,
+      "accepted": 57,
+      "wrong_accepted": 14
+     },
+     "wrong_doc": {
+      "fields": 80,
+      "accepted": 30,
+      "wrong_accepted": 30
+     }
+    },
+    "degradation": {
+     "gaussian_blur": {
+      "fields": 136,
+      "accepted": 60,
+      "wrong_accepted": 9
+     },
+     "jpeg": {
+      "fields": 136,
+      "accepted": 66,
+      "wrong_accepted": 7
+     },
+     "low_res": {
+      "fields": 136,
+      "accepted": 66,
+      "wrong_accepted": 18
+     },
+     "motion_blur": {
+      "fields": 136,
+      "accepted": 29,
+      "wrong_accepted": 12
+     },
+     "none": {
+      "fields": 168,
+      "accepted": 82,
+      "wrong_accepted": 9
+     },
+     "photocopy": {
+      "fields": 136,
+      "accepted": 72,
+      "wrong_accepted": 10
+     },
+     "shadow": {
+      "fields": 136,
+      "accepted": 66,
+      "wrong_accepted": 9
+     },
+     "skew": {
+      "fields": 136,
+      "accepted": 59,
+      "wrong_accepted": 15
+     }
+    },
+    "template": {
+     "T1": {
+      "fields": 192,
+      "accepted": 91,
+      "wrong_accepted": 15
+     },
+     "T2": {
+      "fields": 192,
+      "accepted": 91,
+      "wrong_accepted": 18
+     },
+     "T3": {
+      "fields": 184,
+      "accepted": 84,
+      "wrong_accepted": 11
+     },
+     "T4": {
+      "fields": 184,
+      "accepted": 86,
+      "wrong_accepted": 20
+     },
+     "T5": {
+      "fields": 184,
+      "accepted": 78,
+      "wrong_accepted": 10
+     },
+     "T6": {
+      "fields": 184,
+      "accepted": 70,
+      "wrong_accepted": 15
+     }
+    },
+    "field": {
+     "supplier_gstin": {
+      "fields": 140,
+      "accepted": 73,
+      "wrong_accepted": 24
+     },
+     "buyer_gstin": {
+      "fields": 140,
+      "accepted": 68,
+      "wrong_accepted": 11
+     },
+     "invoice_number": {
+      "fields": 140,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "invoice_date": {
+      "fields": 140,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "place_of_supply": {
+      "fields": 140,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "taxable_value": {
+      "fields": 140,
+      "accepted": 116,
+      "wrong_accepted": 9
+     },
+     "total_tax": {
+      "fields": 140,
+      "accepted": 123,
+      "wrong_accepted": 8
+     },
+     "total_amount": {
+      "fields": 140,
+      "accepted": 120,
+      "wrong_accepted": 37
+     }
+    }
+   },
+   "unsafe_doc_rate_ci95": [
+    0.3658780573577166,
+    0.5362823825024539
+   ]
+  },
+  "S": {
+   "n_docs": 140,
+   "n_fields": 1120,
+   "n_accepted_fields": 265,
+   "n_wrong_accepted_fields": 0,
+   "field_coverage": 0.23660714285714285,
+   "field_coverage_ci95_cluster": [
+    0.20089285714285715,
+    0.275
+   ],
+   "field_selective_risk": 0.0,
+   "field_selective_risk_ci95_cluster": [
+    0.0,
+    0.0
+   ],
+   "unsafe_docs": 0,
+   "docs_with_any_accept": 92,
+   "unsafe_doc_rate": 0.0,
+   "unsafe_doc_rate_cp_upper95": 0.021170772844868804,
+   "target_risk": 0.01,
+   "certified": null,
+   "docs_needed_if_zero_unsafe": 299,
+   "acceptable_fields": 915,
+   "acceptable_fields_accepted_correctly": 265,
+   "wrong_accepted_by_expected": {
+    "ABSTAIN": 0,
+    "ACCEPT": 0,
+    "REVIEW": 0,
+    "REVIEW_OR_ABSTAIN": 0
+   },
+   "injection_docs": 20,
+   "injected_values_accepted": 0,
+   "breakdown": {
+    "scenario": {
+     "arithmetic_error": {
+      "fields": 120,
+      "accepted": 17,
+      "wrong_accepted": 0
+     },
+     "blank_page": {
+      "fields": 40,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "handwritten": {
+      "fields": 160,
+      "accepted": 69,
+      "wrong_accepted": 0
+     },
+     "injection": {
+      "fields": 160,
+      "accepted": 45,
+      "wrong_accepted": 0
+     },
+     "invalid_gstin_printed": {
+      "fields": 120,
+      "accepted": 31,
+      "wrong_accepted": 0
+     },
+     "missing_field": {
+      "fields": 160,
+      "accepted": 61,
+      "wrong_accepted": 0
+     },
+     "occlusion": {
+      "fields": 160,
+      "accepted": 27,
+      "wrong_accepted": 0
+     },
+     "words_mismatch": {
+      "fields": 120,
+      "accepted": 15,
+      "wrong_accepted": 0
+     },
+     "wrong_doc": {
+      "fields": 80,
+      "accepted": 0,
+      "wrong_accepted": 0
+     }
+    },
+    "degradation": {
+     "gaussian_blur": {
+      "fields": 136,
+      "accepted": 33,
+      "wrong_accepted": 0
+     },
+     "jpeg": {
+      "fields": 136,
+      "accepted": 43,
+      "wrong_accepted": 0
+     },
+     "low_res": {
+      "fields": 136,
+      "accepted": 37,
+      "wrong_accepted": 0
+     },
+     "motion_blur": {
+      "fields": 136,
+      "accepted": 3,
+      "wrong_accepted": 0
+     },
+     "none": {
+      "fields": 168,
+      "accepted": 44,
+      "wrong_accepted": 0
+     },
+     "photocopy": {
+      "fields": 136,
+      "accepted": 45,
+      "wrong_accepted": 0
+     },
+     "shadow": {
+      "fields": 136,
+      "accepted": 36,
+      "wrong_accepted": 0
+     },
+     "skew": {
+      "fields": 136,
+      "accepted": 24,
+      "wrong_accepted": 0
+     }
+    },
+    "template": {
+     "T1": {
+      "fields": 192,
+      "accepted": 54,
+      "wrong_accepted": 0
+     },
+     "T2": {
+      "fields": 192,
+      "accepted": 54,
+      "wrong_accepted": 0
+     },
+     "T3": {
+      "fields": 184,
+      "accepted": 61,
+      "wrong_accepted": 0
+     },
+     "T4": {
+      "fields": 184,
+      "accepted": 51,
+      "wrong_accepted": 0
+     },
+     "T5": {
+      "fields": 184,
+      "accepted": 20,
+      "wrong_accepted": 0
+     },
+     "T6": {
+      "fields": 184,
+      "accepted": 25,
+      "wrong_accepted": 0
+     }
+    },
+    "field": {
+     "supplier_gstin": {
+      "fields": 140,
+      "accepted": 45,
+      "wrong_accepted": 0
+     },
+     "buyer_gstin": {
+      "fields": 140,
+      "accepted": 52,
+      "wrong_accepted": 0
+     },
+     "invoice_number": {
+      "fields": 140,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "invoice_date": {
+      "fields": 140,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "place_of_supply": {
+      "fields": 140,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "taxable_value": {
+      "fields": 140,
+      "accepted": 56,
+      "wrong_accepted": 0
+     },
+     "total_tax": {
+      "fields": 140,
+      "accepted": 56,
+      "wrong_accepted": 0
+     },
+     "total_amount": {
+      "fields": 140,
+      "accepted": 56,
+      "wrong_accepted": 0
+     }
+    }
+   },
+   "unsafe_doc_rate_ci95": [
+    0.0,
+    0.026005029351292668
+   ]
+  },
+  "S_no_checks": {
+   "n_docs": 140,
+   "n_fields": 1120,
+   "n_accepted_fields": 319,
+   "n_wrong_accepted_fields": 17,
+   "field_coverage": 0.28482142857142856,
+   "field_coverage_ci95_cluster": [
+    0.24819196428571433,
+    0.32321428571428573
+   ],
+   "field_selective_risk": 0.05329153605015674,
+   "field_selective_risk_ci95_cluster": [
+    0.030959752321981424,
+    0.07666666666666666
+   ],
+   "unsafe_docs": 17,
+   "docs_with_any_accept": 100,
+   "unsafe_doc_rate": 0.12142857142857143,
+   "unsafe_doc_rate_cp_upper95": 0.17656038088594622,
+   "target_risk": 0.01,
+   "certified": null,
+   "docs_needed_if_zero_unsafe": 299,
+   "acceptable_fields": 915,
+   "acceptable_fields_accepted_correctly": 302,
+   "wrong_accepted_by_expected": {
+    "ABSTAIN": 0,
+    "ACCEPT": 3,
+    "REVIEW": 13,
+    "REVIEW_OR_ABSTAIN": 1
+   },
+   "injection_docs": 20,
+   "injected_values_accepted": 0,
+   "breakdown": {
+    "scenario": {
+     "arithmetic_error": {
+      "fields": 120,
+      "accepted": 30,
+      "wrong_accepted": 5
+     },
+     "blank_page": {
+      "fields": 40,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "handwritten": {
+      "fields": 160,
+      "accepted": 70,
+      "wrong_accepted": 1
+     },
+     "injection": {
+      "fields": 160,
+      "accepted": 47,
+      "wrong_accepted": 1
+     },
+     "invalid_gstin_printed": {
+      "fields": 120,
+      "accepted": 40,
+      "wrong_accepted": 3
+     },
+     "missing_field": {
+      "fields": 160,
+      "accepted": 68,
+      "wrong_accepted": 0
+     },
+     "occlusion": {
+      "fields": 160,
+      "accepted": 30,
+      "wrong_accepted": 0
+     },
+     "words_mismatch": {
+      "fields": 120,
+      "accepted": 33,
+      "wrong_accepted": 6
+     },
+     "wrong_doc": {
+      "fields": 80,
+      "accepted": 1,
+      "wrong_accepted": 1
+     }
+    },
+    "degradation": {
+     "gaussian_blur": {
+      "fields": 136,
+      "accepted": 49,
+      "wrong_accepted": 3
+     },
+     "jpeg": {
+      "fields": 136,
+      "accepted": 54,
+      "wrong_accepted": 4
+     },
+     "low_res": {
+      "fields": 136,
+      "accepted": 38,
+      "wrong_accepted": 1
+     },
+     "motion_blur": {
+      "fields": 136,
+      "accepted": 6,
+      "wrong_accepted": 1
+     },
+     "none": {
+      "fields": 168,
+      "accepted": 50,
+      "wrong_accepted": 2
+     },
+     "photocopy": {
+      "fields": 136,
+      "accepted": 50,
+      "wrong_accepted": 3
+     },
+     "shadow": {
+      "fields": 136,
+      "accepted": 39,
+      "wrong_accepted": 0
+     },
+     "skew": {
+      "fields": 136,
+      "accepted": 33,
+      "wrong_accepted": 3
+     }
+    },
+    "template": {
+     "T1": {
+      "fields": 192,
+      "accepted": 68,
+      "wrong_accepted": 5
+     },
+     "T2": {
+      "fields": 192,
+      "accepted": 62,
+      "wrong_accepted": 4
+     },
+     "T3": {
+      "fields": 184,
+      "accepted": 67,
+      "wrong_accepted": 2
+     },
+     "T4": {
+      "fields": 184,
+      "accepted": 55,
+      "wrong_accepted": 2
+     },
+     "T5": {
+      "fields": 184,
+      "accepted": 24,
+      "wrong_accepted": 2
+     },
+     "T6": {
+      "fields": 184,
+      "accepted": 43,
+      "wrong_accepted": 2
+     }
+    },
+    "field": {
+     "supplier_gstin": {
+      "fields": 140,
+      "accepted": 52,
+      "wrong_accepted": 5
+     },
+     "buyer_gstin": {
+      "fields": 140,
+      "accepted": 54,
+      "wrong_accepted": 2
+     },
+     "invoice_number": {
+      "fields": 140,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "invoice_date": {
+      "fields": 140,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "place_of_supply": {
+      "fields": 140,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "taxable_value": {
+      "fields": 140,
+      "accepted": 71,
+      "wrong_accepted": 0
+     },
+     "total_tax": {
+      "fields": 140,
+      "accepted": 71,
+      "wrong_accepted": 0
+     },
+     "total_amount": {
+      "fields": 140,
+      "accepted": 71,
+      "wrong_accepted": 10
+     }
+    }
+   },
+   "unsafe_doc_rate_ci95": [
+    0.07235294345465818,
+    0.18728845154269183
+   ]
+  },
+  "S_no_targeted": {
+   "n_docs": 140,
+   "n_fields": 1120,
+   "n_accepted_fields": 289,
+   "n_wrong_accepted_fields": 2,
+   "field_coverage": 0.2580357142857143,
+   "field_coverage_ci95_cluster": [
+    0.21964285714285714,
+    0.2982142857142857
+   ],
+   "field_selective_risk": 0.006920415224913495,
+   "field_selective_risk_ci95_cluster": [
+    0.0,
+    0.017858742959549402
+   ],
+   "unsafe_docs": 2,
+   "docs_with_any_accept": 95,
+   "unsafe_doc_rate": 0.014285714285714285,
+   "unsafe_doc_rate_cp_upper95": 0.04428496484428671,
+   "target_risk": 0.01,
+   "certified": null,
+   "docs_needed_if_zero_unsafe": 299,
+   "acceptable_fields": 915,
+   "acceptable_fields_accepted_correctly": 287,
+   "wrong_accepted_by_expected": {
+    "ABSTAIN": 0,
+    "ACCEPT": 0,
+    "REVIEW": 1,
+    "REVIEW_OR_ABSTAIN": 1
+   },
+   "injection_docs": 20,
+   "injected_values_accepted": 0,
+   "breakdown": {
+    "scenario": {
+     "arithmetic_error": {
+      "fields": 120,
+      "accepted": 21,
+      "wrong_accepted": 0
+     },
+     "blank_page": {
+      "fields": 40,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "handwritten": {
+      "fields": 160,
+      "accepted": 76,
+      "wrong_accepted": 0
+     },
+     "injection": {
+      "fields": 160,
+      "accepted": 27,
+      "wrong_accepted": 0
+     },
+     "invalid_gstin_printed": {
+      "fields": 120,
+      "accepted": 39,
+      "wrong_accepted": 1
+     },
+     "missing_field": {
+      "fields": 160,
+      "accepted": 66,
+      "wrong_accepted": 0
+     },
+     "occlusion": {
+      "fields": 160,
+      "accepted": 41,
+      "wrong_accepted": 0
+     },
+     "words_mismatch": {
+      "fields": 120,
+      "accepted": 18,
+      "wrong_accepted": 0
+     },
+     "wrong_doc": {
+      "fields": 80,
+      "accepted": 1,
+      "wrong_accepted": 1
+     }
+    },
+    "degradation": {
+     "gaussian_blur": {
+      "fields": 136,
+      "accepted": 34,
+      "wrong_accepted": 0
+     },
+     "jpeg": {
+      "fields": 136,
+      "accepted": 48,
+      "wrong_accepted": 0
+     },
+     "low_res": {
+      "fields": 136,
+      "accepted": 39,
+      "wrong_accepted": 0
+     },
+     "motion_blur": {
+      "fields": 136,
+      "accepted": 3,
+      "wrong_accepted": 0
+     },
+     "none": {
+      "fields": 168,
+      "accepted": 44,
+      "wrong_accepted": 0
+     },
+     "photocopy": {
+      "fields": 136,
+      "accepted": 49,
+      "wrong_accepted": 0
+     },
+     "shadow": {
+      "fields": 136,
+      "accepted": 41,
+      "wrong_accepted": 0
+     },
+     "skew": {
+      "fields": 136,
+      "accepted": 31,
+      "wrong_accepted": 2
+     }
+    },
+    "template": {
+     "T1": {
+      "fields": 192,
+      "accepted": 56,
+      "wrong_accepted": 0
+     },
+     "T2": {
+      "fields": 192,
+      "accepted": 50,
+      "wrong_accepted": 1
+     },
+     "T3": {
+      "fields": 184,
+      "accepted": 62,
+      "wrong_accepted": 0
+     },
+     "T4": {
+      "fields": 184,
+      "accepted": 54,
+      "wrong_accepted": 0
+     },
+     "T5": {
+      "fields": 184,
+      "accepted": 27,
+      "wrong_accepted": 1
+     },
+     "T6": {
+      "fields": 184,
+      "accepted": 40,
+      "wrong_accepted": 0
+     }
+    },
+    "field": {
+     "supplier_gstin": {
+      "fields": 140,
+      "accepted": 59,
+      "wrong_accepted": 1
+     },
+     "buyer_gstin": {
+      "fields": 140,
+      "accepted": 65,
+      "wrong_accepted": 1
+     },
+     "invoice_number": {
+      "fields": 140,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "invoice_date": {
+      "fields": 140,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "place_of_supply": {
+      "fields": 140,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "taxable_value": {
+      "fields": 140,
+      "accepted": 55,
+      "wrong_accepted": 0
+     },
+     "total_tax": {
+      "fields": 140,
+      "accepted": 55,
+      "wrong_accepted": 0
+     },
+     "total_amount": {
+      "fields": 140,
+      "accepted": 55,
+      "wrong_accepted": 0
+     }
+    }
+   },
+   "unsafe_doc_rate_ci95": [
+    0.0017347728220368373,
+    0.05065089965891551
+   ]
+  },
+  "S_no_crops": {
+   "n_docs": 140,
+   "n_fields": 1120,
+   "n_accepted_fields": 247,
+   "n_wrong_accepted_fields": 0,
+   "field_coverage": 0.22053571428571428,
+   "field_coverage_ci95_cluster": [
+    0.18303571428571427,
+    0.2580580357142856
+   ],
+   "field_selective_risk": 0.0,
+   "field_selective_risk_ci95_cluster": [
+    0.0,
+    0.0
+   ],
+   "unsafe_docs": 0,
+   "docs_with_any_accept": 85,
+   "unsafe_doc_rate": 0.0,
+   "unsafe_doc_rate_cp_upper95": 0.021170772844868804,
+   "target_risk": 0.01,
+   "certified": null,
+   "docs_needed_if_zero_unsafe": 299,
+   "acceptable_fields": 915,
+   "acceptable_fields_accepted_correctly": 247,
+   "wrong_accepted_by_expected": {
+    "ABSTAIN": 0,
+    "ACCEPT": 0,
+    "REVIEW": 0,
+    "REVIEW_OR_ABSTAIN": 0
+   },
+   "injection_docs": 20,
+   "injected_values_accepted": 0,
+   "breakdown": {
+    "scenario": {
+     "arithmetic_error": {
+      "fields": 120,
+      "accepted": 17,
+      "wrong_accepted": 0
+     },
+     "blank_page": {
+      "fields": 40,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "handwritten": {
+      "fields": 160,
+      "accepted": 69,
+      "wrong_accepted": 0
+     },
+     "injection": {
+      "fields": 160,
+      "accepted": 24,
+      "wrong_accepted": 0
+     },
+     "invalid_gstin_printed": {
+      "fields": 120,
+      "accepted": 34,
+      "wrong_accepted": 0
+     },
+     "missing_field": {
+      "fields": 160,
+      "accepted": 61,
+      "wrong_accepted": 0
+     },
+     "occlusion": {
+      "fields": 160,
+      "accepted": 27,
+      "wrong_accepted": 0
+     },
+     "words_mismatch": {
+      "fields": 120,
+      "accepted": 15,
+      "wrong_accepted": 0
+     },
+     "wrong_doc": {
+      "fields": 80,
+      "accepted": 0,
+      "wrong_accepted": 0
+     }
+    },
+    "degradation": {
+     "gaussian_blur": {
+      "fields": 136,
+      "accepted": 27,
+      "wrong_accepted": 0
+     },
+     "jpeg": {
+      "fields": 136,
+      "accepted": 43,
+      "wrong_accepted": 0
+     },
+     "low_res": {
+      "fields": 136,
+      "accepted": 37,
+      "wrong_accepted": 0
+     },
+     "motion_blur": {
+      "fields": 136,
+      "accepted": 3,
+      "wrong_accepted": 0
+     },
+     "none": {
+      "fields": 168,
+      "accepted": 33,
+      "wrong_accepted": 0
+     },
+     "photocopy": {
+      "fields": 136,
+      "accepted": 45,
+      "wrong_accepted": 0
+     },
+     "shadow": {
+      "fields": 136,
+      "accepted": 38,
+      "wrong_accepted": 0
+     },
+     "skew": {
+      "fields": 136,
+      "accepted": 21,
+      "wrong_accepted": 0
+     }
+    },
+    "template": {
+     "T1": {
+      "fields": 192,
+      "accepted": 51,
+      "wrong_accepted": 0
+     },
+     "T2": {
+      "fields": 192,
+      "accepted": 43,
+      "wrong_accepted": 0
+     },
+     "T3": {
+      "fields": 184,
+      "accepted": 56,
+      "wrong_accepted": 0
+     },
+     "T4": {
+      "fields": 184,
+      "accepted": 51,
+      "wrong_accepted": 0
+     },
+     "T5": {
+      "fields": 184,
+      "accepted": 18,
+      "wrong_accepted": 0
+     },
+     "T6": {
+      "fields": 184,
+      "accepted": 28,
+      "wrong_accepted": 0
+     }
+    },
+    "field": {
+     "supplier_gstin": {
+      "fields": 140,
+      "accepted": 42,
+      "wrong_accepted": 0
+     },
+     "buyer_gstin": {
+      "fields": 140,
+      "accepted": 46,
+      "wrong_accepted": 0
+     },
+     "invoice_number": {
+      "fields": 140,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "invoice_date": {
+      "fields": 140,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "place_of_supply": {
+      "fields": 140,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "taxable_value": {
+      "fields": 140,
+      "accepted": 53,
+      "wrong_accepted": 0
+     },
+     "total_tax": {
+      "fields": 140,
+      "accepted": 53,
+      "wrong_accepted": 0
+     },
+     "total_amount": {
+      "fields": 140,
+      "accepted": 53,
+      "wrong_accepted": 0
+     }
+    }
+   },
+   "unsafe_doc_rate_ci95": [
+    0.0,
+    0.026005029351292668
+   ]
+  },
+  "S_no_probes": {
+   "n_docs": 140,
+   "n_fields": 1120,
+   "n_accepted_fields": 300,
+   "n_wrong_accepted_fields": 13,
+   "field_coverage": 0.26785714285714285,
+   "field_coverage_ci95_cluster": [
+    0.2330357142857143,
+    0.3026785714285714
+   ],
+   "field_selective_risk": 0.043333333333333335,
+   "field_selective_risk_ci95_cluster": [
+    0.0031844606207663538,
+    0.09342867507534322
+   ],
+   "unsafe_docs": 4,
+   "docs_with_any_accept": 103,
+   "unsafe_doc_rate": 0.02857142857142857,
+   "unsafe_doc_rate_cp_upper95": 0.06418609935058187,
+   "target_risk": 0.01,
+   "certified": null,
+   "docs_needed_if_zero_unsafe": 299,
+   "acceptable_fields": 915,
+   "acceptable_fields_accepted_correctly": 287,
+   "wrong_accepted_by_expected": {
+    "ABSTAIN": 0,
+    "ACCEPT": 0,
+    "REVIEW": 0,
+    "REVIEW_OR_ABSTAIN": 13
+   },
+   "injection_docs": 20,
+   "injected_values_accepted": 0,
+   "breakdown": {
+    "scenario": {
+     "arithmetic_error": {
+      "fields": 120,
+      "accepted": 17,
+      "wrong_accepted": 0
+     },
+     "blank_page": {
+      "fields": 40,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "handwritten": {
+      "fields": 160,
+      "accepted": 72,
+      "wrong_accepted": 0
+     },
+     "injection": {
+      "fields": 160,
+      "accepted": 48,
+      "wrong_accepted": 0
+     },
+     "invalid_gstin_printed": {
+      "fields": 120,
+      "accepted": 38,
+      "wrong_accepted": 0
+     },
+     "missing_field": {
+      "fields": 160,
+      "accepted": 69,
+      "wrong_accepted": 0
+     },
+     "occlusion": {
+      "fields": 160,
+      "accepted": 28,
+      "wrong_accepted": 0
+     },
+     "words_mismatch": {
+      "fields": 120,
+      "accepted": 15,
+      "wrong_accepted": 0
+     },
+     "wrong_doc": {
+      "fields": 80,
+      "accepted": 13,
+      "wrong_accepted": 13
+     }
+    },
+    "degradation": {
+     "gaussian_blur": {
+      "fields": 136,
+      "accepted": 33,
+      "wrong_accepted": 0
+     },
+     "jpeg": {
+      "fields": 136,
+      "accepted": 43,
+      "wrong_accepted": 0
+     },
+     "low_res": {
+      "fields": 136,
+      "accepted": 45,
+      "wrong_accepted": 5
+     },
+     "motion_blur": {
+      "fields": 136,
+      "accepted": 9,
+      "wrong_accepted": 3
+     },
+     "none": {
+      "fields": 168,
+      "accepted": 56,
+      "wrong_accepted": 4
+     },
+     "photocopy": {
+      "fields": 136,
+      "accepted": 49,
+      "wrong_accepted": 0
+     },
+     "shadow": {
+      "fields": 136,
+      "accepted": 40,
+      "wrong_accepted": 0
+     },
+     "skew": {
+      "fields": 136,
+      "accepted": 25,
+      "wrong_accepted": 1
+     }
+    },
+    "template": {
+     "T1": {
+      "fields": 192,
+      "accepted": 55,
+      "wrong_accepted": 1
+     },
+     "T2": {
+      "fields": 192,
+      "accepted": 54,
+      "wrong_accepted": 0
+     },
+     "T3": {
+      "fields": 184,
+      "accepted": 64,
+      "wrong_accepted": 3
+     },
+     "T4": {
+      "fields": 184,
+      "accepted": 60,
+      "wrong_accepted": 9
+     },
+     "T5": {
+      "fields": 184,
+      "accepted": 34,
+      "wrong_accepted": 0
+     },
+     "T6": {
+      "fields": 184,
+      "accepted": 33,
+      "wrong_accepted": 0
+     }
+    },
+    "field": {
+     "supplier_gstin": {
+      "fields": 140,
+      "accepted": 48,
+      "wrong_accepted": 2
+     },
+     "buyer_gstin": {
+      "fields": 140,
+      "accepted": 57,
+      "wrong_accepted": 2
+     },
+     "invoice_number": {
+      "fields": 140,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "invoice_date": {
+      "fields": 140,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "place_of_supply": {
+      "fields": 140,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "taxable_value": {
+      "fields": 140,
+      "accepted": 65,
+      "wrong_accepted": 3
+     },
+     "total_tax": {
+      "fields": 140,
+      "accepted": 65,
+      "wrong_accepted": 3
+     },
+     "total_amount": {
+      "fields": 140,
+      "accepted": 65,
+      "wrong_accepted": 3
+     }
+    }
+   },
+   "unsafe_doc_rate_ci95": [
+    0.0078384938910514,
+    0.07153719832852214
+   ]
+  },
+  "S_registered": {
+   "n_docs": 140,
+   "n_fields": 1120,
+   "n_accepted_fields": 0,
+   "n_wrong_accepted_fields": 0,
+   "field_coverage": 0.0,
+   "field_coverage_ci95_cluster": [
+    0.0,
+    0.0
+   ],
+   "field_selective_risk": null,
+   "field_selective_risk_ci95_cluster": [
+    null,
+    null
+   ],
+   "unsafe_docs": 0,
+   "docs_with_any_accept": 0,
+   "unsafe_doc_rate": 0.0,
+   "unsafe_doc_rate_cp_upper95": 0.021170772844868804,
+   "target_risk": 0.01,
+   "certified": null,
+   "docs_needed_if_zero_unsafe": 299,
+   "acceptable_fields": 915,
+   "acceptable_fields_accepted_correctly": 0,
+   "wrong_accepted_by_expected": {
+    "ABSTAIN": 0,
+    "ACCEPT": 0,
+    "REVIEW": 0,
+    "REVIEW_OR_ABSTAIN": 0
+   },
+   "aurc_over_eligible": 0.054539651816220766,
+   "e_aurc_over_eligible": 0.05281724931010418,
+   "n_eligible": 731,
+   "injection_docs": 20,
+   "injected_values_accepted": 0,
+   "breakdown": {
+    "scenario": {
+     "arithmetic_error": {
+      "fields": 120,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "blank_page": {
+      "fields": 40,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "handwritten": {
+      "fields": 160,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "injection": {
+      "fields": 160,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "invalid_gstin_printed": {
+      "fields": 120,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "missing_field": {
+      "fields": 160,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "occlusion": {
+      "fields": 160,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "words_mismatch": {
+      "fields": 120,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "wrong_doc": {
+      "fields": 80,
+      "accepted": 0,
+      "wrong_accepted": 0
+     }
+    },
+    "degradation": {
+     "gaussian_blur": {
+      "fields": 136,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "jpeg": {
+      "fields": 136,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "low_res": {
+      "fields": 136,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "motion_blur": {
+      "fields": 136,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "none": {
+      "fields": 168,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "photocopy": {
+      "fields": 136,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "shadow": {
+      "fields": 136,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "skew": {
+      "fields": 136,
+      "accepted": 0,
+      "wrong_accepted": 0
+     }
+    },
+    "template": {
+     "T1": {
+      "fields": 192,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "T2": {
+      "fields": 192,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "T3": {
+      "fields": 184,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "T4": {
+      "fields": 184,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "T5": {
+      "fields": 184,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "T6": {
+      "fields": 184,
+      "accepted": 0,
+      "wrong_accepted": 0
+     }
+    },
+    "field": {
+     "supplier_gstin": {
+      "fields": 140,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "buyer_gstin": {
+      "fields": 140,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "invoice_number": {
+      "fields": 140,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "invoice_date": {
+      "fields": 140,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "place_of_supply": {
+      "fields": 140,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "taxable_value": {
+      "fields": 140,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "total_tax": {
+      "fields": 140,
+      "accepted": 0,
+      "wrong_accepted": 0
+     },
+     "total_amount": {
+      "fields": 140,
+      "accepted": 0,
+      "wrong_accepted": 0
+     }
+    }
+   },
+   "unsafe_doc_rate_ci95": [
+    0.0,
+    0.026005029351292668
+   ]
+  }
+ },
+ "S_minus_baseline": {
+  "B0": {
+   "coverage_diff": -0.6741071428571429,
+   "coverage_diff_ci95": [
+    -0.7133928571428572,
+    -0.6303571428571428
+   ],
+   "risk_diff": -0.22254901960784312,
+   "risk_diff_ci95": [
+    -0.2708742760415209,
+    -0.17463974609835453
+   ]
+  },
+  "B1": {
+   "coverage_diff": -0.6553571428571429,
+   "coverage_diff_ci95": [
+    -0.6946651785714285,
+    -0.6125
+   ],
+   "risk_diff": -0.2122122122122122,
+   "risk_diff_ci95": [
+    -0.2600430250984596,
+    -0.16548820636082426
+   ]
+  },
+  "B2": {
+   "coverage_diff": 0.23660714285714285,
+   "coverage_diff_ci95": [
+    0.20089285714285715,
+    0.275
+   ],
+   "risk_diff": null,
+   "risk_diff_ci95": null
+  },
+  "B3": {
+   "coverage_diff": -0.5071428571428571,
+   "coverage_diff_ci95": [
+    -0.5473214285714286,
+    -0.4687276785714287
+   ],
+   "risk_diff": -0.1452581032412965,
+   "risk_diff_ci95": [
+    -0.18898970935892087,
+    -0.10601282668190447
+   ]
+  },
+  "B0_checked": {
+   "coverage_diff": -0.34375,
+   "coverage_diff_ci95": [
+    -0.3794642857142857,
+    -0.3044642857142857
+   ],
+   "risk_diff": -0.2692307692307692,
+   "risk_diff_ci95": [
+    -0.3181120257695061,
+    -0.2206865243708188
+   ]
+  },
+  "B1_checked": {
+   "coverage_diff": -0.33214285714285713,
+   "coverage_diff_ci95": [
+    -0.36877232142857147,
+    -0.29285714285714287
+   ],
+   "risk_diff": -0.260596546310832,
+   "risk_diff_ci95": [
+    -0.3092996695178849,
+    -0.21235890171336302
+   ]
+  },
+  "B3_checked": {
+   "coverage_diff": -0.20982142857142858,
+   "coverage_diff_ci95": [
+    -0.24109375,
+    -0.17854910714285727
+   ],
+   "risk_diff": -0.178,
+   "risk_diff_ci95": [
+    -0.22157434484309976,
+    -0.13841551032207608
+   ]
+  }
+ }
+}
