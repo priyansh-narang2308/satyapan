@@ -112,3 +112,5 @@ The second attempt uses `certify2`: 400 new invoices, seed 606, same layouts, qu
 `certify2` was scored once with `4cc14dc27033`: 1,250 values accepted, 0 unsafe invoices in 400. The upper bound is 0.75% at 95% and 0.92% at 97.5%, so the 1% target is met on the second attempt. Nothing above this section was changed.
 
 `cord_test` was scored once with the same frozen rules: 163 of 295 values accepted, 9 unsafe, on 8 of 100 receipts (upper bound 14.0%). Correction: the amendment of 23 December says receipt amounts are accepted "under the same rules". Rules 1 and 3 of version 3 name the three GST amounts, so in the frozen code they do not apply to receipt fields. This was noticed after scoring, and neither the code nor the result was changed.
+
+`test_heldout` was scored once with the same frozen rules: 259 of 1,250 values accepted, 1 unsafe, on 1 of 250 invoices. That is 0.4%, so criterion 2 (a point estimate of at most 1%) is met. The upper bound is 1.9%, so this set does not by itself support 1%.

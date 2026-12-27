@@ -166,7 +166,7 @@ def evaluation():
     c.arrow((1002, 300), (1002, 344))
     c.band(346, 298, "Each set is scored once, with one frozen system")
     for i, (t, n, b, tone) in enumerate([("Certification", "400 invoices per attempt", "First: 2 unsafe, missed the 1% limit. Second, stricter rules: 0 unsafe, passed.", "card"),
-                                         ("Held-out layouts", "250 invoices", "Two layouts not used in any earlier set.", "card"),
+                                         ("Held-out layouts", "250 invoices", "Two layouts not used in any earlier set. 1 of 259 accepted values unsafe.", "card"),
                                          ("Stress", "140 invoices", "Difficult cases only, 85% with image damage. 0 unsafe.", "card"),
                                          ("CORD receipts", "100 real receipts", "Real photos of another kind of document. 9 of 163 accepted values unsafe.", "card")]):
         x = 68 + i * 270.6

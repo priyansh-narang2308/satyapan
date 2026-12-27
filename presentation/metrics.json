@@ -1397,6 +1397,253 @@
    "invoices_with_unsafe": 0
   }
  },
+ "unseen_layouts": {
+  "documents": 250,
+  "frozen_sha256": "4cc14dc27033da5e2367303b1f7a3e4ce21923e3202b38bc45073cadf77e1f80",
+  "passed": null,
+  "upper95": 0.018833965611186224,
+  "upper975": null,
+  "systems": {
+   "one_read": {
+    "accepted": 1189,
+    "of": 1250,
+    "unsafe": 209,
+    "invoices_with_unsafe": 133
+   },
+   "two_reads": {
+    "accepted": 876,
+    "of": 1250,
+    "unsafe": 100,
+    "invoices_with_unsafe": 71
+   },
+   "no_checks": {
+    "accepted": 440,
+    "of": 1250,
+    "unsafe": 17,
+    "invoices_with_unsafe": 17
+   },
+   "satyapan": {
+    "accepted": 259,
+    "of": 1250,
+    "unsafe": 1,
+    "invoices_with_unsafe": 1
+   }
+  },
+  "unsafe_kinds_no_checks": {
+   "words_mismatch": 8,
+   "arithmetic_error": 6,
+   "invalid_gstin_printed": 1,
+   "misread": 2
+  },
+  "correct_values_held_for_review": 745,
+  "confidence_curve": [
+   [
+    25,
+    1
+   ],
+   [
+    50,
+    2
+   ],
+   [
+    75,
+    5
+   ],
+   [
+    100,
+    8
+   ],
+   [
+    125,
+    10
+   ],
+   [
+    150,
+    13
+   ],
+   [
+    175,
+    15
+   ],
+   [
+    200,
+    17
+   ],
+   [
+    225,
+    22
+   ],
+   [
+    250,
+    24
+   ],
+   [
+    275,
+    27
+   ],
+   [
+    300,
+    30
+   ],
+   [
+    325,
+    38
+   ],
+   [
+    350,
+    40
+   ],
+   [
+    375,
+    46
+   ],
+   [
+    400,
+    48
+   ],
+   [
+    425,
+    49
+   ],
+   [
+    450,
+    51
+   ],
+   [
+    475,
+    52
+   ],
+   [
+    500,
+    53
+   ],
+   [
+    525,
+    59
+   ],
+   [
+    550,
+    61
+   ],
+   [
+    575,
+    62
+   ],
+   [
+    600,
+    66
+   ],
+   [
+    625,
+    68
+   ],
+   [
+    650,
+    70
+   ],
+   [
+    675,
+    71
+   ],
+   [
+    700,
+    73
+   ],
+   [
+    725,
+    77
+   ],
+   [
+    750,
+    81
+   ],
+   [
+    775,
+    85
+   ],
+   [
+    800,
+    91
+   ],
+   [
+    825,
+    99
+   ],
+   [
+    850,
+    104
+   ],
+   [
+    875,
+    111
+   ],
+   [
+    900,
+    118
+   ],
+   [
+    925,
+    129
+   ],
+   [
+    950,
+    132
+   ],
+   [
+    975,
+    142
+   ],
+   [
+    1000,
+    145
+   ],
+   [
+    1025,
+    151
+   ],
+   [
+    1050,
+    159
+   ],
+   [
+    1075,
+    166
+   ],
+   [
+    1100,
+    172
+   ],
+   [
+    1125,
+    177
+   ],
+   [
+    1150,
+    187
+   ],
+   [
+    1175,
+    201
+   ],
+   [
+    1189,
+    209
+   ]
+  ],
+  "unsafe_among_most_confident": 26,
+  "undamaged": {
+   "accepted": 160,
+   "of": 625,
+   "unsafe": 1,
+   "invoices_with_unsafe": 1
+  },
+  "motion_blur": {
+   "accepted": 6,
+   "of": 90,
+   "unsafe": 0,
+   "invoices_with_unsafe": 0
+  }
+ },
  "receipts": {
   "documents": 100,
   "frozen_sha256": "4cc14dc27033da5e2367303b1f7a3e4ce21923e3202b38bc45073cadf77e1f80",

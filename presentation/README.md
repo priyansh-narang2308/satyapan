@@ -24,15 +24,15 @@ presentation/export_pdf.sh   # macOS with Keynote
 
 New photographs also need the app running (`uvicorn app.server:app --port 8321`) and `playwright-core`.
 
-## When the held-out layouts are scored
+## Results still open
 
-Slide 7 lists them as being read, as of 27 December 2026. Update that table, note 7, and the "Not done yet" list on slide 9. The receipts are scored: 9 unsafe values among 163 accepted. Slide 8 shows the second certification and the stress test, and mentions the first attempt. Keep that attempt visible.
+None. Every planned set is scored. Slide 7 shows 1 unsafe value on the unseen layouts and 9 on the receipts. Slide 8 mentions the first certification attempt. Keep all three visible.
 
 ## Audit against the judging rubric
 
 | Criterion | Points | Where the deck answers it | What is still missing |
 |---|---|---|---|
-| Evaluation quality | 25 | Slide 7: separate sets, pass mark fixed beforehand, fair baselines, public receipts. Slide 8: what the result is not | Held-out result |
+| Evaluation quality | 25 | Slide 7: separate sets, pass mark fixed beforehand, fair baselines, public receipts. Slide 8: what the result is not | Real invoices |
 | Results | 25 | Slide 8: four systems on the same answers, the confidence comparison, the cost in extra review, the passed certification and the stress test. Slide 9: the failure on real receipts | Real invoices |
 | Use of Patram 1.5 | 20 | Slides 4 and 5: five uses with real prompts and answers, and the abilities not used, with counts from 8 invoices | Nothing planned |
 | Problem and impact | 15 | Slides 2 and 9 | Evidence from real users or real invoices |

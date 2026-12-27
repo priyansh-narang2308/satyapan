@@ -8,6 +8,6 @@ from app.server import create_app
 from satyapan.evaluate.runner import Runner
 tmp = Path(tempfile.mkdtemp(prefix="satyapan-film-")); (tmp / "results").mkdir()
 os.symlink(ROOT / "data", tmp / "data")
-for n in ("evidence", "frozen.json", "certify"):
+for n in ("evidence", "frozen.json", "certify", "certify2"):
     if (ROOT / "results" / n).exists(): os.symlink(ROOT / "results" / n, tmp / "results" / n)
 uvicorn.run(create_app(Runner(tmp)), port=8399, log_level="warning")

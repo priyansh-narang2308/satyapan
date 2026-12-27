@@ -84,7 +84,7 @@ out = {"split": "calib", "documents": len(docs), "fields": len(docs) * len(SCORE
        "unsafe_kinds_two_reads": Counter(kind(x) for x in two if x.eligible and x.field in FIVE and x.wrong),
        "confidence_curve": curve, "splits": splits, "certified": certified(r.results),
        "first_certification": scored("certify"), "second_certification": scored("certify2"), "stress_test": scored("stress"),
-       "receipts": scored("cord_test", ["receipt_total", "receipt_subtotal", "receipt_tax"]),
+       "unseen_layouts": scored("test_heldout"), "receipts": scored("cord_test", ["receipt_total", "receipt_subtotal", "receipt_tax"]),
        "correct_values_held_for_review": sum(1 for x in S if x.field in FIVE and not x.eligible and not x.wrong)}
 (HERE / "metrics.json").write_text(json.dumps(out, indent=1) + "\n")
 print(json.dumps(out))

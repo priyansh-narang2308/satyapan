@@ -36,7 +36,7 @@ All invoices are synthetic, with known answers: six layouts, seven kinds of imag
 | Certification, first attempt | 400 | Test the first frozen rules once | Not passed |
 | Certification, second attempt | 400 | Test the stricter rules once | **Passed** |
 | Stress | 140 | Difficult cases only | Done |
-| Held-out layouts | 250 | Two unseen layouts | Running, no result yet |
+| Held-out layouts | 250 | Two unseen layouts | Done, **1 unsafe value** |
 | CORD receipts | 100 | Real receipts from a public dataset | Done, **9 unsafe values** |
 
 We count **invoices with at least one wrongly accepted field**, because errors on one page are related, and report a one-sided 95% upper bound. Claiming 1% needs at least 299 invoices with no such error. One unsafe invoice in 400 is enough to miss it, and we then report the bound we got. The review desk accepts nothing automatically unless the current rules have passed.
@@ -60,16 +60,17 @@ No unsafe invoice in 400 gives an upper bound of 0.75% at 95% confidence, and 0.
 
 ## Where it fails
 
+- **New layouts cost it most of its usefulness.** On 250 invoices in two unseen layouts it accepted only 259 of 1,250 values, and 1 was unsafe (0.4% of invoices, bound 1.9%). One Patram answer gave 209 unsafe. The main cause: Patram often gave the seller's name, printed above a small "TAX INVOICE", as the page title, so the whole page was held.
 - **It is not safe on receipts.** On 100 real photographed receipts, with the GST rules unchanged, it accepted 163 of 295 values and 9 were unsafe, on 8 receipts. One Patram answer gave 54 unsafe, and two that agree 17. Once, the cash paid was read as the total and the change as a service charge, so the sum balanced. Mostly, Patram filled in an amount the receipt does not name. Receipts repeat less, and our strictest amount rules cover only GST fields.
 - **GSTINs are Patram's weak field.** They account for 129 of its 186 misreadings of printed, legible values when it read whole invoices in the second certification.
 - **It is cautious.** In the second certification, 401 correct values among the 2,000 were not accepted. On motion-blurred pages it accepted 31 of 145 values, against 657 of 1,000 on undamaged ones. In the stress test it accepted 38% of values, and 3 of 85 under motion blur.
 - **Some errors pass every check.** In a small Playground sample with one read per field, the checks caught 13 of 20 wrong values. The others included plausible invented values on a badly blurred page.
-- **A check digit can be fooled.** One invoice prints an invalid GSTIN with an I. Patram read it as a 1, which happens to make it valid.
+- **A check digit can be fooled.** One invoice prints an invalid GSTIN with an I. Patram read it as a 1, which happens to make it valid. The unsafe value on the new layouts was the same: an O read as a zero.
 - **Planted instructions can go unnoticed.** Patram reported 22 of 33 in the second certification and 10 of 20 in the stress test. Satyapan accepted no value that one asked for.
 - **Synthetic invoices are not real ones.** The receipts are the only real documents we tested, and a valid check digit does not show that a GSTIN is registered.
 
 ## Next steps
 
-Score the held-out layouts once. Then test on real invoices shared with permission by an accounting firm.
+Read page titles more reliably, and treat O and 0, or I and 1, in a GSTIN as doubt. Both need new test invoices. Then test on real invoices shared with permission by an accounting firm.
 
-**Reproduce it.** Patram's answers for every scored set are stored in the repository, so the results can be recomputed without a GPU. The README gives the commands. `bash scripts/run_evaluation.sh` runs the full evaluation and stops at the first set that has not been read yet. The README also covers checking your own invoice.
+**Reproduce it.** Patram's answers for every scored set are stored in the repository, so the results can be recomputed without a GPU. The README gives the commands. `bash scripts/run_evaluation.sh` repeats the full evaluation. The README also covers checking your own invoice.

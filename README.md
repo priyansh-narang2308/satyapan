@@ -77,7 +77,7 @@ As of 27 December 2026:
 | Second certification (400 new invoices) | **Passed.** 1,250 values accepted, 0 unsafe |
 | Stress set (140 difficult documents) | Done. 265 values accepted, 0 unsafe |
 | Real receipts (100, a public dataset) | Done. 163 values accepted, **9 unsafe**. Not safe for receipts |
-| Held-out layouts | Running on Kaggle, no result yet |
+| Two unseen layouts (250 invoices) | Done. 259 of 1,250 values accepted, **1 unsafe**. It holds back most values |
 
 **The 1% target is met for invoices like the ones tested.** With 95% confidence, at most 0.75% of them contain a wrongly
 accepted value (0.92% at 97.5%, reported because this was the second attempt). This holds for synthetic invoices in the same four
@@ -274,7 +274,7 @@ evaluation runs, which have.
 | Calibration | 300 | Choosing the rules | Done |
 | Certification, first attempt | 400 | One test of the first frozen rules | Done, not passed |
 | Certification, second attempt | 400 | One test of the stricter rules | Done, **passed** |
-| Held-out layouts | 250 | Two layouts absent from the sets above | Running, no result yet |
+| Held-out layouts | 250 | Two layouts absent from the sets above | Done, 1 unsafe value |
 | Stress | 140 | Difficult cases, 85% with image damage | Done |
 | CORD receipts | 100 | Real receipts from a public dataset | Done, 9 unsafe values |
 
@@ -283,6 +283,26 @@ evaluation runs, which have.
   certification set has 400, and one unsafe invoice is enough to miss the target. We then report the bound we got.
 - **What keeps it honest.** The runner refuses to score if the decision code changes after the freeze. It also refuses to
   score a certification, held-out, stress or receipt set with a second frozen configuration.
+
+### Two unseen layouts: careful, but it accepts little
+
+250 invoices in two designs that were never used for the prompts or rules, scored once.
+
+| System | Values accepted, of 1,250 | Unsafe | Invoices affected, of 250 |
+|---|---:|---:|---:|
+| One Patram answer, respecting "I don't know" | 1,189 | 209 | 133 |
+| Two answers agree | 876 | 100 | 71 |
+| Satyapan without the cross-checks | 440 | 17 | 17 |
+| **Satyapan** | **259** | **1** | **1** |
+
+One invoice in 250 is 0.4%, within the 1% we set beforehand for this test. The 95% upper bound is 1.9%, so this set alone
+does not prove 1%.
+
+- **The unsafe value.** The invoice prints an invalid GSTIN with the letter O. Patram read it as a zero, which happens to make
+  the check digit valid.
+- **The cost.** It accepted 21% of the values, against 63% in the certification, and held 745 correct ones. The main reason:
+  both layouts print the seller's name above a small "TAX INVOICE". On 94 of 240 real tax invoices Patram did not give that
+  title, usually giving the seller's name, and Satyapan accepts nothing on a page it cannot confirm is an invoice.
 
 ### Real receipts: where it stops being safe
 
@@ -314,13 +334,12 @@ After the installation above, all of these work from stored Patram answers and n
 ```bash
 .venv/bin/python -m playwright install chromium                  # some tests need a browser
 PYTHONPATH=src:. .venv/bin/python -m pytest -q tests             # all tests
-PYTHONPATH=src:. .venv/bin/python presentation/metrics.py        # calibration, certifications, stress, receipts
+PYTHONPATH=src:. .venv/bin/python presentation/metrics.py        # calibration, every scored set
 PYTHONPATH=src .venv/bin/python scripts/build_site_data.py       # pilot results
 bash scripts/run_evaluation.sh                                   # full evaluation
 ```
 
-The last command repeats the calibration step, then stops with a message at the first set that has no stored answers yet.
-Today that is the held-out layouts. To repeat the scoring of the first one, check out commit `ae295c6`, which holds the
+The last command repeats the calibration step and scores every set again with the frozen rules. To repeat the scoring of the first one, check out commit `ae295c6`, which holds the
 rules it was judged with, and run `PYTHONPATH=src .venv/bin/python -m satyapan.evaluate.runner evaluate --split certify`. To read invoices with the model yourself, see [scripts/kaggle_run.py](scripts/kaggle_run.py).
 
 ## Repository layout
@@ -368,9 +387,9 @@ satyapan/
 - **A misread can still add up.** That is how both mistakes in the first certification got through. The stricter rules target
   them, and none got through in the second, but a rarer case may still exist.
 - **A check digit can be fooled.** One invoice prints an invalid GSTIN with an I. Patram read it as a 1, which happens to make
-  it valid.
+  it valid. The one unsafe value on the unseen layouts came from the same thing, with an O read as a zero.
 - **Planted instructions can go unnoticed.** Patram reported 30 of 33 in the first certification, 22 of 33 in the
-  second and 10 of 20 in the stress test. Satyapan accepted no value that a planted instruction asked for.
+  second, 10 of 20 in the stress test and 17 of 21 on the unseen layouts. Satyapan accepted no value that a planted instruction asked for.
 - **Badly blurred pages still need a person.** On motion-blurred pages it accepted 31 of 145 values in the second certification.
 - **One page per file.** Multi-page invoices are not supported.
 

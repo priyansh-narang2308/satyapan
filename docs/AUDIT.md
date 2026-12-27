@@ -13,7 +13,7 @@ answers from the pinned Patram weights. What is missing is stated in each row.
 | Has the system run on the real model? | Yes: 20 pilot, 300 calibration, 800 certification and 140 stress invoices, and 120 receipts |
 | Are the decision rules final? | Frozen as `4cc14dc27033`, before any invoice of the second certification was read. The first rules were `b94c1cb8bd1e` |
 | Is there a certified error rate? | **Yes, for synthetic invoices in the four tested layouts.** Second attempt: 0 unsafe invoices in 400, an upper bound of 0.75% at 95% and 0.92% at 97.5%. The first attempt failed: 2 in 400, a bound of 1.57% |
-| Has it been tested on unseen layouts, the stress set or real receipts? | Stress: yes, 0 unsafe in 140 documents. Real receipts: yes, and **it is not safe there**: 9 unsafe values among 163 accepted, on 8 of 100 receipts. Unseen layouts: running, no result yet |
+| Has it been tested on unseen layouts, the stress set or real receipts? | Stress: yes, 0 unsafe in 140 documents. Real receipts: yes, and **it is not safe there**: 9 unsafe values among 163 accepted, on 8 of 100 receipts. Unseen layouts: yes, 1 unsafe value among 259 accepted on 250 invoices, but only 21% of values accepted |
 | Has it been tested on real invoices? | No. The receipts are the only real documents |
 
 ## Reading
@@ -57,7 +57,7 @@ answers from the pinned Patram weights. What is missing is stated in each row.
 | Calibration | 300 | 300 | Yes. The rules were chosen on it |
 | Certification, first attempt | 400 | 400 | Once. Not passed |
 | Certification, second attempt | 400 | 400 | Once. **Passed** |
-| Held-out layouts | 250 | Running | No |
+| Held-out layouts | 250 | Yes | Yes, 1 unsafe value |
 | Stress | 140 | 140 | Once |
 | CORD receipts, practice | 100 | 20 | Counts only |
 | CORD receipts, test | 100 | 100 | Once. 9 unsafe values |
@@ -96,7 +96,7 @@ answers from the pinned Patram weights. What is missing is stated in each row.
   ask for a passed check name the three GST amounts, so they do not cover receipt fields.
 - All invoices are synthetic and in English. The handwriting is drawn with fonts.
 - A misread that happens to form a valid GSTIN passes the check digit. `dev-0136` prints an invalid GSTIN with an I, and in the
-  Playground Patram read it as a 1, which makes it valid.
+  Playground Patram read it as a 1, which makes it valid. On `test_heldout-0064` an O was read as a zero, and the value was accepted.
 - Patram missed 5 of the 25 planted instructions on the calibration set, 3 of 33 in the first certification, 11 of 33 in the second and
   10 of 20 in the stress test. No value that one asked for was accepted.
 - For an outside server set with `PATRAM_URL`, the client records the pinned revision but cannot verify what the server runs. The

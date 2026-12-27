@@ -134,7 +134,7 @@ Written by `generate_deck.js` from `notes.js`; the same text is in the notes pan
 
 **The one message.** Data used to build the rules is never used to prove them.
 
-**Say.** We generated 1,640 synthetic invoices in six separate sets, because no public GST invoice set has labels for when a system should refuse. The rules were chosen on the calibration set and then frozen. Certification uses 400 different invoices and is scored once. The pass mark was fixed beforehand: no invoice with an unsafe accepted field, out of at least 299. Our first attempt had two, so it failed, and we say so. We made the rules stricter, froze them again and built 400 more invoices. The second attempt had none, so it passed. A stress set of difficult documents has been scored too. So have 100 real public receipts, and there it was not safe: 9 of 163 accepted values were unsafe. Two layouts the system has never seen are being read now.
+**Say.** We generated 1,640 synthetic invoices in six separate sets, because no public GST invoice set has labels for when a system should refuse. The rules were chosen on the calibration set and then frozen. Certification uses 400 different invoices and is scored once. The pass mark was fixed beforehand: no invoice with an unsafe accepted field, out of at least 299. Our first attempt had two, so it failed, and we say so. We made the rules stricter, froze them again and built 400 more invoices. The second attempt had none, so it passed. A stress set of difficult documents has been scored too. So have 100 real public receipts, and there it was not safe: 9 of 163 accepted values were unsafe. On 250 invoices in two layouts it had never seen, 1 of 259 accepted values was unsafe, and most values went to a person.
 
 **Transition.** Here are the numbers.
 
@@ -144,6 +144,7 @@ Written by `generate_deck.js` from `notes.js`; the same text is in the notes pan
 - What changed: the first design used a statistical risk model with a threshold. On calibration it could accept nothing, so fixed rules replaced it and were frozen before Patram read any certification invoice. After the first certification failed, the amount rules were made stricter and frozen again.
 - The runner refuses to score a used set with new rules. The second attempt is also reported at 97.5% confidence, because it is a second try.
 - Zero failures in 299 independent invoices gives a one-sided 95% Clopper-Pearson upper bound of 1%.
+- The unseen layouts: one invoice in 250 is 0.4%, within the 1% fixed beforehand, with a 95% bound of 1.9%. The mistake was an invalid GSTIN with a letter O that Patram read as a zero. Few values were accepted mainly because Patram often gave the seller's name as the page title.
 - Every image has a SHA-256 hash in data/manifests. The six sets use different random seeds.
 - Baselines run on the same stored Patram answers, so the comparison is fair.
 
@@ -192,7 +193,7 @@ Written by `generate_deck.js` from `notes.js`; the same text is in the notes pan
 **Technical detail**
 
 - The review screen, evidence view, corrections and JSON export work today on stored reads, on a computer and online.
-- Tests: 301 automated tests pass.
+- Tests: 304 automated tests pass.
 - Production would need a hosted GPU, access control, an audit log, tests on real invoices with permission, and links to accounting software.
 
 **Likely questions**
