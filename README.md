@@ -181,6 +181,12 @@ The comparison covers the five fields Satyapan may accept. No affected invoice i
 confidence and 0.92% at 97.5%. The cost of caution: 401 correct values among the 2,000 were not accepted. Taking Patram's 1,250
 most confident answers instead would have let 142 unsafe values through.
 
+![The trade-off. Trusting Patram's most confident answers first, unsafe values climb steadily to 300 at 95% accepted. Two agreeing answers reach 85% with 207 unsafe. Satyapan stops at 63% with none.](docs/images/tradeoff.png)
+
+**How much is automated.** Satyapan accepted 63% of the values in those five fields. Invoice number, date and place of supply
+always go to a person, because nothing on the page can confirm them. Counting all eight fields, it accepted 1,250 of 3,200
+values, or 39%.
+
 ### Stress test: 140 difficult documents
 
 Every document is a difficult case, 85% have image damage, and a third use the two layouts that were never used for the rules.
@@ -228,7 +234,7 @@ PYTHONPATH=src:. .venv/bin/python -m uvicorn app.server:app --port 8321
 ```
 
 Open http://localhost:8321 for the introduction and http://localhost:8321/review for the review desk. The repository holds
-the images of the 20 pilot invoices only; the online desk has the calibration images too.
+the images of the 20 pilot invoices and the 8 used in the small study; the online desk has the calibration images too.
 
 ## Check your own invoice
 

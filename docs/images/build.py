@@ -205,8 +205,38 @@ def results():
     return c
 
 
+
+def tradeoff():
+    m = json.loads((ROOT / "presentation/metrics.json").read_text())["second_certification"]
+    s, share = m["systems"], lambda k: int(m["systems"][k]["accepted"] / 20 + .5)
+    assert m["documents"] == 400 and all(x["of"] == 2000 for x in s.values()) and s["satyapan"]["unsafe"] == 0
+    c = Canvas(720, "More automation from Patram alone means more unsafe values",
+               "Second certification, 400 unseen invoices. 2,000 values in the five fields Satyapan may accept. Lower and further right is better.")
+    X, Y = lambda n: 130 + n / 2000 * 960, lambda u: 590 - u / 350 * 440
+    line = " ".join(f"{X(a):.1f},{Y(u):.1f}" for a, u in [(0, 0), *m["confidence_curve"], (s["one_read"]["accepted"], s["one_read"]["unsafe"])])
+    grid = "".join(f'<line x1="130" x2="1090" y1="{Y(u)}" y2="{Y(u)}" stroke="#D8D2C1" stroke-width="{2 if u == 0 else 1}"/>' for u in range(0, 351, 50))
+    dots = "".join(f'<circle cx="{X(s[k]["accepted"]):.1f}" cy="{Y(s[k]["unsafe"]):.1f}" r="9" fill="{f}" stroke="#F6F1E6" stroke-width="3"/>'
+                   for k, f in [("one_read", "#B3261A"), ("two_reads", "#B3261A"), ("no_checks", "#B3261A"), ("satyapan", "#2A8F5F")])
+    c.nodes.append(f'<svg style="position:absolute;left:0;top:0" width="{W}" height="720">{grid}<polyline points="{line}" fill="none" stroke="#B3261A" stroke-width="3"/>{dots}</svg>')
+    for u in range(0, 351, 50):
+        c.text(60, Y(u) - (12 if u < 350 else 6), 56, str(u), "s", "text-align:right;font-size:16px")
+    for p in range(0, 101, 20):
+        c.text(X(p * 20) - 50, 602, 100, f"{p}%", "s", "text-align:center;font-size:16px")
+    c.text(48, 122, 500, "Unsafe values accepted", "", "font-weight:700;font-size:17px")
+    c.text(130, 632, 960, "Share of the 2,000 values accepted without a person", "", "text-align:center;font-weight:700;font-size:17px")
+    for k, name, w, dx, dy in [("one_read", "One Patram answer", 260, -278, -44), ("two_reads", "Two answers agree", 210, 16, 6),
+                               ("no_checks", "Satyapan, no checks", 260, 16, -36), ("satyapan", "Satyapan", 240, -256, -56)]:
+        x, y = X(s[k]["accepted"]) + dx, Y(s[k]["unsafe"]) + dy
+        side = "text-align:right;" if k in ("one_read", "satyapan") else ""
+        c.text(x, y, w, name, "", side + "font-size:16px;font-weight:700")
+        c.text(x, y + 21, w, f'{share(k)}% accepted, {s[k]["unsafe"]} unsafe', "", side + "font-size:16px")
+    c.text(330, 352, 400, "Line: Patram's most confident answers first", "s", "font-size:16px")
+    c.text(48, 676, 1104, "Number, date and place of supply always go to a person. Counting all eight fields, Satyapan accepted 39%.", "s", "font-size:16px")
+    return c
+
+
 if __name__ == "__main__":
-    draw = {f.__name__: f for f in (architecture, workflow, decision, evaluation, results)}
+    draw = {f.__name__: f for f in (architecture, workflow, decision, evaluation, results, tradeoff)}
     with sync_playwright() as pw:
         b = pw.chromium.launch()
         for name in sys.argv[1:] or draw:
