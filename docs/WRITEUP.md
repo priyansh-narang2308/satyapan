@@ -23,7 +23,7 @@ Patram does all the reading. Ordinary code decides how far to trust it.
 
 One pilot invoice shows why reading twice is not enough. Two of three reads turned a letter O in the buyer's GSTIN into a zero. Their check digit failed, and Satyapan suggested the one read that passed. The same invoice prints ₹76,700.00 in figures but "Twenty Six Thousand Seven Hundred" in words. Every read of the total was correct, yet the invoice contradicts itself, so a person has to decide.
 
-**Working around Patram's limits.** In the Playground, Patram read every number correctly on two invoices whose sums were wrong, then said they added up. So we never ask it whether numbers agree. It also called 7 of 12 calibration documents that were not tax invoices "tax invoices", while transcribing their titles correctly, so we judge the title. Finally, we process each page image once and reuse it for every question: identical text on all 358 pilot answers, 3.8 times faster.
+**Working around Patram's limits.** We asked Patram whether the amount in words matched the figures on 8 development invoices. It copied both exactly every time and said yes every time, but on 4 they differ. So we never ask it whether numbers agree. It also called 7 of 12 calibration documents that were not tax invoices "tax invoices", while transcribing their titles correctly, so we judge the title. Finally, we process each page image once and reuse it for every question: identical text on all 358 pilot answers, 3.8 times faster.
 
 ## Evaluation
 

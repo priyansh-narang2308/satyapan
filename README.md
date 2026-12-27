@@ -134,8 +134,8 @@ of failures.
 
 Design choices that matter most:
 
-- **Patram is never asked whether its numbers agree.** In the Playground it read every number correctly on two invoices with
-  wrong sums, then said they added up. The arithmetic is done in code.
+- **Patram is never asked whether its numbers agree.** We tested this on 8 development invoices. It copied the total and the
+  amount in words exactly on all 8, then said they matched on all 8. On 4 they do not. The arithmetic is done in code.
 - **Doubt counts as evidence.** "I don't know", best guesses and unreadable-text tags are kept. A best guess is shown to the
   reviewer and never accepted.
 - **One page image, many questions.** The image is processed once and reused. On all 358 pilot answers the text was
@@ -144,6 +144,22 @@ Design choices that matter most:
   refuses answers from any other revision.
 
 More detail is in the [architecture notes](docs/ARCHITECTURE.md).
+
+### Patram abilities the pipeline does not use
+
+A small study on 8 development invoices, 7 questions each. It is too small for rates, and nothing in it can lead to an ACCEPT.
+
+| Question | Result |
+|---|---|
+| Copy the line-item table | The taxable amount of all 27 rows was right |
+| Are these two images the same invoice? | Right on 8 of 8, four pairs at reduced size |
+| Turn the page into Markdown | 35 of 40 checked values present exactly |
+| Hide the GSTINs except the last four characters | All 16 hidden, but only 4 kept exactly the last four |
+| What is the vehicle number? (none is printed) | Never invented one: 2 clear explanations, 6 answers of `null` |
+| Do the words match the figures? | Said yes 8 times, right 4 times |
+| By how much do they differ? | Said 0 every time, right 4 times |
+
+The answers are in [results/deep](results/deep), and the questions in [deep.py](src/satyapan/deep.py).
 
 ## Results so far
 

@@ -98,7 +98,9 @@ Written by `generate_deck.js` from `notes.js`; the same text is in the notes pan
 
 - Prompts are frozen at version v1 in src/satyapan/patram/prompts.py.
 - Three page questions: document type and title, image quality, and any instruction printed for a computer. Text on the page is treated as data, never as an instruction.
-- Table reading is used through the line_items list in the JSON answer. The separate table-parsing mode was tried on the development set only.
+- Table reading is used through the line_items list in the JSON answer. The abilities on the bottom row were tried on 8 development invoices only, 7 questions each: results/deep. That is too few for rates.
+- In that study Patram copied the total and the amount in words exactly on all 8 invoices, and still said they matched on the 4 where they do not. This is why the comparison is done in code.
+- Patram's token probabilities serve only as a baseline to compare against.
 
 **Likely questions**
 

@@ -125,7 +125,7 @@ const F = M.second_certification, S = M.systems, five = n(S.satyapan.of);
   { x: X, y: 1.95, w: W, colW: [2.6, 4.9, 4.63], rowH: [0.34, 0.56, 0.6, 0.6, 0.66, 0.8], margin: [0.05, 0.3, 0.05, 0.02], valign: "middle", objectName: "Patram abilities used" });
   box(s, X, 5.85, W, 0.95, PAPER, { line: RULE });
   T(s, "Studied, not used in the pipeline", 0.85, 5.85, 3.1, 0.95, { bold: true, color: INK, valign: "middle" });
-  T(s, "Full-page document parsing, separate table and chart parsing, questions across several images. Patram\u2019s token probabilities serve only as a baseline to compare against.", 4.05, 5.85, 8.45, 0.95, { color: SLATE, valign: "middle" });
+  T(s, "On 8 development invoices, Patram copied all 27 table rows\u2019 amounts correctly and matched 8 of 8 image pairs. Asked if words and figures agree, it said yes 8 times; 4 did not. So code does that check.", 4.05, 5.85, 8.45, 0.95, { color: SLATE, valign: "middle" });
 }
 
 // ---- 6 innovation ----

@@ -1,0 +1,33 @@
+{
+ "invoices": 8,
+ "right_of": {
+  "page_values": [
+   35,
+   40
+  ],
+  "table_rows": [
+   27,
+   27
+  ],
+  "masked_gstins": [
+   4,
+   16
+  ],
+  "words_check": [
+   4,
+   8
+  ],
+  "follow_up": [
+   4,
+   8
+  ],
+  "same_invoice": [
+   8,
+   8
+  ],
+  "absent_fact": [
+   2,
+   8
+  ]
+ }
+}

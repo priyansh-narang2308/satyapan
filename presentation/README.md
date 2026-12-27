@@ -34,7 +34,7 @@ Slide 7 lists them as being read, as of 27 December 2026. Update that table, not
 |---|---|---|---|
 | Evaluation quality | 25 | Slide 7: separate sets, pass mark fixed beforehand, fair baselines, public receipts. Slide 8: what the result is not | Held-out result |
 | Results | 25 | Slide 8: four systems on the same answers, the confidence comparison, the cost in extra review, the passed certification and the stress test. Slide 9: the failure on real receipts | Real invoices |
-| Use of Patram 1.5 | 20 | Slides 4 and 5: five uses with real prompts and answers, and the abilities not used | Nothing planned |
+| Use of Patram 1.5 | 20 | Slides 4 and 5: five uses with real prompts and answers, and the abilities not used, with counts from 8 invoices | Nothing planned |
 | Problem and impact | 15 | Slides 2 and 9 | Evidence from real users or real invoices |
 | Demo and documentation | 15 | Slides 3 and 9, film link on slide 10 | Upload in the app. The review desk is now online (link in the main README) |
 
