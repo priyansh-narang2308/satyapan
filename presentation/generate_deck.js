@@ -148,13 +148,13 @@ const F = M.second_certification, S = M.systems, five = n(S.satyapan.of);
 {
   const s = slide("Content light", "The evidence", "Designed to be tested, not just demonstrated.", "Protocol locked on 21 December, before the first Patram run; later changes are dated in docs/EXPERIMENTS.md. Status on 27 December 2026.");
   const H = (t, o = {}) => ({ text: t, options: { bold: true, fontSize: 12, color: SLATE, border: [{ type: "none" }, { type: "none" }, { pt: 1.5, color: "101815" }, { type: "none" }], ...o } });
-  const sp = M.splits, L = (t, o = {}) => ({ text: t, options: { fontSize: 12, color: INK, border: [{ type: "none" }, { type: "none" }, { pt: 0.75, color: RULE }, { type: "none" }], ...o } });
+  const sp = M.splits, RC = M.receipts.systems, L = (t, o = {}) => ({ text: t, options: { fontSize: 12, color: INK, border: [{ type: "none" }, { type: "none" }, { pt: 0.75, color: RULE }, { type: "none" }], ...o } });
   const done = { color: DEEP, bold: true }, wait = { color: "8A4B00", bold: true };
   const R = (a, c, b, d, e, st) => [L(a, { bold: true }), L(n(c), { align: "center", bold: true }), L(b), L(d), L(e, st)];
   s.addTable([[H("Set"), H("Pages", { align: "center" }), H("What is in it"), H("Used to"), H("Status")],
     R("Development", sp.dev.n, "4 layouts", "Write the prompts", "20 used in pilot", done), R("Calibration", sp.calib.n, "Same 4 layouts", "Choose the rules", "Scored", done),
-    R("Certification 1", sp.certify.n, "Same layouts, new invoices", "Test the rules, once", "Not passed", { color: "A3261A", bold: true }), R("Certification 2", sp.certify2.n, "400 more new invoices", "Test stricter rules, once", "Passed", done), R("Held-out", sp.test_heldout.n, "2 layouts never seen", "Test new designs", "Queued", wait),
-    R("Stress", sp.stress.n, "Hard cases only", "Find where it breaks", "0 unsafe", done), R("CORD receipts", 100, "Real, public (CC-BY-4.0)", "Test real photographs", "Queued", wait)],
+    R("Certification 1", sp.certify.n, "Same layouts, new invoices", "Test the rules, once", "Not passed", { color: "A3261A", bold: true }), R("Certification 2", sp.certify2.n, "400 more new invoices", "Test stricter rules, once", "Passed", done), R("Held-out", sp.test_heldout.n, "2 layouts never seen", "Test new designs", "Being read", wait),
+    R("Stress", sp.stress.n, "Hard cases only", "Find where it breaks", "0 unsafe", done), R("CORD receipts", 100, "Real, public (CC-BY-4.0)", "Test real photographs", `${RC.satyapan.unsafe} unsafe`, { color: "A3261A", bold: true })],
   { x: X, y: 1.55, w: 8.25, colW: [1.55, 0.75, 2.4, 2.05, 1.5], rowH: [0.34, 0.39, 0.39, 0.39, 0.39, 0.39, 0.39, 0.39], margin: [0.03, 0.02, 0.03, 0.04], valign: "middle", objectName: "Test sets" });
   T(s, "The pass mark, fixed beforehand", 9.3, 1.6, 3.43, 0.28, { bold: true, color: DEEP });
   T(s, runs(["0 unsafe", { fontSize: 32, bold: true, color: INK, breakLine: true }], ["in at least 299 new invoices", { fontSize: 15, bold: true, color: INK }]), 9.3, 1.93, 3.43, 0.9);
@@ -194,7 +194,7 @@ const F = M.second_certification, S = M.systems, five = n(S.satyapan.of);
   T(s, "A person decides. Every correction is saved.", X, 6.0, 4.7, 0.3, { color: SLATE });
   const col = (x, w, h, c, ic, items) => { icon(s, ic, x, 2.27, 0.3); T(s, h, x + 0.42, 2.25, w - 0.42, 0.34, { fontSize: 18, bold: true, color: c, valign: "middle" }); T(s, list(items, { paraSpaceAfter: 9 }), x, 2.82, w, 3.9, { color: INK }); };
   col(5.75, 3.25, "Working today", DEEP, "accept_deep", ["Patram reads GST invoice images in English", "Eight fields, line items, eleven checks", "Reasons and all readings shown for each field", "Confirm, correct and download the result", "Review desk online, with stored answers", "Accepts a value by itself only under the rules that passed"]);
-  col(9.45, 3.28, "Not done yet", "8A4B00", "later_brown", ["New invoices: a command is built, but not yet run live; the app has no upload", "Unseen layouts and public receipts: queued, not scored", "Tests on real invoices", "Invoices of several pages, other languages", "Registry lookup, fraud or tax-credit decisions: out of scope", "For production: hosted GPU, sign-in, audit log"]);
+  col(9.45, 3.28, "Not done yet", "8A4B00", "later_brown", ["New invoices: a command is built, but not yet run live; the app has no upload", `Not safe on real receipts: ${M.receipts.systems.satyapan.unsafe} of ${M.receipts.systems.satyapan.accepted} accepted values were unsafe`, "Unseen layouts: being read. Real invoices: not tested", "Invoices of several pages, other languages", "Registry lookup, fraud or tax-credit decisions: out of scope", "For production: hosted GPU, sign-in, audit log"]);
   line(s, 9.22, 2.25, 9.22, 6.75, RULE, false, 1);
 }
 

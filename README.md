@@ -76,7 +76,8 @@ As of 27 December 2026:
 | Decision rules | Made stricter after that, and frozen again as `4cc14dc27033` |
 | Second certification (400 new invoices) | **Passed.** 1,250 values accepted, 0 unsafe |
 | Stress set (140 difficult documents) | Done. 265 values accepted, 0 unsafe |
-| Held-out layouts, real receipts | Started on Kaggle, no result yet |
+| Real receipts (100, a public dataset) | Done. 163 values accepted, **9 unsafe**. Not safe for receipts |
+| Held-out layouts | Running on Kaggle, no result yet |
 
 **The 1% target is met for invoices like the ones tested.** With 95% confidence, at most 0.75% of them contain a wrongly
 accepted value (0.92% at 97.5%, reported because this was the second attempt). This holds for synthetic invoices in the same four
@@ -257,15 +258,38 @@ evaluation runs, which have.
 | Calibration | 300 | Choosing the rules | Done |
 | Certification, first attempt | 400 | One test of the first frozen rules | Done, not passed |
 | Certification, second attempt | 400 | One test of the stricter rules | Done, **passed** |
-| Held-out layouts | 250 | Two layouts absent from the sets above | Started, no result yet |
+| Held-out layouts | 250 | Two layouts absent from the sets above | Running, no result yet |
 | Stress | 140 | Difficult cases, 85% with image damage | Done |
-| CORD receipts | 100 | Real receipts from a public dataset | Started, no result yet |
+| CORD receipts | 100 | Real receipts from a public dataset | Done, 9 unsafe values |
 
 - **What is counted.** Invoices with at least one wrongly accepted field, because errors on one page are related.
 - **What would prove 1%.** A one-sided 95% upper bound of 1% needs at least 299 invoices with no such error. Each
   certification set has 400, and one unsafe invoice is enough to miss the target. We then report the bound we got.
 - **What keeps it honest.** The runner refuses to score if the decision code changes after the freeze. It also refuses to
   score a certification, held-out, stress or receipt set with a second frozen configuration.
+
+### Real receipts: where it stops being safe
+
+We ran the GST rules, unchanged, on 100 photographed Indonesian receipts: 295 values, scored once.
+
+| System | Accepted | Unsafe | Receipts with an unsafe value |
+|---|---:|---:|---:|
+| One Patram answer, respecting "I don't know" | 241 | 54 | 43 |
+| Two answers agree | 185 | 17 | 14 |
+| Satyapan without the cross-checks | 172 | 11 | 9 |
+| **Satyapan** | **163** | **9** | **8** |
+
+It is safer than Patram alone, but far from 1%: the 95% upper bound is 14% of receipts. We looked at all nine:
+
+- **Two are plainly wrong.** On one receipt Patram read the cash paid as the total and the change as a service charge, so the
+  sum still balanced. On the other it gave a service charge as the tax.
+- **Four are subtotals that the receipt does not print.** Patram gave the total instead.
+- **Two are cash amounts given as the total,** on receipts with no line called total.
+- **One is a printed total, read correctly,** that the dataset does not label. Our rules, fixed beforehand, count it as unsafe.
+
+A receipt repeats less than a GST invoice, so there is less to check. The two strictest rules, that amounts are accepted only
+together and that an amount needs a passed check, are also written for the three GST amounts and do not cover receipts. We
+have not changed the rules after seeing this. **Satyapan should not accept values on receipts automatically.**
 
 ### Reproduce the numbers
 
@@ -274,7 +298,7 @@ After the installation above, all of these work from stored Patram answers and n
 ```bash
 .venv/bin/python -m playwright install chromium                  # some tests need a browser
 PYTHONPATH=src:. .venv/bin/python -m pytest -q tests             # all tests
-PYTHONPATH=src:. .venv/bin/python presentation/metrics.py        # calibration, certifications, stress
+PYTHONPATH=src:. .venv/bin/python presentation/metrics.py        # calibration, certifications, stress, receipts
 PYTHONPATH=src .venv/bin/python scripts/build_site_data.py       # pilot results
 bash scripts/run_evaluation.sh                                   # full evaluation
 ```

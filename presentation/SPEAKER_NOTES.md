@@ -132,7 +132,7 @@ Written by `generate_deck.js` from `notes.js`; the same text is in the notes pan
 
 **The one message.** Data used to build the rules is never used to prove them.
 
-**Say.** We generated 1,640 synthetic invoices in six separate sets, because no public GST invoice set has labels for when a system should refuse. The rules were chosen on the calibration set and then frozen. Certification uses 400 different invoices and is scored once. The pass mark was fixed beforehand: no invoice with an unsafe accepted field, out of at least 299. Our first attempt had two, so it failed, and we say so. We made the rules stricter, froze them again and built 400 more invoices. The second attempt had none, so it passed. A stress set of difficult documents has been scored too. Two layouts the system has never seen and 100 real public receipts are next in the queue.
+**Say.** We generated 1,640 synthetic invoices in six separate sets, because no public GST invoice set has labels for when a system should refuse. The rules were chosen on the calibration set and then frozen. Certification uses 400 different invoices and is scored once. The pass mark was fixed beforehand: no invoice with an unsafe accepted field, out of at least 299. Our first attempt had two, so it failed, and we say so. We made the rules stricter, froze them again and built 400 more invoices. The second attempt had none, so it passed. A stress set of difficult documents has been scored too. So have 100 real public receipts, and there it was not safe: 9 of 163 accepted values were unsafe. Two layouts the system has never seen are being read now.
 
 **Transition.** Here are the numbers.
 
@@ -147,7 +147,7 @@ Written by `generate_deck.js` from `notes.js`; the same text is in the notes pan
 
 **Likely questions**
 
-- *Why synthetic data?* Real invoices carry personal and business data, and we would not know the right answer for each hard case. The public receipts test real photographs.
+- *Why synthetic data?* Real invoices carry personal and business data, and we would not know the right answer for each hard case. The public receipts are real photographs, and they show the limit: the rules made for GST invoices are not safe there.
 - *Did you change the rules after seeing results?* Yes, twice: after calibration, and after the first certification failed. The protocol dates both. Each time, the new rules are tested on invoices nobody has used.
 - *Isn't a second attempt just trying until it works?* It would be on the same invoices. These were 400 new ones, scored once, and we report both attempts. We also give the stricter 97.5% bound, and it still passes: 0.92%.
 
@@ -183,7 +183,7 @@ Written by `generate_deck.js` from `notes.js`; the same text is in the notes pan
 
 **The one message.** A working prototype for one document type, with clear gaps.
 
-**Say.** This is for anyone who types purchase invoices into accounting software: small businesses, their accountants and accounts-payable teams. The value is in where people spend attention. In this picture the place of supply is not on the invoice. The system leaves it empty and says why, instead of guessing. The right-hand column is what we have not done.
+**Say.** This is for anyone who types purchase invoices into accounting software: small businesses, their accountants and accounts-payable teams. The value is in where people spend attention. In this picture the place of supply is not on the invoice. The system leaves it empty and says why, instead of guessing. The right-hand column is what we have not done. The first real documents we tried, public receipts, showed that the rules do not carry over: a receipt repeats too little to check.
 
 **Transition.** To close.
 
@@ -196,7 +196,7 @@ Written by `generate_deck.js` from `notes.js`; the same text is in the notes pan
 **Likely questions**
 
 - *Who are your users?* We have no customers and claim none. The need is our reasoning from the workflow, not a field study.
-- *Does it work for other documents?* The approach needs a document that repeats its facts. Receipts are next: 20 practice receipts are done, and 100 test receipts are queued.
+- *Does it work for other documents?* The approach needs a document that repeats its facts. On 100 real receipts it was safer than Patram alone, but not safe: 9 of 163 accepted values were unsafe, against 54 of 241. On one, the cash paid was read as the total and the change as a service charge, so the sum still balanced.
 
 ## 10. Close
 

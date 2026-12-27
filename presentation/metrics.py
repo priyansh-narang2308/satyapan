@@ -45,12 +45,12 @@ splits = {s: {"n": len(m), "templates": sorted({x["template"] for x in m}), "sce
           for s in ("dev", "calib", "certify", "certify2", "test_heldout", "stress") for m in [manifest(s)]}
 
 
-def scored(split):
+def scored(split, fields=FIVE):
     """The one scoring of a set, under the rules frozen at the time. Read from its stored report and not recomputed: the
     rules have changed since `certify` (version 2)."""
     rep = json.loads((r.results / split / "metrics.json").read_text())
     truth = {x["doc_id"]: x for x in manifest(split)}
-    rows = [x for x in map(json.loads, open(r.results / split / "per_field.jsonl")) if x["field"] in FIVE]
+    rows = [x for x in map(json.loads, open(r.results / split / "per_field.jsonl")) if x["field"] in fields]
     system = lambda name: [x for x in rows if x["system"] == name]
     why = lambda x: "misread" if x["expected"] == "ACCEPT" else truth[x["doc_id"]]["scenario"]
 
@@ -84,6 +84,7 @@ out = {"split": "calib", "documents": len(docs), "fields": len(docs) * len(SCORE
        "unsafe_kinds_two_reads": Counter(kind(x) for x in two if x.eligible and x.field in FIVE and x.wrong),
        "confidence_curve": curve, "splits": splits, "certified": certified(r.results),
        "first_certification": scored("certify"), "second_certification": scored("certify2"), "stress_test": scored("stress"),
+       "receipts": scored("cord_test", ["receipt_total", "receipt_subtotal", "receipt_tax"]),
        "correct_values_held_for_review": sum(1 for x in S if x.field in FIVE and not x.eligible and not x.wrong)}
 (HERE / "metrics.json").write_text(json.dumps(out, indent=1) + "\n")
 print(json.dumps(out))

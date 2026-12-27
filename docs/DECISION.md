@@ -7,7 +7,7 @@
 reader that returns every field as `ACCEPT`, `SEND_FOR_REVIEW` or `ABSTAIN`, with evidence.**
 
 - **Primary domain:** GST tax invoices, read for input-tax-credit (ITC) bookkeeping by MSME accountants and CA firms.
-- **Generic layer:** the same trust machinery is applied to arbitrary document questions. *Update 22 Dec: not built. DUDE was dropped; CORD receipts have their own checks and have not been read yet.*
+- **Generic layer:** the same trust machinery is applied to arbitrary document questions. *Update 22 Dec: not built. DUDE was dropped; CORD receipts have their own checks. Update 27 Dec: scored, 9 unsafe values among 163 accepted, so the approach does not carry over to receipts as it is.*
 
 ## The technical innovation we own
 **Redundancy-fused selective extraction with a statistically bounded accepted-error rate.**

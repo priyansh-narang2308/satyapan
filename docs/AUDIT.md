@@ -10,11 +10,11 @@ answers from the pinned Patram weights. What is missing is stated in each row.
 
 | Question | Answer |
 |---|---|
-| Has the system run on the real model? | Yes: 20 pilot, 300 calibration, 800 certification and 140 stress invoices, and 20 practice receipts |
+| Has the system run on the real model? | Yes: 20 pilot, 300 calibration, 800 certification and 140 stress invoices, and 120 receipts |
 | Are the decision rules final? | Frozen as `4cc14dc27033`, before any invoice of the second certification was read. The first rules were `b94c1cb8bd1e` |
 | Is there a certified error rate? | **Yes, for synthetic invoices in the four tested layouts.** Second attempt: 0 unsafe invoices in 400, an upper bound of 0.75% at 95% and 0.92% at 97.5%. The first attempt failed: 2 in 400, a bound of 1.57% |
-| Has it been tested on unseen layouts, the stress set or real receipts? | Stress: yes, 0 unsafe in 140 documents. Unseen layouts and real receipts: started, no result yet |
-| Has it been tested on real invoices? | No |
+| Has it been tested on unseen layouts, the stress set or real receipts? | Stress: yes, 0 unsafe in 140 documents. Real receipts: yes, and **it is not safe there**: 9 unsafe values among 163 accepted, on 8 of 100 receipts. Unseen layouts: running, no result yet |
+| Has it been tested on real invoices? | No. The receipts are the only real documents |
 
 ## Reading
 
@@ -37,7 +37,7 @@ answers from the pinned Patram weights. What is missing is stated in each row.
 | `decide/checks.py` | Used | `test_decision.py` | 11 invoice checks |
 | `decide/policy.py` | Used, frozen | `test_decision.py` | Fixed rules since 23 December, stricter for amounts since 24 December. The first risk-model policy is kept for comparison |
 | `release.py` | In use, lock open since 27 December | `test_app.py`, `test_check.py` | Accepts nothing unless the rules frozen now have passed certification |
-| `validate/receipts.py`, `patram/receipt_prompts.py` | Used on 20 practice receipts | `test_receipts.py` | For the CORD benchmark. Prompts frozen as `rc1` on 26 December |
+| `validate/receipts.py`, `patram/receipt_prompts.py` | Used on 20 practice and 100 test receipts | `test_receipts.py` | For the CORD benchmark. Prompts frozen as `rc1` on 26 December |
 
 ## Data and evaluation
 
@@ -46,7 +46,7 @@ answers from the pinned Patram weights. What is missing is stated in each row.
 | `datagen/invoice.py`, `templates.py`, `build.py` | Used | `test_generator.py`, `test_render_browser.py` | Six layouts, exact quotas, hashed images |
 | `datagen/degrade.py` | Used | Indirect | Seven kinds of damage. Severity has not been compared with what people can read |
 | `datagen/verify.py` | Used | `test_verify.py` | Recomputes the answers and checks hashes, quotas and overlap between sets |
-| `evaluate/runner.py` | Used. `certify`, `certify2` and `stress` scored once each | `test_runner.py` | Refuses a wrong model label, changed decision code and a second configuration |
+| `evaluate/runner.py` | Used. `certify`, `certify2`, `stress` and `cord_test` scored once each | `test_runner.py` | Refuses a wrong model label, changed decision code and a second configuration |
 | `evaluate/systems.py` | Used | `test_runner.py` | Four baselines, Satyapan, five versions with a part removed or changed, and three baselines limited to the same fields |
 | `evaluate/stats.py` | Used | `test_stats.py` | Exact bounds counted per invoice |
 | `playground/` | Used | `test_playground_analysis.py` | Small early samples. They are not part of any evaluation set |
@@ -57,10 +57,10 @@ answers from the pinned Patram weights. What is missing is stated in each row.
 | Calibration | 300 | 300 | Yes. The rules were chosen on it |
 | Certification, first attempt | 400 | 400 | Once. Not passed |
 | Certification, second attempt | 400 | 400 | Once. **Passed** |
-| Held-out layouts | 250 | Started | No |
+| Held-out layouts | 250 | Running | No |
 | Stress | 140 | 140 | Once |
 | CORD receipts, practice | 100 | 20 | Counts only |
-| CORD receipts, test | 100 | Started | No |
+| CORD receipts, test | 100 | 100 | Once. 9 unsafe values |
 
 ## Use
 
@@ -92,6 +92,8 @@ answers from the pinned Patram weights. What is missing is stated in each row.
 - The certified rate covers new invoices like the tested ones. It does not cover other layouts, languages or real scans.
 - Caution has a cost: 401 correct values among 2,000 were held in the second certification. Under motion blur the stress test
   accepted 3 of 85 values.
+- Receipts are not safe to accept automatically: 9 of 163 accepted values were unsafe. The rules that accept amounts only together and
+  ask for a passed check name the three GST amounts, so they do not cover receipt fields.
 - All invoices are synthetic and in English. The handwriting is drawn with fonts.
 - A misread that happens to form a valid GSTIN passes the check digit. `dev-0136` prints an invalid GSTIN with an I, and in the
   Playground Patram read it as a 1, which makes it valid.

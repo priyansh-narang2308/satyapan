@@ -1397,5 +1397,98 @@
    "invoices_with_unsafe": 0
   }
  },
+ "receipts": {
+  "documents": 100,
+  "frozen_sha256": "4cc14dc27033da5e2367303b1f7a3e4ce21923e3202b38bc45073cadf77e1f80",
+  "passed": null,
+  "upper95": 0.13971711921304591,
+  "upper975": null,
+  "systems": {
+   "one_read": {
+    "accepted": 241,
+    "of": 295,
+    "unsafe": 54,
+    "invoices_with_unsafe": 43
+   },
+   "two_reads": {
+    "accepted": 185,
+    "of": 295,
+    "unsafe": 17,
+    "invoices_with_unsafe": 14
+   },
+   "no_checks": {
+    "accepted": 172,
+    "of": 295,
+    "unsafe": 11,
+    "invoices_with_unsafe": 9
+   },
+   "satyapan": {
+    "accepted": 163,
+    "of": 295,
+    "unsafe": 9,
+    "invoices_with_unsafe": 8
+   }
+  },
+  "unsafe_kinds_no_checks": {
+   "receipt": 10,
+   "misread": 1
+  },
+  "correct_values_held_for_review": 35,
+  "confidence_curve": [
+   [
+    25,
+    1
+   ],
+   [
+    50,
+    4
+   ],
+   [
+    75,
+    8
+   ],
+   [
+    100,
+    11
+   ],
+   [
+    125,
+    16
+   ],
+   [
+    150,
+    23
+   ],
+   [
+    175,
+    30
+   ],
+   [
+    200,
+    38
+   ],
+   [
+    225,
+    47
+   ],
+   [
+    241,
+    54
+   ]
+  ],
+  "unsafe_among_most_confident": 27,
+  "undamaged": {
+   "accepted": 0,
+   "of": 0,
+   "unsafe": 0,
+   "invoices_with_unsafe": 0
+  },
+  "motion_blur": {
+   "accepted": 0,
+   "of": 0,
+   "unsafe": 0,
+   "invoices_with_unsafe": 0
+  }
+ },
  "correct_values_held_for_review": 314
 }
