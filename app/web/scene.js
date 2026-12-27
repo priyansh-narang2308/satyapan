@@ -1,6 +1,6 @@
-// The landing scene: one real pilot invoice and Patram's stored reads of it, as the coloured copies of an invoice book.
+// The landing scene: one development invoice and Patram's stored reads of it, as the coloured copies of an invoice book.
 // Build: app/web/build.sh. Units: 100 image pixels = 1. Only position, camera and paper are drawn here; every
-// value on a copy comes from pilot.json, which scripts/build_site_data.py computes from the stored evidence.
+// value on a copy comes from landing.json, which scripts/build_site_data.py computes from the stored evidence.
 import { CanvasTexture, DirectionalLight, DoubleSide, Group, HemisphereLight, Mesh, MeshBasicMaterial, MeshStandardMaterial,
   MultiplyBlending, PCFShadowMap, PerspectiveCamera, PlaneGeometry, Scene, ShadowMaterial, SRGBColorSpace, Vector3, WebGLRenderer } from "three";
 

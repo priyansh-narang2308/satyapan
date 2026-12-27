@@ -4,7 +4,7 @@ usage: PYTHONPATH=src:. python deploy/space.py FOLDER                 build only
        uvx --with huggingface_hub python deploy/upload.py FOLDER USER/satyapan
 
 The pages are the app's own. What the server would answer is written to files here, and deploy/static_api.js replies from
-them. Only the pilot and calibration sets are included; other sets are left out by name.
+them. Every set listed in SETS is synthetic and has already been scored; the real receipts are left out.
 """
 import json
 import shutil
@@ -18,7 +18,7 @@ from satyapan.datagen.invoice import SCORED_FIELDS
 from satyapan.evaluate.runner import ROOT, Runner
 from satyapan.validate.gst import CURRENT_STATE_CODES
 
-SETS = ("calib", "dev")
+SETS = ("calib", "certify2", "stress", "test_heldout", "dev")
 STORE = "https://*.hf.co"      # Hugging Face sends larger images and fonts from here, by region
 NOTE = "Online demo with stored answers. Your edits stay in this browser."
 

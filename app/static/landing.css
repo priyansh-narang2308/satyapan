@@ -38,9 +38,7 @@ p{margin:0;max-width:62ch;text-wrap:pretty}
 .plot{display:grid;grid-template-columns:minmax(190px,20rem) minmax(0,1fr);gap:12px 40px;align-items:start;padding:24px 0;border-top:1px solid #c9dbd0}
 .plot h3{margin:0;font-size:1.375rem;font-weight:600;line-height:1.2;letter-spacing:-.01em}
 .plot p{margin-top:6px;color:var(--deep-2)}.plot b{color:var(--red);font-weight:640}.plot.ours b{color:var(--deep)}
-.cells{display:grid;grid-template-columns:repeat(40,minmax(0,1fr));gap:3px}
-.cells i{aspect-ratio:1;background:#a8cdb7}.cells i.bad{background:var(--red)}.cells i.off{background:none;box-shadow:inset 0 0 0 1px #d6e3db}
-.plot.ours .cells i:not(.off){background:#1d6a4a}
+.cells{display:block;width:100%;height:auto}
 .note{color:var(--deep-2)}
 .limits{background:var(--pink);color:var(--rose)}
 .limits dl{margin:52px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px clamp(32px,7vw,120px)}
@@ -56,6 +54,6 @@ footer{margin-top:clamp(70px,14vh,150px);font-size:1rem;color:#a9ccb8}footer p{m
  .step.open h1{max-width:none}.step.open{min-height:112svh;padding-top:64px}.step.open p{font-size:1.125rem}.step.open .say{padding-bottom:14px}
  .step:last-child{min-height:100svh}
  .stage img{right:20px;left:20px;width:calc(100% - 40px);top:auto;bottom:6%;transform:none}
- .plot{grid-template-columns:1fr;gap:14px}.cells{grid-template-columns:repeat(20,minmax(0,1fr))}
+ .plot{grid-template-columns:1fr;gap:14px}
  .limits dl{grid-template-columns:1fr;gap:32px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}

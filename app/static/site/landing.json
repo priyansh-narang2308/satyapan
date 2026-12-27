@@ -1,0 +1,150 @@
+{
+ "sets": {
+  "certify2": {
+   "documents": 400,
+   "values": 2000,
+   "systems": {
+    "B1": {
+     "accepted": 1905,
+     "unsafe": 300
+    },
+    "B3": {
+     "accepted": 1695,
+     "unsafe": 207
+    },
+    "S_no_checks": {
+     "accepted": 1354,
+     "unsafe": 56
+    },
+    "S": {
+     "accepted": 1250,
+     "unsafe": 0
+    }
+   },
+   "correct_values_sent_to_a_person": 401
+  },
+  "stress": {
+   "documents": 140,
+   "values": 700,
+   "systems": {
+    "B1": {
+     "accepted": 637,
+     "unsafe": 166
+    },
+    "B3": {
+     "accepted": 500,
+     "unsafe": 89
+    },
+    "S_no_checks": {
+     "accepted": 319,
+     "unsafe": 17
+    },
+    "S": {
+     "accepted": 265,
+     "unsafe": 0
+    }
+   },
+   "correct_values_sent_to_a_person": 225
+  },
+  "test_heldout": {
+   "documents": 250,
+   "values": 1250,
+   "systems": {
+    "B1": {
+     "accepted": 1189,
+     "unsafe": 209
+    },
+    "B3": {
+     "accepted": 876,
+     "unsafe": 100
+    },
+    "S_no_checks": {
+     "accepted": 440,
+     "unsafe": 17
+    },
+    "S": {
+     "accepted": 259,
+     "unsafe": 1
+    }
+   },
+   "correct_values_sent_to_a_person": 745
+  },
+  "cord_test": {
+   "documents": 100,
+   "values": 295,
+   "systems": {
+    "B1": {
+     "accepted": 241,
+     "unsafe": 54
+    },
+    "B3": {
+     "accepted": 185,
+     "unsafe": 17
+    },
+    "S_no_checks": {
+     "accepted": 172,
+     "unsafe": 11
+    },
+    "S": {
+     "accepted": 163,
+     "unsafe": 9
+    }
+   },
+   "correct_values_sent_to_a_person": 35
+  }
+ },
+ "sample": {
+  "doc_id": "dev-0000",
+  "words_amount": "26700",
+  "reads": {
+   "supplier_gstin": {
+    "kv_schema": "07HYE FY7254X1ZD",
+    "ocr3_targeted": "07HYEFY7254X1ZD"
+   },
+   "buyer_gstin": {
+    "kv_schema": "07BVOPI5665M1ZT",
+    "ocr3_targeted": "07BV0PI5665M1ZT",
+    "ocr3_crop": "07BV0PI5665M1ZT"
+   },
+   "invoice_number": {
+    "kv_schema": "468/2026-27",
+    "ocr3_targeted": "468/2026-27"
+   },
+   "invoice_date": {
+    "kv_schema": "10/05/2026",
+    "ocr3_targeted": "10/05/2026"
+   },
+   "place_of_supply": {
+    "kv_schema": "Delhi (07)",
+    "ocr3_targeted": "Delhi (07)"
+   },
+   "taxable_value": {
+    "kv_schema": "65000.0",
+    "ocr3_targeted": "65,000.00"
+   },
+   "total_tax": {
+    "kv_schema": "11700.0",
+    "ocr3_targeted": "11,700.00"
+   },
+   "total_amount": {
+    "kv_schema": "76700.0",
+    "ocr3_targeted": "₹ 76,700.00",
+    "ocr3_crop": "₹ 76,700.00"
+   }
+  },
+  "suggested": {
+   "supplier_gstin": "07HYEFY7254X1ZD",
+   "buyer_gstin": "07BVOPI5665M1ZT",
+   "invoice_number": "468/2026-27",
+   "invoice_date": "2026-05-10",
+   "place_of_supply": "07",
+   "taxable_value": "65000.00",
+   "total_tax": "11700.00",
+   "total_amount": "76700.00"
+  },
+  "gstin_check_digit_ok": {
+   "07BV0PI5665M1ZT": false,
+   "07BVOPI5665M1ZT": true
+  }
+ }
+}

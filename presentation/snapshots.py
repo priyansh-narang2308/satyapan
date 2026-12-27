@@ -37,14 +37,16 @@ DESK = {
         "Every value looks fine, but the title says proforma. Nothing on it can be accepted."),
     "07_line_items": ("calib-0022", None, "dark", "items", "The line-item table, read by Patram",
         "Each row is stored and added up against the taxable value. Dark mode follows the system setting."),
+    "16_accepted_by_itself": ("certify2-0070", "supplier_gstin", "light", "", "Five values accepted without a person",
+        "An unseen certification invoice with a shadow across it. Patram's answers match, and every check on them passes."),
 }
 
 
-def chrome(p, scheme, view, scale=2):
+def chrome(p, scheme, view, scale=2, split="calib"):
     page = p.new_context(viewport=view, device_scale_factor=scale, color_scheme=scheme).new_page()
     page.goto(f"{APP}/review")
     page.wait_for_selector("#queue button")
-    page.select_option("#split", "calib")
+    page.select_option("#split", split)
     page.wait_for_timeout(500)
     page.locator("#show-all").click()
     return page
@@ -91,10 +93,17 @@ img = lambda raw, cls, style="": f'<img class="{cls}" style="{style}" src="data:
 def main():
     want = set(sys.argv[1:])
     with sync_playwright() as p:
-        b = p.chromium.launch(args=["--hide-scrollbars"])
+        b = p.chromium.launch(args=["--hide-scrollbars", "--use-gl=angle"])
+        name = "00_landing_page"
+        if not want or name in want:
+            page = b.new_context(viewport={"width": W, "height": H}, device_scale_factor=SCALE).new_page()
+            page.goto(APP)
+            page.wait_for_selector(".live .plot.ours")
+            page.wait_for_timeout(1500)
+            page.screenshot(path=OUT / f"{name}.png")
         for name, (doc, field, scheme, unfold, head, sub) in DESK.items():
             if not want or name in want:
-                raw = desk(chrome(b, scheme, VIEW), doc, field, unfold)
+                raw = desk(chrome(b, scheme, VIEW, split=doc.rsplit("-", 1)[0]), doc, field, unfold)
                 frame(b, name, f"<h1>{head}</h1><p>{sub}</p>{img(raw, 'app')}")
         name = "08_on_a_phone"
         if not want or name in want:

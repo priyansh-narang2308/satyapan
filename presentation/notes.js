@@ -7,7 +7,7 @@ module.exports = (m, n) => {
       title: "Cover", purpose: "Say what Satyapan is in one breath.", message: "Every extracted field should come with a reason to trust it.",
       say: "This is Satyapan. The word means verification. BharatGen's Patram 1.5 reads a GST invoice, and Satyapan decides which of those values can be trusted, which need a person, and which should be left blank. The invoice on this slide is one of our synthetic ones. Patram read the buyer's GSTIN three times. Two readings turned the letter O into a zero. The GSTIN's own check digit only fits the letter O.",
       next: "Why does a second opinion matter when the model reads so well?",
-      detail: ["Invoice dev-0000 from the development set. The readings and the check-digit result are stored in app/static/site/pilot.json.", "Track 3: how to make Patram's answers accurate enough to trust without a person checking each one."],
+      detail: ["Invoice dev-0000 from the development set. The readings and the check-digit result are stored in app/static/site/landing.json.", "Track 3: how to make Patram's answers accurate enough to trust without a person checking each one."],
       qa: [["Is this an official GST tool?", "No. It is not connected to the GST portal or registry. A valid check digit means the number is well formed, not that the business is registered."]],
     },
     {
@@ -70,7 +70,7 @@ module.exports = (m, n) => {
       title: "Close", purpose: "Leave one sentence behind.", message: "Patram reads the page. Satyapan verifies the evidence.",
       say: "Patram reads the page. Satyapan verifies the evidence. The code, the data, the prompts and the evaluation are in the repository. The review desk is online, and there is a film of the application running. Thank you.",
       next: "Questions.",
-      detail: ["Repository: github.com/priyansh-narang2308/satyapan", "Film: youtu.be/Z4pcFGWHEAY", "Review desk: priyansh2308-satyapan.static.hf.space. It shows stored answers for 320 synthetic invoices and does not run the model."],
+      detail: ["Repository: github.com/priyansh-narang2308/satyapan", "Film: youtu.be/Z4pcFGWHEAY", "Review desk: priyansh2308-satyapan.static.hf.space. It shows stored answers for 1,110 synthetic invoices and does not run the model."],
       qa: [["What would you do with another month?", "Host the model, test on real invoices with permission, and extend the checks to purchase orders and delivery notes."]],
     },
   ];

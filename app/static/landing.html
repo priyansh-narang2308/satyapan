@@ -16,7 +16,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar">
   <a class="mark" href="/">Satyapan <span lang="hi">सत्यापन</span></a>
-  <nav aria-label="Page"><a href="#results">Pilot results</a><a href="#limits">Limits</a><a class="go" href="/review">Review desk</a></nav>
+  <nav aria-label="Page"><a href="#results">Results</a><a href="#limits">Limits</a><a class="go" href="/review">Review desk</a></nav>
 </header>
 <main id="main">
   <section class="story" id="story" aria-label="How Satyapan checks an invoice">
@@ -48,24 +48,26 @@
 
   <section class="results" id="results">
     <h2>What gets past each method</h2>
-    <p class="lead">Each square is one invoice field let through without a person looking. Red squares should have been stopped. Empty squares were held back.</p>
+    <p class="lead">Patram read 400 invoices that Satyapan had never seen. Each square is one value. Green was accepted without a person, red was accepted but unsafe, and pale was sent to a person.</p>
     <div id="plots"></div>
-    <p class="note">20 synthetic development invoices, 160 fields. We improved two rules after seeing these invoices, so this shows how the system behaves. It is not an accuracy claim.</p>
+    <p class="note">Unsafe means the value is wrong, or the invoice needed a person. These are 2,000 values: two GSTINs and three amounts on each synthetic invoice. The rules were frozen first and the set was scored once. With 95% confidence, at most 0.75% of invoices like these would have an unsafe value accepted.</p>
   </section>
 
   <section class="limits" id="limits">
     <h2>Where it still falls short</h2>
     <dl>
-      <div><dt>GSTINs are hard to read</dt><dd>They account for 21 of the 30 wrong reads in the pilot, usually one character swapped, dropped or added.</dd></div>
+      <div><dt>Safety costs review work</dt><dd>401 correct values were also sent to a person. The invoice number, date and place of supply always are, so counting all eight fields, 39% were accepted.</dd></div>
+      <div><dt>It took two attempts</dt><dd>The first test, on 400 other invoices, let 2 unsafe values through. We made the rules stricter, froze them again and tested on new invoices.</dd></div>
+      <div><dt>New layouts are harder</dt><dd>On 250 invoices in two layouts it had never seen, it accepted only 259 of 1,250 values, and 1 was unsafe: a letter O read as a zero.</dd></div>
+      <div><dt>It is not safe on receipts</dt><dd>On 100 real shop receipts, 9 of the 163 values it accepted were unsafe. A receipt repeats less than an invoice, so there is less to check.</dd></div>
       <div><dt>A check digit can be fooled</dt><dd>One invoice prints an invalid GSTIN with the letter I. Patram read a 1, which happens to make it valid.</dd></div>
-      <div><dt>It is cautious</dt><dd>17 correct fields in the pilot were still sent to a person.</dd></div>
-      <div><dt>The invoices are synthetic</dt><dd>We have not tested real scans yet. No real taxpayer data is used.</dd></div>
+      <div><dt>The invoices are synthetic</dt><dd>No real taxpayer data is used. Real invoices need their own test.</dd></div>
     </dl>
   </section>
 
   <section class="close">
-    <h2 id="state">Nothing is accepted automatically yet</h2>
-    <p id="state-text">Satyapan first has to prove its error rate on invoices it has never seen. Until then a person confirms every value.</p>
+    <h2 id="state">See what it accepts, and why</h2>
+    <p id="state-text">Open any invoice from the certification, stress or new-layout test. Every value comes with Patram’s answers and the checks behind it, and the answer key is one click away.</p>
     <p><a class="button" href="/review">Open the review desk</a></p>
     <footer><p>Reader: Patram 1.5 by BharatGen. Built for the Patram Innovision Hackathon.</p></footer>
   </section>

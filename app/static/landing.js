@@ -1,24 +1,29 @@
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
-const NAMES = { B0: "Raw Patram", B1: "Patram, keeping its own “I don’t know”", B3: "Accept when two reads agree", S: "Satyapan’s checks" };
+const NAMES = { B1: "Trust one Patram answer", B3: "Accept when two answers agree", S_no_checks: "Satyapan without its checks", S: "Satyapan" };
+const COLS = 100, CELL = 12;       // one square per value, drawn on a canvas because there are thousands
 
-const pilot = await (await fetch("/static/site/pilot.json")).json();
+const site = await (await fetch("/static/site/landing.json")).json();
+const test = site.sets.certify2, num = (n) => n.toLocaleString("en-IN");
 for (const [k, name] of Object.entries(NAMES)) {
-  const s = pilot.systems[k], cells = el("div", { className: "cells" });
-  cells.setAttribute("aria-hidden", "true");
-  for (let i = 0; i < pilot.fields; i++) cells.append(el("i", { className: i < s.unsafe ? "bad" : i < s.through ? "" : "off" }));
-  const text = el("p", {}, `${s.through} let through, `, el("b", { textContent: `${s.unsafe} unsafe` }));
+  const s = test.systems[k], c = el("canvas", { className: "cells", width: COLS * CELL, height: Math.ceil(test.values / COLS) * CELL }), g = c.getContext("2d");
+  c.setAttribute("aria-hidden", "true");
+  for (let i = 0; i < test.values; i++) {
+    g.fillStyle = i < s.unsafe ? "#c02a1c" : i < s.accepted ? (k === "S" ? "#1d6a4a" : "#a8cdb7") : "#e6efe9";
+    g.fillRect((i % COLS) * CELL, Math.floor(i / COLS) * CELL, CELL - 3, CELL - 3);
+  }
+  const text = el("p", {}, `${num(s.accepted)} accepted, `, el("b", { textContent: `${num(s.unsafe)} unsafe` }));
   document.getElementById("plots").append(el("div", { className: "plot" + (k === "S" ? " ours" : "") },
-    el("div", {}, el("h3", { textContent: name }), text), cells));
+    el("div", {}, el("h3", { textContent: name }), text), c));
 }
 
 fetch("/api/status").then((r) => r.json()).then((s) => {
-  if (!s.calibrated) return;
-  document.getElementById("state").textContent = "See what it accepts, and why";
-  document.getElementById("state-text").textContent = "Every accepted value comes with the reads and checks behind it. Everything else waits for a person.";
+  if (s.calibrated) return;        // a copy without the passed certification accepts nothing, and says so
+  document.getElementById("state").textContent = "Nothing is accepted automatically yet";
+  document.getElementById("state-text").textContent = "This copy has no passed certification for its rules, so a person confirms every value.";
 }).catch(() => {});
 
 try {
   const { start } = await import("/static/scene.js");
-  await start(document.getElementById("scene"), document.getElementById("story"), pilot.sample);
+  await start(document.getElementById("scene"), document.getElementById("story"), site.sample);
   document.documentElement.classList.add("live");
 } catch (e) { console.warn("3D view unavailable, showing the invoice image instead.", e); }

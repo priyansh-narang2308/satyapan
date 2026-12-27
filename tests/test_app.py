@@ -113,9 +113,19 @@ def test_both_pages_are_served_and_load_only_local_files(env):
             assert c.get(ref).status_code == 200, ref
 
 
-def test_landing_page_numbers_come_from_the_stored_pilot():
-    from scripts import build_site_data
-    assert json.loads(build_site_data.OUT.read_text()) == json.loads(json.dumps(build_site_data.data()))
+def test_landing_page_numbers_come_from_the_stored_reports():
+    from scripts import build_site_data as b
+    site = json.loads(b.OUT.read_text())
+    assert site == json.loads(json.dumps(b.data()))
+    page, sets = (b.ROOT / "app/static/landing.html").read_text(), site["sets"]
+    cert, new, shop = (sets[k] for k in ("certify2", "test_heldout", "cord_test"))
+    first = b.scored("certify", b.FIVE)["systems"]["S"]["unsafe"]
+    every = sum(x["accepted"] for x in map(json.loads, open(b.ROOT / "results/certify2/per_field.jsonl")) if x["system"] == "S")
+    for text in (f"{cert['documents']} invoices that Satyapan had never seen", f"{cert['values']:,} values: two GSTINs", f"let {first} unsafe values through",
+                 f"{cert['correct_values_sent_to_a_person']} correct values", f"{every / cert['documents'] / 8:.0%} were accepted",
+                 f"On {new['documents']} invoices", f"only {new['systems']['S']['accepted']} of {new['values']:,} values, and {new['systems']['S']['unsafe']} was unsafe",
+                 f"{shop['documents']} real shop receipts, {shop['systems']['S']['unsafe']} of the {shop['systems']['S']['accepted']} values"):
+        assert text in page, text
 
 
 def test_a_changed_evidence_file_is_read_again(env):

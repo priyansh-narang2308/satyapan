@@ -220,8 +220,9 @@ before any certification invoice was read. The [protocol](docs/EVALUATION_PROTOC
 ## Quick start
 
 **Online, nothing to install:** open the [review desk](https://priyansh2308-satyapan.static.hf.space). It shows the stored
-Patram answers for the 20 pilot and 300 calibration invoices. Your edits stay in your browser. It does not run the model,
-so it can't read a new invoice.
+Patram answers for 1,110 synthetic invoices: the certification, stress and new-layout tests, calibration and the pilot.
+Turn on the answer key to compare each value with the truth. Your edits stay in your browser. It does not run the model, so
+it can't read a new invoice.
 
 **On your computer:** you need Python 3.12 and [uv](https://docs.astral.sh/uv/), but no GPU and no model download.
 
@@ -234,7 +235,7 @@ PYTHONPATH=src:. .venv/bin/python -m uvicorn app.server:app --port 8321
 ```
 
 Open http://localhost:8321 for the introduction and http://localhost:8321/review for the review desk. The repository holds
-the images of the 20 pilot invoices and the 8 used in the small study; the online desk has the calibration images too.
+the images of the 20 pilot invoices and the 8 used in the small study; the online desk has the images of every set it shows.
 
 ## Check your own invoice
 
@@ -341,7 +342,7 @@ After the installation above, all of these work from stored Patram answers and n
 .venv/bin/python -m playwright install chromium                  # some tests need a browser
 PYTHONPATH=src:. .venv/bin/python -m pytest -q tests             # all tests
 PYTHONPATH=src:. .venv/bin/python presentation/metrics.py        # calibration, every scored set
-PYTHONPATH=src .venv/bin/python scripts/build_site_data.py       # pilot results
+PYTHONPATH=src .venv/bin/python scripts/build_site_data.py       # landing page data
 bash scripts/run_evaluation.sh                                   # full evaluation
 ```
 

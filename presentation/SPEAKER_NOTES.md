@@ -14,7 +14,7 @@ Written by `generate_deck.js` from `notes.js`; the same text is in the notes pan
 
 **Technical detail**
 
-- Invoice dev-0000 from the development set. The readings and the check-digit result are stored in app/static/site/pilot.json.
+- Invoice dev-0000 from the development set. The readings and the check-digit result are stored in app/static/site/landing.json.
 - Track 3: how to make Patram's answers accurate enough to trust without a person checking each one.
 
 **Likely questions**
@@ -215,7 +215,7 @@ Written by `generate_deck.js` from `notes.js`; the same text is in the notes pan
 
 - Repository: github.com/priyansh-narang2308/satyapan
 - Film: youtu.be/Z4pcFGWHEAY
-- Review desk: priyansh2308-satyapan.static.hf.space. It shows stored answers for 320 synthetic invoices and does not run the model.
+- Review desk: priyansh2308-satyapan.static.hf.space. It shows stored answers for 1,110 synthetic invoices and does not run the model.
 
 **Likely questions**
 
