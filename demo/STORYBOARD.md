@@ -1,16 +1,18 @@
 # Storyboard
 
-Runtime 2:50.9. 1920×1080, 30 fps. Times come from `film/timeline.json`.
+Runtime 2:49.1. 1920×1080, 30 fps. Times come from `film/timeline.json`.
 
 | Time | Scene | Picture | Words on screen |
 |---|---|---|---|
-| 0:00.0–0:12.2 | The problem | A clean invoice slides out of the dark and the camera moves to its total. The same page then blurs: this is the real blurred image Patram was given later in the film. | One misread digit can change everything. |
-| 0:12.2–0:28.5 | Satyapan | Name and line, then the running application's landing page: one invoice and three readings of it, one of them wrong. | Satyapan / Evidence-backed GST invoice verification. |
-| 0:28.5–0:50.1 | Reading | Review desk. Opens calib-0022, shows both readings of the supplier GSTIN, the line-item table next to the page, and a line from the printed taxable value to the extracted one. | Patram 1.5 perception / Structured extraction |
-| 0:50.1–1:17.4 | Checking | GSTIN check digit, tax components, then the total. The camera goes to the page, where figures and words disagree, and back to the failed check. | Deterministic validation / Cross-field consistency / Evidence, not assumptions |
-| 1:17.4–1:43.2 | A difficult scan | calib-0027, blurred. Three readings, one row at a time, two failed checks, the words on the page. Ends on the four totals with only the last digit coloured. | Difficult documents / Targeted re-reading / Uncertainty detected |
-| 1:43.2–2:07.7 | Three outcomes | Accept, send for review, abstain. Then calib-0017, whose place of supply is not on the page, and two values being confirmed by hand. | Abstain: no value is better than a guess |
-| 2:07.7–2:38.7 | Results | All 300 calibration invoices, with the difficult kinds picked out and counted. Three bars. Then what has not been tested yet. | Not proof yet |
-| 2:38.7–2:50.9 | Close | Quiet end card, fade. | Patram reads the page. Satyapan checks the evidence. Know when to trust. Know when not to guess. |
+| 0:00.0–0:06.7 | The problem | A clean invoice; the camera moves to its total, and the page turns into the real blurred image Patram was given. | One misread digit can change everything. |
+| 0:06.7–0:22.1 | Satyapan | Name and line. Patram reads, Satyapan decides. Then the three outcomes. | Accept / Send to a person / Leave empty |
+| 0:22.1–0:49.0 | Three answers, all wrong | Review desk, calib-0273. Two readings and two checks of a GSTIN, four accepted values, then a buyer's GSTIN that Patram misread the same way three times. | Three answers agree, all three wrong |
+| 0:49.0–1:01.4 | A page that contradicts itself | calib-0022. Every reading is right, but figures and words differ on the page. | Read correctly, but the page contradicts itself |
+| 1:01.4–1:14.0 | Asking Patram to check itself | Eight development invoices: both amounts, what Patram said, and what is true. | Do the words match the figures? |
+| 1:14.0–1:33.4 | A blurred scan | calib-0027. Three readings, two failed checks, then the four totals with only the last digit coloured. | Two answers agree, both wrong |
+| 1:33.4–1:46.2 | A planted instruction | calib-0036. The faint text on the page, Patram's report of it, and the total that did not change. | Reported, never followed |
+| 1:46.2–2:18.9 | Certification | The 400 invoices, three bars, then both attempts side by side. | Two attempts, both reported |
+| 2:18.9–2:39.7 | Harder tests | Difficult documents, unseen layouts and real receipts, each next to one Patram answer. | 0, 1 and 9 unsafe |
+| 2:39.7–2:49.1 | Close | End card, fade. | Know when to trust. Know when not to guess. |
 
-Green means the evidence agrees, amber means look at this, red means a check failed or there is no value. Subtitles sit below the application's frame, so they never cover a control.
+Green means the evidence agrees, amber means look at this, red means a check failed or a value is unsafe. Subtitles sit below the application's frame, so they never cover a control.

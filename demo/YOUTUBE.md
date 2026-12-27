@@ -1,6 +1,6 @@
 # YouTube listing
 
-Published 23 December 2026, public: https://youtu.be/c8v992e_H70
+First film, published 23 December 2026: https://youtu.be/c8v992e_H70. This text is for the final film of 27 December, not uploaded yet.
 
 Video: `final/SATYAPAN_DEMO.mp4`. Thumbnail: `final/thumbnail.png`. Subtitles: already burned in, so do not also upload the SRT.
 
@@ -12,19 +12,21 @@ Satyapan: Catching Silent Errors in GST Invoices with Patram 1.5
 
 One misread digit on an invoice can quietly become bad data. Satyapan makes those errors visible.
 
-BharatGen's Patram 1.5 reads each GST invoice more than once. Satyapan compares the readings, then checks them against the GSTIN check digit, the tax arithmetic and the total in words. Every field ends in one of three ways: accepted, sent for review, or left empty.
+BharatGen's Patram 1.5 reads each GST invoice more than once. Satyapan compares the readings, then checks them against the GSTIN check digit, the tax arithmetic and the total in words. Every field is accepted, sent to a person, or left empty.
+
+On 400 new synthetic invoices, trusting one Patram answer let 300 unsafe values through. Satyapan accepted 1,250 of 2,000 values, and none was unsafe.
 
 Chapters
-0:00 The problem
-0:12 What Satyapan does
-0:28 How Patram reads an invoice
-0:50 Checking the evidence
-1:17 A badly blurred scan
-1:43 Accept, review or abstain
-2:07 Results so far
-2:38 Know when not to guess
+0:00 The problem, and what Satyapan does
+0:22 Three answers agree, all wrong
+0:49 A page that contradicts itself
+1:01 Can Patram check itself?
+1:14 A badly blurred scan
+1:33 A hidden instruction
+1:46 Certification on 400 new invoices
+2:18 Harder tests, and where it fails
 
-About the results: the figures come from 300 synthetic calibration invoices, the same data the rules were chosen on, so they are not proof of accuracy. Tests on unseen invoices were still in progress when this film was made. Automatic acceptance stays locked until they pass.
+About the results: this was the second attempt. The first let 2 unsafe values through. The 2,000 values are the five fields Satyapan may accept; counting all eight fields, it accepted 39%. On layouts it had never seen, 1 of 259 accepted values was unsafe. On 100 real public shop receipts, 9 of 163 were, so it should not be used on receipts without a person.
 
 The app footage is real and shows stored Patram 1.5 readings. All invoices are synthetic, with no real taxpayer data. The narration is a synthetic voice (Kokoro), and the music was made for this film.
 

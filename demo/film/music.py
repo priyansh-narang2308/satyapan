@@ -23,7 +23,7 @@ def key(m, v=1.):                    # felt piano: decaying partials, the high o
 bar = 5.2; prog = [[38, 57, 62, 65, 69], [34, 58, 62, 65, 69], [41, 57, 60, 65, 72], [36, 55, 60, 64, 67], [38, 57, 62, 65, 69], [31, 58, 62, 67, 70], [34, 58, 62, 65, 70], [36, 57, 60, 65, 67]]
 end = [41, 57, 60, 65, 72]; P, K, U = (np.zeros((N, 2)) for _ in range(3)); bars = int(np.ceil(T["total"] / bar))
 for b in range(bars):
-    at = b * bar; c = end if at > S["s8"]["start"] - 1 else prog[b % 8]
+    at = b * bar; c = end if at > S["s10"]["start"] - 1 else prog[b % 8]
     for i, m in enumerate(c): add(P, at, pad(m, bar + 3), .5 if i == 0 else .22, [0, -.5, .4, -.2, .6][i])
     live = at > S["s2"]["start"] - 1
     for j, (m, off) in enumerate(((c[3], 0), (c[4], 1.3), (c[2] + 12, 2.6), (c[3], 3.9))):
@@ -31,9 +31,9 @@ for b in range(bars):
     for j in range(16):              # gentle electronic texture
         m = c[1 + (j * 3) % 4] + 12; t = np.arange(int(.5 * SR)) / SR; add(U, at + j * bar / 16, np.sin(2 * np.pi * hz(m) * t) * np.exp(-t * 11) * np.minimum(1, t / .008), .11, .7 * np.sin(j * 1.9))
 a = lambda k, d=0: S[k]["start"] + d
-P *= env([(0, 0), (2.5, .8), (a("s2"), 1), (a("s5"), 1), (a("s5", 4), .75), (a("s6"), .9), (a("s7", 4), 1.15), (a("s8"), 1.1), (T["total"] - 4.5, 1), (T["total"] - .4, 0), (T["total"], 0)])[:, None]
-K *= env([(0, .55), (a("s2"), .9), (a("s5"), .9), (a("s5", 3), .5), (a("s6"), .85), (a("s7"), 1.1), (T["total"] - 4.5, .9), (T["total"] - .4, 0), (T["total"], 0)])[:, None]
-U *= env([(0, 0), (a("s3"), 0), (a("s3", 6), .7), (a("s4"), .9), (a("s5", -1), .8), (a("s5", 2), 0), (a("s6"), 0), (a("s7"), .6), (a("s7", 8), 1.2), (a("s8", -1), .9), (a("s8", 3), 0), (T["total"], 0)])[:, None]
+P *= env([(0, 0), (2.5, .8), (a("s2"), 1), (a("s6"), 1), (a("s6", 4), .75), (a("s7"), .9), (a("s8", 4), 1.15), (a("s10"), 1.1), (T["total"] - 4.5, 1), (T["total"] - .4, 0), (T["total"], 0)])[:, None]
+K *= env([(0, .55), (a("s2"), .9), (a("s6"), .9), (a("s6", 3), .5), (a("s7"), .85), (a("s8"), 1.1), (T["total"] - 4.5, .9), (T["total"] - .4, 0), (T["total"], 0)])[:, None]
+U *= env([(0, 0), (a("s3"), 0), (a("s3", 6), .7), (a("s4"), .9), (a("s6", -1), .8), (a("s6", 2), 0), (a("s7"), 0), (a("s8"), .6), (a("s8", 8), 1.2), (a("s10", -1), .9), (a("s10", 3), 0), (T["total"], 0)])[:, None]
 n = int(3.2 * SR); ir = rng.normal(size=(n, 2)) * np.exp(-np.arange(n) / SR * 1.9)[:, None]; ir = sosfilt(butter(2, [180, 4200], "band", fs=SR, output="sos"), ir, axis=0); ir /= np.sqrt((ir ** 2).sum(0))
 dry = P + K + U; wet = np.stack([fftconvolve(dry[:, c], ir[:, c])[:N] for c in (0, 1)], 1); mus = sosfilt(butter(2, 7000, "low", fs=SR, output="sos"), dry * .75 + wet * .5, axis=0); mus = sosfilt(butter(2, 32, "high", fs=SR, output="sos"), mus, axis=0)
 def loud(p):

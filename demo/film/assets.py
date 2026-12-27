@@ -1,7 +1,8 @@
 """Film assets made from the project's own synthetic data:
 clean.png      calib-0027 rendered again by the generator's template, before the blur was added
 blurred.png    the blurred image Patram was given
-sheet.jpg      thumbnails of all 300 calibration invoices, 25 across; sheet.json says what is unusual about each"""
+sheet.jpg      thumbnails of all 300 calibration invoices, 25 across; sheet.json says what is unusual about each
+sheet400.jpg   the same wall for the 400 invoices of the second certification"""
 import json, sys
 from datetime import date
 from decimal import Decimal
@@ -23,9 +24,10 @@ with sync_playwright() as pw:
 blur = cv2.imread(str(ROOT / r["image"])); cv2.imwrite(str(out / "blurred.png"), blur)
 print("clean", cv2.imread(str(out / "clean.png")).shape, "blurred", blur.shape)
 W, H, C = 150, 104, 25
-sheet = np.full((H * 12, W * C, 3), 14, np.uint8)
-for n, x in enumerate(recs):
-    im = cv2.imread(str(ROOT / x["image"])); h, w = im.shape[:2]; s = (W - 8) / w; im = cv2.resize(im, (W - 8, max(1, round(h * s))), interpolation=cv2.INTER_AREA)[:H - 8]
-    y0, x0 = n // C * H + 4, n % C * W + 4; sheet[y0:y0 + H - 8, x0:x0 + W - 8] = 255; sheet[y0:y0 + im.shape[0], x0:x0 + im.shape[1]] = im
-cv2.imwrite(str(out / "sheet.jpg"), sheet, [cv2.IMWRITE_JPEG_QUALITY, 88])
+for name, wall in (("sheet", recs), ("sheet400", [json.loads(l) for l in open(ROOT / "data/manifests/certify2.jsonl")])):
+    sheet = np.full((H * (len(wall) // C), W * C, 3), 14, np.uint8)
+    for n, x in enumerate(wall):
+        im = cv2.imread(str(ROOT / x["image"])); h, w = im.shape[:2]; s = (W - 8) / w; im = cv2.resize(im, (W - 8, max(1, round(h * s))), interpolation=cv2.INTER_AREA)[:H - 8]
+        y0, x0 = n // C * H + 4, n % C * W + 4; sheet[y0:y0 + H - 8, x0:x0 + W - 8] = 255; sheet[y0:y0 + im.shape[0], x0:x0 + im.shape[1]] = im
+    cv2.imwrite(str(out / f"{name}.jpg"), sheet, [cv2.IMWRITE_JPEG_QUALITY, 88])
 (out / "sheet.json").write_text(json.dumps([[x["scenario"], x["degradation"]["kind"]] for x in recs]))

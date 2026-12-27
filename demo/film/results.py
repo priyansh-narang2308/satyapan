@@ -1,36 +1,22 @@
-"""Numbers for the results scene, computed from the stored evidence. Nothing is typed in by hand.
-usage: .venv/bin/python demo/film/results.py  ->  demo/film/results.json"""
-import copy, json, sys
-from collections import Counter
+"""Numbers for the film, read from the stored reports. Nothing is typed in by hand. Fails if a report no longer says what the voice says.
+usage: PYTHONPATH=src .venv/bin/python demo/film/results.py  ->  demo/film/results.json, demo/film/asked.json"""
+import json
 from pathlib import Path
-ROOT = Path(__file__).resolve().parents[2]
-sys.path[:0] = [str(ROOT / "src"), str(ROOT)]
-from satyapan.datagen.invoice import SCORED_FIELDS
-from satyapan.decide.policy import RULES, decide_document
-from satyapan.evaluate.runner import Runner
-from satyapan.evaluate.systems import VARIANTS, b1, b3, is_wrong, satyapan_rows
-from satyapan.release import certified
-r = Runner()
-split = "calib"
-docs, recs, _ = r.load(split)
-CHECKABLE = ["supplier_gstin", "buyer_gstin", "taxable_value", "total_tax", "total_amount"]
-status = Counter(decide_document(d, RULES).fields[f].status for d in map(copy.deepcopy, docs) for f in SCORED_FIELDS)
-
-def tally(rule):
-    """Answers a baseline would accept on the five checkable fields, by the protocol's own definition of unsafe."""
-    n = wrong = 0
-    for d in docs:
-        for f in CHECKABLE:
-            ok, v, _ = rule(d.fields[f])
-            n += ok
-            wrong += ok and is_wrong(f, v, recs[d.doc_id])
-    return {"n": n, "unsafe": wrong}
-
-rows = [r for r in satyapan_rows(docs, recs, VARIANTS["S"]) if r.eligible]
-assert all(r.field in CHECKABLE for r in rows) and len(rows) == status["ACCEPT"]
-sat = {"n": len(rows), "unsafe": sum(r.wrong for r in rows)}
-out = {"split": split, "documents": len(docs), "fields": sum(status.values()), "status": status,
-       "patram_one_read": tally(b1), "patram_two_reads_agree": tally(b3), "satyapan": sat, "certified": certified(r.results),
-       "templates": len({x["template"] for x in recs.values()}), "scenarios": Counter(x["scenario"] for x in recs.values())}
-(Path(__file__).parent / "results.json").write_text(json.dumps(out, indent=1) + "\n")
-print(json.dumps(out))
+from satyapan import deep
+ROOT = Path(__file__).resolve().parents[2]; here = Path(__file__).parent
+m = json.loads((ROOT / "presentation/metrics.json").read_text())
+SETS = {"first": "first_certification", "second": "second_certification", "stress": "stress_test", "layouts": "unseen_layouts", "receipts": "receipts"}
+out = {k: {"documents": m[v]["documents"], "upper95": m[v]["upper95"], **{s: {"n": x["accepted"], "of": x["of"], "unsafe": x["unsafe"]} for s, x in m[v]["systems"].items()}} for k, v in SETS.items()}
+S = json.loads((ROOT / "results/certify2/metrics.json").read_text())["systems"]["S"]
+out["all_fields"] = {"n": S["n_accepted_fields"], "of": S["n_fields"]}
+recs = {r["doc_id"]: r for r in map(json.loads, open(ROOT / "data/manifests/deep.jsonl"))}
+asked = []
+for a in map(json.loads, open(ROOT / "results/deep/answers.jsonl")):
+    p = recs[a["doc_id"]]["printed"]
+    asked.append({"id": a["doc_id"], "figures": p["total_amount"], "words": str(deep.parse_words(p["amount_in_words"])), "said": a["answers"]["words"].split()[0].strip(".")})
+g = lambda k, s="satyapan": (out[k][s]["n"], out[k][s]["unsafe"])
+assert out["second"]["documents"] == 400 and m["second_certification"]["passed"] and g("second") == (1250, 0) and out["second"]["satyapan"]["of"] - 1250 == 750
+assert g("second", "one_read")[1] == 300 and g("second", "two_reads")[1] == 207 and g("first")[1] == 2 and out["first"]["documents"] == 400
+assert out["stress"]["documents"] == 140 and g("stress")[1] == 0 and out["layouts"]["documents"] == 250 and g("layouts")[1] == 1 and g("receipts") == (163, 9)
+assert len(asked) == 8 and all(a["said"].upper() == "YES" for a in asked) and sum(float(a["figures"]) != float(a["words"]) for a in asked) == 4
+(here / "results.json").write_text(json.dumps(out, indent=1) + "\n"); (here / "asked.json").write_text(json.dumps(asked, indent=1) + "\n"); print(json.dumps(out))

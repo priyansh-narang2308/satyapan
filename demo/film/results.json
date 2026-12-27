@@ -1,36 +1,126 @@
 {
- "split": "calib",
- "documents": 300,
- "fields": 2400,
- "status": {
-  "ACCEPT": 1005,
-  "SEND_FOR_REVIEW": 1301,
-  "ABSTAIN": 94
+ "first": {
+  "documents": 400,
+  "upper95": 0.015655179936468217,
+  "one_read": {
+   "n": 1906,
+   "of": 2000,
+   "unsafe": 330
+  },
+  "two_reads": {
+   "n": 1662,
+   "of": 2000,
+   "unsafe": 204
+  },
+  "no_checks": {
+   "n": 1484,
+   "of": 2000,
+   "unsafe": 69
+  },
+  "satyapan": {
+   "n": 1347,
+   "of": 2000,
+   "unsafe": 2
+  }
  },
- "patram_one_read": {
-  "n": 1422,
-  "unsafe": 241
+ "second": {
+  "documents": 400,
+  "upper95": 0.007461355528799602,
+  "one_read": {
+   "n": 1905,
+   "of": 2000,
+   "unsafe": 300
+  },
+  "two_reads": {
+   "n": 1695,
+   "of": 2000,
+   "unsafe": 207
+  },
+  "no_checks": {
+   "n": 1354,
+   "of": 2000,
+   "unsafe": 56
+  },
+  "satyapan": {
+   "n": 1250,
+   "of": 2000,
+   "unsafe": 0
+  }
  },
- "patram_two_reads_agree": {
-  "n": 1252,
-  "unsafe": 158
+ "stress": {
+  "documents": 140,
+  "upper95": 0.021170772844868804,
+  "one_read": {
+   "n": 637,
+   "of": 700,
+   "unsafe": 166
+  },
+  "two_reads": {
+   "n": 500,
+   "of": 700,
+   "unsafe": 89
+  },
+  "no_checks": {
+   "n": 319,
+   "of": 700,
+   "unsafe": 17
+  },
+  "satyapan": {
+   "n": 265,
+   "of": 700,
+   "unsafe": 0
+  }
  },
- "satyapan": {
-  "n": 1005,
-  "unsafe": 0
+ "layouts": {
+  "documents": 250,
+  "upper95": 0.018833965611186224,
+  "one_read": {
+   "n": 1189,
+   "of": 1250,
+   "unsafe": 209
+  },
+  "two_reads": {
+   "n": 876,
+   "of": 1250,
+   "unsafe": 100
+  },
+  "no_checks": {
+   "n": 440,
+   "of": 1250,
+   "unsafe": 17
+  },
+  "satyapan": {
+   "n": 259,
+   "of": 1250,
+   "unsafe": 1
+  }
  },
- "certified": false,
- "templates": 4,
- "scenarios": {
-  "handwritten": 25,
-  "blank_page": 6,
-  "clean": 125,
-  "missing_field": 25,
-  "words_mismatch": 19,
-  "arithmetic_error": 19,
-  "injection": 25,
-  "occlusion": 25,
-  "wrong_doc": 12,
-  "invalid_gstin_printed": 19
+ "receipts": {
+  "documents": 100,
+  "upper95": 0.13971711921304591,
+  "one_read": {
+   "n": 241,
+   "of": 295,
+   "unsafe": 54
+  },
+  "two_reads": {
+   "n": 185,
+   "of": 295,
+   "unsafe": 17
+  },
+  "no_checks": {
+   "n": 172,
+   "of": 295,
+   "unsafe": 11
+  },
+  "satyapan": {
+   "n": 163,
+   "of": 295,
+   "unsafe": 9
+  }
+ },
+ "all_fields": {
+  "n": 1250,
+  "of": 3200
  }
 }

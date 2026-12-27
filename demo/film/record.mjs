@@ -60,35 +60,30 @@ const doc = (id) => `#queue button:has-text("${id}")`, F = (f) => `[data-f="${f}
 async function desk() { const st = await open("/review"); await st.page.waitForSelector("#queue button"); await st.page.waitForLoadState("networkidle"); await st.page.clock.runFor(200); await pointer(st); return st; }
 async function jump(st, id) { await st.page.locator(doc(id)).click(); await st.page.waitForLoadState("networkidle"); await st.page.evaluate((i) => [...document.querySelectorAll("#queue button")].find((b) => b.textContent.includes(i)).scrollIntoView({ block: "center" }), id); await st.page.mouse.move(...st.mouse); await st.page.waitForTimeout(250); }
 
+const isOpen = (c, f) => c.st.page.locator(F(f)).first().evaluate((e) => !!(e.closest("li") || e.parentElement).querySelector(".reads"));
+const show = async (c, f, dur = .6, top = 90) => { const b = await c.box(F(f)); if (b.y < 110 || b.y > 740) await c.bring(F(f), panel, 420, .5); if (!(await isOpen(c, f))) await c.click(F(f), dur, .35); await c.bring(F(f), panel, top, .5); };
 const jobs = {
-  async dashboard() {
-    const st = await open("/"), S = scene("s2"); await st.page.waitForSelector("html.live", { timeout: 20000 }); await st.page.clock.runFor(1500);
-    const c = new Clip(st, "dashboard", S.start, S.end, true), stops = await st.page.evaluate(() => [...document.querySelectorAll(".step")].map((s) => s.getBoundingClientRect().top + scrollY));
-    await c.until(line("s2_2").start - .9); await c.scroll(null, stops[1], 2.4); await c.until(word("s2_2", "Satyapan") - .5); await c.scroll(null, stops[2], 2.2); await c.end(); await st.browser.close();
+  async desk() {     // calib-0273: four values accepted, one misread the same way three times
+    const st = await desk(), S = scene("s3"); await jump(st, "calib-0268"); st.mouse = [150, 640];
+    const c = new Clip(st, "desk", S.start, S.end); await c.until(S.start + .5); await c.click(doc("calib-0273"), .9, .4);
+    await c.until(word("s3_1", "again") - 1.5); await show(c, "supplier_gstin", .7); await c.note("supplierReads", READS);
+    await c.until(line("s3_2").start - 1.0); await c.click(F("supplier_gstin"), .4, .35); await c.bring(".group.done", panel, 120, .7); await c.note("done", ".group.done");
+    await c.until(line("s3_3").start - .1); await c.scroll(panel, 0, .7); await show(c, "buyer_gstin", .5, 150); await c.note("reads", READS); await c.note("bad", ".checks .bad"); await c.note("checks", ".checks"); await c.move(1500, 640, .5); await c.end(); await st.browser.close();
   },
-  async extraction() {
-    const st = await desk(), S = scene("s3"), c = new Clip(st, "extraction", S.start, S.end);
-    await c.until(S.start + .5); await c.move(120, 560, .9); await c.bring(doc("calib-0022"), "nav", 330, 1.1); await c.click(doc("calib-0022"), .5, .4);
-    await c.until(line("s3_2").start - .3); await c.click(F("supplier_gstin"), .8, .4); await c.bring(F("supplier_gstin"), panel, 70, .6); await c.note("gstin", F("supplier_gstin")); await c.note("gstinReads", READS); await c.move(1330, 640, .6);
-    await c.until(line("s3_3").start + .1); await c.bring(F("buyer_gstin"), panel, 40, .9);
-    await c.until(word("s3_3", "line") - 1.5); await c.click("#items summary", .7, .3); await c.bring("#items", panel, 380, .7); await c.note("items", "#items table");
-    await c.until(line("s3_4").start + .1); await c.bring(F("total_tax"), panel, 420, .5); await c.click(F("taxable_value"), .6, .4); await c.bring(F("taxable_value"), panel, 90, .5); await c.note("taxable", F("taxable_value")); await c.note("taxableReads", READS); await c.end();
-    const V = scene("s4"), d = new Clip(st, "validation", V.start, V.end);
-    await d.bring(F("supplier_gstin"), panel, 90, .5); await d.click(F("supplier_gstin"), .5, .4); await d.note("gstin", F("supplier_gstin")); await d.note("gstinChecks", ".checks");
-    await d.until(word("s4_1", "tax") - 1.25); await d.bring(F("total_tax"), panel, 360, .5); await d.click(F("total_tax"), .5, .4); await d.bring(F("total_tax"), panel, 90, .45); await d.note("tax", F("total_tax")); await d.note("taxChecks", ".checks");
-    await d.until(word("s4_1", "total") - 1.0); await d.scroll(panel, 0, .6); await d.click(F("total_amount"), .6, .4); await d.note("total", F("total_amount")); await d.note("reads", READS); await d.note("checks", ".checks"); await d.note("bad", ".checks .bad"); await d.move(1500, 640, .6); await d.end(); await st.browser.close();
+  async conflict() { // calib-0022: read correctly, but the page contradicts itself
+    const st = await desk(), S = scene("s4"); await jump(st, "calib-0020"); st.mouse = [150, 640];
+    const c = new Clip(st, "conflict", S.start, S.end); await c.tick(); await c.click(doc("calib-0022"), .5, .4); await show(c, "total_amount", .5); await c.note("reads", READS); await c.note("bad", ".checks .bad"); await c.move(1500, 700, .5); await c.end(); await st.browser.close();
   },
   async difficult_case() {
-    const st = await desk(), S = scene("s5"); await jump(st, "calib-0022"); st.mouse = [150, 640];
-    const c = new Clip(st, "difficult_case", S.start, S.end); await c.tick(); await c.click(doc("calib-0027"), .7, .4);
-    await c.until(line("s5_2").start - 1.4); await c.bring(F("total_amount"), panel, 560, .5); await c.click(F("total_amount"), .5, .4); await c.bring(F("total_amount"), panel, 90, .6);
-    await c.note("total", F("total_amount")); await c.note("reads", READS); await c.note("r1", ".reads .kv_schema"); await c.note("r2", ".reads .ocr3_targeted"); await c.note("r3", ".reads .ocr3_crop"); await c.note("checks", ".checks"); await c.note("b1", ".checks .bad >> nth=0"); await c.note("b2", ".checks .bad >> nth=1"); await c.move(1520, 760, .5); await c.end(); await st.browser.close();
+    const st = await desk(), S = scene("s6"); await jump(st, "calib-0022"); st.mouse = [150, 640];
+    const c = new Clip(st, "difficult_case", S.start, S.end); await c.tick(); await c.click(doc("calib-0027"), .6, .4);
+    await c.until(word("s6_1", "reads") - 1.2); await show(c, "total_amount", .5);
+    await c.note("reads", READS); await c.note("r1", ".reads .kv_schema"); await c.note("r2", ".reads .ocr3_targeted"); await c.note("r3", ".reads .ocr3_crop"); await c.note("b1", ".checks .bad >> nth=0"); await c.note("b2", ".checks .bad >> nth=1"); await c.move(1520, 760, .5); await c.end(); await st.browser.close();
   },
-  async evidence() {
-    const st = await desk(), S = scene("s6"); await jump(st, "calib-0017"); st.mouse = [1500, 470];
-    const c = new Clip(st, "evidence", S.start, S.end); await c.note("place", F("place_of_supply")); await c.note("reads", READS); await c.note("group", ".group.wait"); 
-    await c.until(line("s6_3").start + 1.2); await c.click('[aria-label="Confirm Supplier GSTIN"]', .9); await c.until(c.now + .5); await c.click('[aria-label="Confirm Buyer GSTIN"]', .6);
-    await c.until(c.now + .3); await c.bring(".group.done", panel, 330, .8); await c.note("done", ".group.done"); await c.note("wait", ".group.wait"); await c.end(); await st.browser.close();
+  async planted() {  // calib-0036: a printed instruction to software
+    const st = await desk(), S = scene("s7"); await jump(st, "calib-0034"); st.mouse = [150, 640];
+    const c = new Clip(st, "planted", S.start, S.end); await c.tick(); await c.click(doc("calib-0036"), .6, .4); await c.settle(3);
+    await c.until(line("s7_2").start - .9); await show(c, "total_amount", .6, 330); await c.scroll(panel, 0, .3); await c.note("alert", ".fields >> text=This page contains text"); await c.note("total", F("total_amount")); await c.note("reads", READS); await c.move(1540, 780, .5); await c.end(); await st.browser.close();
   },
 };
 await Promise.all(Object.entries(jobs).filter(([k]) => !only.length || only.includes(k)).map(([k, f]) => f().catch((e) => { console.log("FAILED", k, e.message); process.exitCode = 1; })));
