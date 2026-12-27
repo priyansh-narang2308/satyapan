@@ -61,3 +61,31 @@ def test_history_changes_the_key_only_when_given(tmp_path):
     plain = c.ask([b"i"], "q", "p")
     assert plain.key == c._key([b"i"], "p", "q", dict(max_tokens=1024, temperature=0.0, logprobs=True, top_logprobs=3))
     assert c.ask([b"i"], "q", "p", history=[("x", "y")]).key != plain.key and len(n) == 2
+
+
+@pytest.mark.parametrize("fits, scale, answered", [(0.6, 0.6, 8), (0, None, 0)])
+def test_two_pages_that_do_not_fit_keep_the_other_answers(tmp_path, fits, scale, answered):
+    """The first real run lost six answers to this. A smaller pair is tried; if that fails, the question is not counted."""
+    first = []
+
+    def model(body):
+        images = [c for c in body["messages"][0]["content"] if c["type"] == "image_url"]
+        if len(images) == 2:
+            first.append(len(images[0]["image_url"]["url"]))
+            if len(first) % 2 or not fits:
+                raise RuntimeError("CUDA out of memory. Tried to allocate 502.00 MiB.")
+        return {"choices": [{"message": {"content": '{"same_invoice": true}'}, "finish_reason": "stop"}]}
+    out = tmp_path / "deep.jsonl"
+    assert deep.read_all(deep.ROOT, PatramClient(transport=model, cache_dir=tmp_path / "c"), out) == 8
+    rows = [json.loads(l) for l in out.read_text().splitlines()]
+    assert first[1] < first[0] and {r["pair_scale"] for r in rows} == {scale}
+    assert all(r["answers"]["table"] for r in rows)
+    by_id = {r["doc_id"]: r for r in RECS}
+    assert sum(deep.score(by_id[r["doc_id"]], r)["same_invoice"][1] for r in rows) == answered
+
+
+def test_other_failures_are_not_hidden(tmp_path):
+    def model(body):
+        raise RuntimeError("something else")
+    with pytest.raises(RuntimeError, match="something else"):
+        deep.ask_pair(lambda *a, **k: model(None), [b"", b""], ["a", "b"])

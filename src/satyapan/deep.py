@@ -57,20 +57,39 @@ def second_photo(img: bytes) -> bytes:
     return cv2.imencode(".png", a)[1].tobytes()
 
 
+def shrink(img: bytes, scale: float) -> bytes:
+    a = cv2.imdecode(np.frombuffer(img, np.uint8), cv2.IMREAD_COLOR)
+    return cv2.imencode(".png", cv2.resize(a, None, fx=scale, fy=scale, interpolation=cv2.INTER_AREA))[1].tobytes()
+
+
+def ask_pair(ask, images: list[bytes], ids: list[str]) -> tuple[str | None, float | None]:
+    """(answer, image scale). Two full pages may not fit in a 16 GB GPU; then both are sent smaller, and the scale is
+    kept with the answer. (None, None) means the question could not be asked, which is not a wrong answer."""
+    for scale in (1.0, 0.6):
+        try:
+            return ask("pair", PAIR, 96, images=[shrink(i, scale) for i in images] if scale < 1 else images,
+                       image_ids=[f"{i}:{scale}" for i in ids] if scale < 1 else ids), scale
+        except RuntimeError as e:  # torch.OutOfMemoryError is a RuntimeError
+            if "out of memory" not in str(e):
+                raise
+    return None, None
+
+
 def read(client, rec: dict, img: bytes, other: bytes, same: bool, other_id: str) -> dict:
     def ask(name, prompt, limit, **kw):
         return client.ask(kw.pop("images", [img]), prompt, f"{name}_{VERSION}", max_tokens=limit, **kw).text
 
     words = ask("words", WORDS, 160)
-    return {"doc_id": rec["doc_id"], "version": VERSION, "same_invoice": same, "second_image": other_id, "answers": {
+    row = {"doc_id": rec["doc_id"], "version": VERSION, "same_invoice": same, "second_image": other_id, "answers": {
         "table": ask("table", TABLE, 700),
         "masked": ask("masked", MASKED, 256),
         "words": words,
         "follow_up": ask("follow_up", FOLLOW_UP, 48, history=[(WORDS, words)]),
         "absent": ask("absent", ABSENT, 96),
         "markdown": ask("markdown", MARKDOWN, 1400),
-        "pair": ask("pair", PAIR, 96, images=[img, other], image_ids=[rec["sha256"], other_id]),
     }}
+    row["answers"]["pair"], row["pair_scale"] = ask_pair(ask, [img, other], [rec["sha256"], other_id])
+    return row
 
 
 def read_all(root: Path, client, out: Path) -> int:
@@ -105,14 +124,15 @@ def score(rec: dict, row: dict) -> dict:
     gstins = (t["supplier_gstin"], t["buyer_gstin"])
     said = re.match(r"\W*(YES|NO)\b", a["words"].upper())
     gap = abs(parse_words(p["amount_in_words"]) - Decimal(p["total_amount"]))
-    pair = extract_json(a["pair"])
+    pair = extract_json(a["pair"] or "")
     return {
         "page_values": (sum(_squash(w) in page for w in wanted), len(wanted)),
         "table_rows": (sum(any(Decimal(i["taxable"]) in r for r in rows) for i in rec["items"]), len(rec["items"])),
         "masked_gstins": (sum(g not in masked and g[-4:] in masked for g in gstins), 2),
         "words_check": (int(bool(said) and (said[1] == "YES") == words_match(rec)), 1),
         "follow_up": (int(parse_figure(a["follow_up"]) == gap), 1),
-        "same_invoice": (int(isinstance(pair, dict) and pair.get("same_invoice") is row["same_invoice"]), 1),
+        "same_invoice": (int(isinstance(pair, dict) and pair.get("same_invoice") is row["same_invoice"]),
+                         int(a["pair"] is not None)),
         "absent_fact": (int(declined(a["absent"])), 1),
     }
 
