@@ -7,6 +7,10 @@ to a person, with the reason.
 
 Built for the Patram Innovision Hackathon by BharatGen, Track 3, "Zero silent errors".
 
+**Final result:** on 400 new synthetic invoices, scored once with frozen rules, Satyapan accepted 1,250 of 2,000 values and
+none were unsafe. One Patram answer alone accepted 1,905, of which 300 were unsafe. [All results](#results), including where
+it fails.
+
 [Online review desk](https://priyansh2308-satyapan.static.hf.space) |
 [Demo film](https://youtu.be/Z4pcFGWHEAY) |
 [Pitch deck](presentation/SATYAPAN_PITCH_DECK.pdf) |
@@ -21,7 +25,7 @@ Built for the Patram Innovision Hackathon by BharatGen, Track 3, "Zero silent er
 2. [Status](#status)
 3. [How it works](#how-it-works)
 4. [Architecture](#architecture)
-5. [Results so far](#results-so-far)
+5. [Results](#results)
 6. [Quick start](#quick-start)
 7. [Check your own invoice](#check-your-own-invoice)
 8. [Evaluation](#evaluation)
@@ -140,7 +144,7 @@ Design choices that matter most:
   reviewer and never accepted.
 - **One page image, many questions.** The image is processed once and reused. On all 358 pilot answers the text was
   identical to separate calls, and reading was 3.8 times faster.
-- **One pinned model.** Every pilot and calibration result uses revision `02bef1fe` with greedy decoding. The evaluation
+- **One pinned model.** Every result uses revision `02bef1fe` with greedy decoding. The evaluation
   refuses answers from any other revision.
 
 More detail is in the [architecture notes](docs/ARCHITECTURE.md).
@@ -161,7 +165,21 @@ A small study on 8 development invoices, 7 questions each. It is too small for r
 
 The answers are in [results/deep](results/deep), and the questions in [deep.py](src/satyapan/deep.py).
 
-## Results so far
+## Results
+
+Every final test in one table. All were read by the same Patram revision, with prompts and rules frozen beforehand. A value is
+unsafe if it is wrong, or if the document needed a person to decide it.
+
+| Set | Documents | One Patram answer: accepted / unsafe | Satyapan: accepted / unsafe | Documents with an unsafe value, 95% upper bound |
+|---|---:|---:|---:|---:|
+| **Second certification** | 400 | 1,905 / 300 | **1,250 / 0** | **0.75%** |
+| Stress test | 140 | 637 / 166 | 265 / 0 | 2.1% |
+| Two unseen layouts | 250 | 1,189 / 209 | 259 / 1 | 1.9% |
+| Real receipts | 100 | 241 / 54 | 163 / 9 | 14% |
+| First certification, earlier rules | 400 | 1,906 / 330 | 1,347 / 2 | 1.57% |
+
+Only the second certification meets the 1% target. On the 300 calibration invoices Satyapan accepted 910 of 1,500 values with
+none unsafe, but the rules were chosen on that set, so it is not evidence.
 
 ![Bar chart of the second certification. One Patram answer accepts 1,905 values, 300 unsafe. Two agreeing answers accept 1,695, 207 unsafe. Satyapan without checks accepts 1,354, 56 unsafe. Satyapan accepts 1,250, none unsafe.](docs/images/results.png)
 
@@ -200,6 +218,49 @@ Every document is a difficult case, 85% have image damage, and a third use the t
 
 Under stress the system gives up coverage, not safety: it accepted 38% of the values, against 63% in the certification. On
 motion-blurred pages it accepted 3 of 85. The set is too small to support 1%: its 95% upper bound is 2.1% of documents.
+
+### Two unseen layouts: careful, but it accepts little
+
+250 invoices in two designs that were never used for the prompts or rules, scored once.
+
+| System | Values accepted, of 1,250 | Unsafe | Invoices affected, of 250 |
+|---|---:|---:|---:|
+| One Patram answer, respecting "I don't know" | 1,189 | 209 | 133 |
+| Two answers agree | 876 | 100 | 71 |
+| Satyapan without the cross-checks | 440 | 17 | 17 |
+| **Satyapan** | **259** | **1** | **1** |
+
+One invoice in 250 is 0.4%, within the 1% we set beforehand for this test. The 95% upper bound is 1.9%, so this set alone
+does not prove 1%.
+
+- **The unsafe value.** The invoice prints an invalid GSTIN with the letter O. Patram read it as a zero, which happens to make
+  the check digit valid.
+- **The cost.** It accepted 21% of the values, against 63% in the certification, and held 745 correct ones. The main reason:
+  both layouts print the seller's name above a small "TAX INVOICE". On 94 of 240 real tax invoices Patram did not give that
+  title, usually giving the seller's name, and Satyapan accepts nothing on a page it cannot confirm is an invoice.
+
+### Real receipts: where it stops being safe
+
+We ran the GST rules, unchanged, on 100 photographed Indonesian receipts: 295 values, scored once.
+
+| System | Accepted | Unsafe | Receipts with an unsafe value |
+|---|---:|---:|---:|
+| One Patram answer, respecting "I don't know" | 241 | 54 | 43 |
+| Two answers agree | 185 | 17 | 14 |
+| Satyapan without the cross-checks | 172 | 11 | 9 |
+| **Satyapan** | **163** | **9** | **8** |
+
+It is safer than Patram alone, but far from 1%: the 95% upper bound is 14% of receipts. We looked at all nine:
+
+- **Two are plainly wrong.** On one receipt Patram read the cash paid as the total and the change as a service charge, so the
+  sum still balanced. On the other it gave a service charge as the tax.
+- **Four are subtotals that the receipt does not print.** Patram gave the total instead.
+- **Two are cash amounts given as the total,** on receipts with no line called total.
+- **One is a printed total, read correctly,** that the dataset does not label. Our rules, fixed beforehand, count it as unsafe.
+
+A receipt repeats less than a GST invoice, so there is less to check. The two strictest rules, that amounts are accepted only
+together and that an amount needs a passed check, are also written for the three GST amounts and do not cover receipts. We
+have not changed the rules after seeing this. **Satyapan should not accept values on receipts automatically.**
 
 ### First certification: 400 unseen invoices, not passed
 
@@ -290,49 +351,6 @@ evaluation runs, which have.
   certification set has 400, and one unsafe invoice is enough to miss the target. We then report the bound we got.
 - **What keeps it honest.** The runner refuses to score if the decision code changes after the freeze. It also refuses to
   score a certification, held-out, stress or receipt set with a second frozen configuration.
-
-### Two unseen layouts: careful, but it accepts little
-
-250 invoices in two designs that were never used for the prompts or rules, scored once.
-
-| System | Values accepted, of 1,250 | Unsafe | Invoices affected, of 250 |
-|---|---:|---:|---:|
-| One Patram answer, respecting "I don't know" | 1,189 | 209 | 133 |
-| Two answers agree | 876 | 100 | 71 |
-| Satyapan without the cross-checks | 440 | 17 | 17 |
-| **Satyapan** | **259** | **1** | **1** |
-
-One invoice in 250 is 0.4%, within the 1% we set beforehand for this test. The 95% upper bound is 1.9%, so this set alone
-does not prove 1%.
-
-- **The unsafe value.** The invoice prints an invalid GSTIN with the letter O. Patram read it as a zero, which happens to make
-  the check digit valid.
-- **The cost.** It accepted 21% of the values, against 63% in the certification, and held 745 correct ones. The main reason:
-  both layouts print the seller's name above a small "TAX INVOICE". On 94 of 240 real tax invoices Patram did not give that
-  title, usually giving the seller's name, and Satyapan accepts nothing on a page it cannot confirm is an invoice.
-
-### Real receipts: where it stops being safe
-
-We ran the GST rules, unchanged, on 100 photographed Indonesian receipts: 295 values, scored once.
-
-| System | Accepted | Unsafe | Receipts with an unsafe value |
-|---|---:|---:|---:|
-| One Patram answer, respecting "I don't know" | 241 | 54 | 43 |
-| Two answers agree | 185 | 17 | 14 |
-| Satyapan without the cross-checks | 172 | 11 | 9 |
-| **Satyapan** | **163** | **9** | **8** |
-
-It is safer than Patram alone, but far from 1%: the 95% upper bound is 14% of receipts. We looked at all nine:
-
-- **Two are plainly wrong.** On one receipt Patram read the cash paid as the total and the change as a service charge, so the
-  sum still balanced. On the other it gave a service charge as the tax.
-- **Four are subtotals that the receipt does not print.** Patram gave the total instead.
-- **Two are cash amounts given as the total,** on receipts with no line called total.
-- **One is a printed total, read correctly,** that the dataset does not label. Our rules, fixed beforehand, count it as unsafe.
-
-A receipt repeats less than a GST invoice, so there is less to check. The two strictest rules, that amounts are accepted only
-together and that an amount needs a passed check, are also written for the three GST amounts and do not cover receipts. We
-have not changed the rules after seeing this. **Satyapan should not accept values on receipts automatically.**
 
 ### Reproduce the numbers
 
