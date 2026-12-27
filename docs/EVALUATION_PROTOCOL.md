@@ -107,3 +107,6 @@ Chosen on `calib` (1,005 accepted before, 910 now, 0 wrong) and on the used `cer
 The second attempt uses `certify2`: 400 new invoices, seed 606, same layouts, quotas and damage as `certify`. Prompts, model, reads, which fields are read again, and the definition of an unsafe acceptance do not change. It is scored once, with all 400 read, and nothing is looked at in between.
 
 **This is a second try, so the bar is reported at 97.5% confidence as well as 95%.** With 400 invoices both need 0 unsafe invoices: the bounds are then 0.92% and 0.75%. One unsafe invoice fails (1.18% at 95%). Both attempts are reported whatever the result.
+
+## Outcome, 27 Dec
+`certify2` was scored once with `4cc14dc27033`: 1,250 values accepted, 0 unsafe invoices in 400. The upper bound is 0.75% at 95% and 0.92% at 97.5%, so the 1% target is met on the second attempt. Nothing above this section was changed.

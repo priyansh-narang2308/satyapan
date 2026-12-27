@@ -73,7 +73,8 @@ it could accept nothing. Its code remains and is still reported as `S_registered
 ## What is locked
 
 - **Acceptance.** `release.py` turns every `ACCEPT` into `SEND_FOR_REVIEW` until the system that is frozen now has passed on a
-  certification set. The first attempt did not pass, so the lock is closed. The review desk and the command line share this lock.
+  certification set. The first attempt did not pass. The second did, on 27 December, so the lock is
+  open for the rules frozen as `4cc14dc27033`. Changing them closes it again. The review desk and the command line share this lock.
 - **Decision code.** `results/frozen.json` holds a hash of the eight files that turn answers into decisions. If one changes,
   the runner refuses to evaluate.
 - **Model.** The runner refuses evidence that is not labelled with the pinned Patram revision.
@@ -85,7 +86,7 @@ it could accept nothing. Its code remains and is still reported as `S_registered
 - **Decisions are ordinary code.** Patram's answers are parsed into typed fields. Text from a page can't change the rules.
 - **Planted instructions are handled after reading, not by a prompt.** Patram's template rejects system messages, and the prompts
   do not tell it to ignore instructions. One question asks it to copy out any instructions it sees. If it finds some, rule 6
-  applies. It can miss them: it reported 20 of 25 on the calibration set. The other rules still apply to a page it misses.
+  applies. It can miss them: it reported 20 of 25 on the calibration set and 22 of 33 in the second certification. The other rules still apply to a page it misses.
 - **The local app is closed by default.** It answers only at local addresses, serves only images listed in a manifest, has a
   strict content security policy and has no upload.
 - **The online desk has no server of ours.** It is a set of static files with stored answers for synthetic invoices. Edits stay

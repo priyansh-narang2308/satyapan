@@ -87,7 +87,8 @@ def test_a_field_that_is_not_there_has_no_value(tmp_path, capsys):
     assert re.search(r"ABSTAIN +Buyer GSTIN +no value", capsys.readouterr().out)
 
 
-def test_text_from_the_page_cannot_control_the_terminal(tmp_path, capsys):
+def test_text_from_the_page_cannot_control_the_terminal(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(C, "certified", lambda _: False)      # so the only possible ACCEPT is the one planted in the text
     class Hostile(Double):
         def ask(self, images, prompt, prompt_id, **k):
             if prompt_id == P.PROMPT_IDS["R0_instr"]:

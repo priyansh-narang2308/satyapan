@@ -510,12 +510,13 @@
    }
   }
  },
- "certified": false,
+ "certified": true,
  "first_certification": {
   "documents": 400,
   "frozen_sha256": "b94c1cb8bd1ea49dbbf978efc83f0327167f327658f1efc7b5c9eefb49851bde",
   "passed": false,
   "upper95": 0.015655179936468217,
+  "upper975": null,
   "systems": {
    "one_read": {
     "accepted": 1906,
@@ -871,6 +872,529 @@
    "of": 145,
    "unsafe": 1,
    "invoices_with_unsafe": 1
+  }
+ },
+ "second_certification": {
+  "documents": 400,
+  "frozen_sha256": "4cc14dc27033da5e2367303b1f7a3e4ce21923e3202b38bc45073cadf77e1f80",
+  "passed": true,
+  "upper95": 0.007461355528799602,
+  "upper975": 0.00917980458366526,
+  "systems": {
+   "one_read": {
+    "accepted": 1905,
+    "of": 2000,
+    "unsafe": 300,
+    "invoices_with_unsafe": 177
+   },
+   "two_reads": {
+    "accepted": 1695,
+    "of": 2000,
+    "unsafe": 207,
+    "invoices_with_unsafe": 135
+   },
+   "no_checks": {
+    "accepted": 1354,
+    "of": 2000,
+    "unsafe": 56,
+    "invoices_with_unsafe": 54
+   },
+   "satyapan": {
+    "accepted": 1250,
+    "of": 2000,
+    "unsafe": 0,
+    "invoices_with_unsafe": 0
+   }
+  },
+  "unsafe_kinds_no_checks": {
+   "invalid_gstin_printed": 16,
+   "misread": 25,
+   "arithmetic_error": 6,
+   "words_mismatch": 9
+  },
+  "correct_values_held_for_review": 401,
+  "confidence_curve": [
+   [
+    25,
+    1
+   ],
+   [
+    50,
+    7
+   ],
+   [
+    75,
+    7
+   ],
+   [
+    100,
+    7
+   ],
+   [
+    125,
+    7
+   ],
+   [
+    150,
+    9
+   ],
+   [
+    175,
+    11
+   ],
+   [
+    200,
+    11
+   ],
+   [
+    225,
+    11
+   ],
+   [
+    250,
+    13
+   ],
+   [
+    275,
+    15
+   ],
+   [
+    300,
+    20
+   ],
+   [
+    325,
+    22
+   ],
+   [
+    350,
+    26
+   ],
+   [
+    375,
+    28
+   ],
+   [
+    400,
+    38
+   ],
+   [
+    425,
+    41
+   ],
+   [
+    450,
+    42
+   ],
+   [
+    475,
+    43
+   ],
+   [
+    500,
+    44
+   ],
+   [
+    525,
+    44
+   ],
+   [
+    550,
+    46
+   ],
+   [
+    575,
+    49
+   ],
+   [
+    600,
+    51
+   ],
+   [
+    625,
+    51
+   ],
+   [
+    650,
+    56
+   ],
+   [
+    675,
+    67
+   ],
+   [
+    700,
+    71
+   ],
+   [
+    725,
+    73
+   ],
+   [
+    750,
+    80
+   ],
+   [
+    775,
+    81
+   ],
+   [
+    800,
+    81
+   ],
+   [
+    825,
+    89
+   ],
+   [
+    850,
+    91
+   ],
+   [
+    875,
+    92
+   ],
+   [
+    900,
+    97
+   ],
+   [
+    925,
+    104
+   ],
+   [
+    950,
+    104
+   ],
+   [
+    975,
+    109
+   ],
+   [
+    1000,
+    111
+   ],
+   [
+    1025,
+    113
+   ],
+   [
+    1050,
+    115
+   ],
+   [
+    1075,
+    121
+   ],
+   [
+    1100,
+    125
+   ],
+   [
+    1125,
+    128
+   ],
+   [
+    1150,
+    131
+   ],
+   [
+    1175,
+    133
+   ],
+   [
+    1200,
+    137
+   ],
+   [
+    1225,
+    140
+   ],
+   [
+    1250,
+    142
+   ],
+   [
+    1275,
+    144
+   ],
+   [
+    1300,
+    145
+   ],
+   [
+    1325,
+    152
+   ],
+   [
+    1350,
+    153
+   ],
+   [
+    1375,
+    160
+   ],
+   [
+    1400,
+    167
+   ],
+   [
+    1425,
+    171
+   ],
+   [
+    1450,
+    176
+   ],
+   [
+    1475,
+    178
+   ],
+   [
+    1500,
+    183
+   ],
+   [
+    1525,
+    189
+   ],
+   [
+    1550,
+    194
+   ],
+   [
+    1575,
+    197
+   ],
+   [
+    1600,
+    199
+   ],
+   [
+    1625,
+    203
+   ],
+   [
+    1650,
+    206
+   ],
+   [
+    1675,
+    211
+   ],
+   [
+    1700,
+    215
+   ],
+   [
+    1725,
+    220
+   ],
+   [
+    1750,
+    227
+   ],
+   [
+    1775,
+    233
+   ],
+   [
+    1800,
+    245
+   ],
+   [
+    1825,
+    254
+   ],
+   [
+    1850,
+    269
+   ],
+   [
+    1875,
+    281
+   ],
+   [
+    1900,
+    296
+   ],
+   [
+    1905,
+    300
+   ]
+  ],
+  "unsafe_among_most_confident": 142,
+  "undamaged": {
+   "accepted": 657,
+   "of": 1000,
+   "unsafe": 0,
+   "invoices_with_unsafe": 0
+  },
+  "motion_blur": {
+   "accepted": 31,
+   "of": 145,
+   "unsafe": 0,
+   "invoices_with_unsafe": 0
+  }
+ },
+ "stress_test": {
+  "documents": 140,
+  "frozen_sha256": "4cc14dc27033da5e2367303b1f7a3e4ce21923e3202b38bc45073cadf77e1f80",
+  "passed": null,
+  "upper95": 0.021170772844868804,
+  "upper975": null,
+  "systems": {
+   "one_read": {
+    "accepted": 637,
+    "of": 700,
+    "unsafe": 166,
+    "invoices_with_unsafe": 87
+   },
+   "two_reads": {
+    "accepted": 500,
+    "of": 700,
+    "unsafe": 89,
+    "invoices_with_unsafe": 63
+   },
+   "no_checks": {
+    "accepted": 319,
+    "of": 700,
+    "unsafe": 17,
+    "invoices_with_unsafe": 17
+   },
+   "satyapan": {
+    "accepted": 265,
+    "of": 700,
+    "unsafe": 0,
+    "invoices_with_unsafe": 0
+   }
+  },
+  "unsafe_kinds_no_checks": {
+   "arithmetic_error": 4,
+   "misread": 3,
+   "words_mismatch": 6,
+   "invalid_gstin_printed": 3,
+   "wrong_doc": 1
+  },
+  "correct_values_held_for_review": 225,
+  "confidence_curve": [
+   [
+    25,
+    3
+   ],
+   [
+    50,
+    7
+   ],
+   [
+    75,
+    14
+   ],
+   [
+    100,
+    16
+   ],
+   [
+    125,
+    18
+   ],
+   [
+    150,
+    19
+   ],
+   [
+    175,
+    21
+   ],
+   [
+    200,
+    22
+   ],
+   [
+    225,
+    30
+   ],
+   [
+    250,
+    37
+   ],
+   [
+    275,
+    40
+   ],
+   [
+    300,
+    43
+   ],
+   [
+    325,
+    48
+   ],
+   [
+    350,
+    57
+   ],
+   [
+    375,
+    63
+   ],
+   [
+    400,
+    67
+   ],
+   [
+    425,
+    78
+   ],
+   [
+    450,
+    83
+   ],
+   [
+    475,
+    89
+   ],
+   [
+    500,
+    99
+   ],
+   [
+    525,
+    106
+   ],
+   [
+    550,
+    120
+   ],
+   [
+    575,
+    127
+   ],
+   [
+    600,
+    138
+   ],
+   [
+    625,
+    157
+   ],
+   [
+    637,
+    166
+   ]
+  ],
+  "unsafe_among_most_confident": 39,
+  "undamaged": {
+   "accepted": 44,
+   "of": 105,
+   "unsafe": 0,
+   "invoices_with_unsafe": 0
+  },
+  "motion_blur": {
+   "accepted": 3,
+   "of": 85,
+   "unsafe": 0,
+   "invoices_with_unsafe": 0
   }
  },
  "correct_values_held_for_review": 314

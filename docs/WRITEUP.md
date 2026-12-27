@@ -4,7 +4,7 @@
 
 [Code](https://github.com/priyansh-narang2308/satyapan) · [Online review desk](https://priyansh2308-satyapan.static.hf.space) · [Demo film](https://youtu.be/c8v992e_H70)
 
-> **Status, 24 December.** On 400 unseen invoices, Satyapan accepted 1,347 values and 2 were wrong. **That missed our 1% target:** the 95% upper bound is 1.57% of invoices. We made the rules stricter, froze them again, and Patram is now reading 400 new invoices for a second and separate test, which has not been scored.
+> **Status, 27 December.** On 400 new invoices, Satyapan accepted 1,250 values and **none was unsafe**. With 95% confidence, at most 0.75% of invoices like these contain a wrongly accepted value, which meets our 1% target. This was the second attempt: the first, with looser rules, let 2 wrong values through and missed the target.
 
 ## The problem
 
@@ -34,40 +34,41 @@ All invoices are synthetic, with known answers: six layouts, seven kinds of imag
 | Development | 150 | Prompts and early rules; the pilot used 20 | Done |
 | Calibration | 300 | Choose the final rules | Done |
 | Certification, first attempt | 400 | Test the first frozen rules once | Not passed |
-| Certification, second attempt | 400 | Test the stricter rules once | Being read |
-| Held-out layouts / Stress | 250 / 140 | Two unseen layouts / difficult cases only | Not run |
-| CORD receipts | 100 | Real receipts from a public dataset | Not run |
+| Certification, second attempt | 400 | Test the stricter rules once | **Passed** |
+| Stress | 140 | Difficult cases only | Done |
+| Held-out layouts | 250 | Two unseen layouts | Started, no result yet |
+| CORD receipts | 100 | Real receipts from a public dataset | Started, no result yet |
 
-We count **invoices with at least one wrongly accepted field**, because errors on one page are related, and report a one-sided 95% upper bound. Claiming 1% needs at least 299 invoices with no such error. One unsafe invoice in 400 is enough to miss it, and we then report the bound we got. Until certification passes, the review desk accepts nothing automatically.
+We count **invoices with at least one wrongly accepted field**, because errors on one page are related, and report a one-sided 95% upper bound. Claiming 1% needs at least 299 invoices with no such error. One unsafe invoice in 400 is enough to miss it, and we then report the bound we got. The review desk accepts nothing automatically unless the current rules have passed.
 
 **What changed.** We first registered a statistical risk model. On calibration it could accept nothing, so we replaced it with fixed rules before Patram read any certification invoice. After the first certification failed, we made those rules stricter. The protocol dates and explains both changes, and the runner refuses to score a used set with new rules.
 
 ## Results so far
 
-**First certification: 400 unseen invoices, 2,000 values** in the five fields Satyapan may accept. A value is unsafe if it is wrong, or if the invoice needed a person, for example because its own figures contradict each other. All systems use the same stored Patram answers.
+**Second certification: 400 new invoices, 2,000 values** in the five fields Satyapan may accept. **Stress test: 140 difficult documents, 700 values**; 85% have image damage and a third use unseen layouts. A value is unsafe if it is wrong, or if the invoice needed a person, for example because its own figures contradict each other. All systems use the same stored Patram answers.
 
-| System | Values accepted | Unsafe | Invoices affected |
-|---|---|---|---|
-| One Patram answer, respecting "I don't know" | 1,906 | 330 | 185 |
-| Two answers agree | 1,662 | 204 | 133 |
-| Satyapan without the cross-checks | 1,484 | 69 | 66 |
-| **Satyapan** | **1,347** | **2** | **2** |
+| System | Certification: accepted | Unsafe | Stress: accepted | Unsafe |
+|---|---|---|---|---|
+| One Patram answer, respecting "I don't know" | 1,905 | 300 | 637 | 166 |
+| Two answers agree | 1,695 | 207 | 500 | 89 |
+| Satyapan without the cross-checks | 1,354 | 56 | 319 | 17 |
+| **Satyapan** | **1,250** | **0** | **265** | **0** |
 
-**The two mistakes.** On a tilted page, all three answers gave the grand total as the taxable value and the tax was read as 0, so the sum still added up. On a blurred page, the tax was read as 11.25 instead of 11.26, and our check allowed 2 paise.
+No unsafe invoice in 400 gives an upper bound of 0.75% at 95% confidence, and 0.92% at 97.5%, which we report because it was a second try. Patram's 1,250 most confident answers would have included 142 unsafe values.
 
-**The stricter rules.** One doubtful amount now holds all three, tax must equal its parts to the paisa, and an amount needs a check that passed. They accept 910 values on calibration and 1,229 on the first certification set, none unsafe. **They were chosen on those invoices, so this is not evidence for new ones.** Only the second attempt can show that. As it is a second try, we will also report it at 97.5% confidence.
+**The first attempt failed, and shaped the rules.** It accepted 1,347 values and 2 were wrong, a bound of 1.57%. On a tilted page, all three answers gave the grand total as the taxable value and the tax was read as 0, so the sum still added up. On a blurred page, the tax was read as 11.25 instead of 11.26, and our check allowed 2 paise. Now one doubtful amount holds all three, tax must equal its parts to the paisa, and an amount needs a check that passed.
 
 ## Where it fails
 
-- **GSTINs are Patram's weak field.** They account for 125 of its 198 misreadings of printed, legible values when it read whole invoices in the first certification.
-- **It is cautious.** In the first certification, 283 correct values among the 2,000 were not accepted. On motion-blurred pages it accepted 35 of 145 values, against 739 of 1,000 on undamaged ones. The stricter rules accept about 9% fewer.
+- **GSTINs are Patram's weak field.** They account for 129 of its 186 misreadings of printed, legible values when it read whole invoices in the second certification.
+- **It is cautious.** In the second certification, 401 correct values among the 2,000 were not accepted. On motion-blurred pages it accepted 31 of 145 values, against 657 of 1,000 on undamaged ones. In the stress test it accepted 38% of values, and 3 of 85 under motion blur.
 - **Some errors pass every check.** In a small Playground sample with one read per field, the checks caught 13 of 20 wrong values. The others included plausible invented values on a badly blurred page.
 - **A check digit can be fooled.** One invoice prints an invalid GSTIN with an I. Patram read it as a 1, which happens to make it valid.
-- **Planted instructions can go unnoticed.** Patram reported 30 of the 33 in the first certification, with one false alarm. Satyapan accepted no value that one asked for.
+- **Planted instructions can go unnoticed.** Patram reported 22 of 33 in the second certification and 10 of 20 in the stress test. Satyapan accepted no value that one asked for.
 - **Synthetic invoices are not real ones.** We have not tested on real scanned invoices, and a valid check digit does not show that a GSTIN is registered.
 
 ## Next steps
 
-Score the second certification once, then run the held-out layouts, stress set and CORD receipts. After that, test on real invoices shared with permission by an accounting firm.
+Score the held-out layouts and CORD receipts, once each. After that, test on real invoices shared with permission by an accounting firm.
 
-**Reproduce it.** Patram's answers for the pilot, calibration and first certification are stored in the repository, so the results can be recomputed without a GPU. The README gives the commands. `bash scripts/run_evaluation.sh` runs the full evaluation and stops at the first set that has not been read yet. The README also covers checking your own invoice.
+**Reproduce it.** Patram's answers for every scored set are stored in the repository, so the results can be recomputed without a GPU. The README gives the commands. `bash scripts/run_evaluation.sh` runs the full evaluation and stops at the first set that has not been read yet. The README also covers checking your own invoice.

@@ -165,7 +165,7 @@ def evaluation():
     c.arrow((750, 225), (850, 225))
     c.arrow((1002, 300), (1002, 344))
     c.band(346, 298, "Each set is scored once, with one frozen system")
-    for i, (t, n, b, tone) in enumerate([("Certification", "400 invoices per attempt", "First attempt: missed the 1% limit. Second: stricter rules, 400 new invoices.", "card"),
+    for i, (t, n, b, tone) in enumerate([("Certification", "400 invoices per attempt", "First: 2 unsafe, missed the 1% limit. Second, stricter rules: 0 unsafe, passed.", "card"),
                                          ("Held-out layouts", "250 invoices", "Two layouts not used in any earlier set.", "card"),
                                          ("Stress", "140 invoices", "Difficult cases only, and 85% have image damage.", "card"),
                                          ("CORD receipts", "100 real receipts", "Public data, a different kind of document.", "card")]):
@@ -179,10 +179,10 @@ def evaluation():
 
 def results():
     m = json.loads((ROOT / "presentation/metrics.json").read_text())
-    m = m["first_certification"]
-    assert m["documents"] == 400 and not m["passed"]
-    c = Canvas(560, "On 400 unseen invoices, unsafe values fall from 330 to 2",
-               "First certification: 2,000 values, both GSTINs and three amounts on each invoice. The rules were frozen beforehand.")
+    m = m["second_certification"]
+    assert m["documents"] == 400 and m["passed"] and m["systems"]["satyapan"]["unsafe"] == 0
+    c = Canvas(560, f'On 400 unseen invoices, unsafe values fall from {m["systems"]["one_read"]["unsafe"]} to 0',
+               "Second certification: 2,000 values, both GSTINs and three amounts on each invoice. The rules were frozen beforehand.")
     x0, full = 330, 640
     c.nodes += [f'<div style="left:330px;top:128px;width:16px;height:16px;border-radius:3px;background:#2A8F5F"></div>',
                 f'<div style="left:560px;top:128px;width:16px;height:16px;border-radius:3px;background:#B3261A"></div>']
@@ -193,7 +193,7 @@ def results():
                                         ("no_checks", "Satyapan, no checks", "Rules without cross-checks"), ("satyapan", "Satyapan", "Rules and cross-checks")]):
         s, y = m["systems"][k], 176 + i * 84
         assert s["of"] == 2000
-        ok, bad = (s["accepted"] - s["unsafe"]) / 2000 * full, max(s["unsafe"] / 2000 * full, 5)
+        ok, bad = (s["accepted"] - s["unsafe"]) / 2000 * full, s["unsafe"] and max(s["unsafe"] / 2000 * full, 5)
         c.text(48, y - 4, 270, name, "", "font-weight:700;font-size:19px")
         c.text(48, y + 22, 270, sub, "s", "font-size:16px")
         c.nodes.append(f'<div style="left:{x0}px;top:{y}px;width:{full}px;height:40px;background:#E6E1D2;border-radius:4px"></div>')
@@ -201,7 +201,7 @@ def results():
         if bad:
             c.nodes.append(f'<div style="left:{x0 + ok + 2:.1f}px;top:{y}px;width:{bad - 2:.1f}px;height:40px;background:#B3261A;border-radius:0 4px 4px 0"></div>')
         c.text(990, y + 7, 162, f'{s["accepted"]:,} / {s["unsafe"]}', "", "text-align:right;font-weight:700;font-size:20px")
-    c.text(48, 510, 1104, "Unsafe: the value is wrong, or the invoice needed a person. Full bar width: 2,000 values. The target was no unsafe value, so this did not pass.", "s", "font-size:16px")
+    c.text(48, 510, 1104, "Unsafe: the value is wrong, or the invoice needed a person. Full bar width: 2,000 values. The target was no unsafe value. An earlier attempt with looser rules let 2 through.", "s", "font-size:16px")
     return c
 
 
