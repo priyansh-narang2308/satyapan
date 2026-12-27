@@ -6,7 +6,9 @@ usage: PYTHONPATH=src:. python deploy/space.py FOLDER                 build only
 The pages are the app's own. What the server would answer is written to files here, and deploy/static_api.js replies from
 them. Every set listed in SETS is synthetic and has already been scored; the real receipts are left out.
 """
+import hashlib
 import json
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -54,6 +56,12 @@ def build(out: Path, runner: Runner | None = None, sets=SETS) -> None:
     (out / "static/review.html").unlink()
     js = out / "static/review.js"
     js.write_text(swap(js.read_text(), ('$("image").src = url("/image")', '$("image").src = `/data/${S.split}/${id}.png`')))
+
+    # A browser may keep old files, so every address carries the version of the whole folder and old and new never mix.
+    files = sorted(x for x in (out / "static").rglob("*") if x.is_file())
+    version = hashlib.sha256(b"".join(x.read_bytes() for x in files)).hexdigest()[:10]
+    for x in [out / "index.html", out / "review.html", *(x for x in files if x.suffix in (".js", ".css"))]:
+        x.write_text(re.sub(r"/static/[\w./-]+\.(?:js|css|json|webp|woff2|svg)\b", lambda m: f"{m[0]}?v={version}", x.read_text()))
 
     c = TestClient(create_app(runner))
     get = lambda p: c.get(p).raise_for_status().json()

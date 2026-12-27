@@ -3,6 +3,14 @@ const NAMES = { B1: "Trust one Patram answer", B3: "Accept when two answers agre
 const COLS = 100, CELL = 12;       // one square per value, drawn on a canvas because there are thousands
 
 const site = await (await fetch("/static/site/landing.json")).json();
+
+import("/static/scene.js").then(({ start }) => start(document.getElementById("scene"), document.getElementById("story"), site.sample)).catch((e) => {
+  console.warn("3D view unavailable, showing the invoice image instead.", e);
+  const still = document.querySelector(".still"), img = still.querySelector("img");
+  still.querySelectorAll("source").forEach((x) => x.remove()); img.src = "/static/site/invoice.webp";
+  document.documentElement.classList.add("flat");
+});
+
 const test = site.sets.certify2, num = (n) => n.toLocaleString("en-IN");
 for (const [k, name] of Object.entries(NAMES)) {
   const s = test.systems[k], c = el("canvas", { className: "cells", width: COLS * CELL, height: Math.ceil(test.values / COLS) * CELL }), g = c.getContext("2d");
@@ -21,9 +29,3 @@ fetch("/api/status").then((r) => r.json()).then((s) => {
   document.getElementById("state").textContent = "Nothing is accepted automatically yet";
   document.getElementById("state-text").textContent = "This copy has no passed certification for its rules, so a person confirms every value.";
 }).catch(() => {});
-
-try {
-  const { start } = await import("/static/scene.js");
-  await start(document.getElementById("scene"), document.getElementById("story"), site.sample);
-  document.documentElement.classList.add("live");
-} catch (e) { console.warn("3D view unavailable, showing the invoice image instead.", e); }

@@ -8,9 +8,15 @@
 <meta name="theme-color" content="#9fd0b1">
 <link rel="icon" href="/static/site/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/static/fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/static/fonts/anek-devanagari.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/static/tokens.css">
 <link rel="stylesheet" href="/static/landing.css">
 <script src="/static/landing.js" type="module"></script>
+<link rel="preload" href="/static/site/landing.json" as="fetch" crossorigin>
+<link rel="modulepreload" href="/static/scene.js">
+<link rel="preload" href="/static/site/invoice.webp" as="image">
+<link rel="preload" href="/static/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/static/fonts/jetbrains-mono-ext.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -20,7 +26,13 @@
 </header>
 <main id="main">
   <section class="story" id="story" aria-label="How Satyapan checks an invoice">
-    <div class="stage" aria-hidden="true"><canvas id="scene"></canvas><img id="still" src="/static/site/invoice.webp" alt="" width="1270" height="872"></div>
+    <div class="stage" aria-hidden="true"><canvas id="scene"></canvas><picture class="still">
+      <source media="(max-width: 600px)" srcset="/static/site/poster-phone.webp">
+      <source media="(max-width: 820px)" srcset="/static/site/poster-tablet.webp">
+      <source media="(min-aspect-ratio: 195/100)" srcset="/static/site/poster-wide.webp">
+      <source media="(min-aspect-ratio: 167/100)" srcset="/static/site/poster-desktop.webp">
+      <source media="(min-aspect-ratio: 143/100)" srcset="/static/site/poster-laptop.webp">
+      <img src="/static/site/poster-square.webp" alt="" fetchpriority="high"></picture></div>
     <div class="steps">
       <div class="step open"><div class="say">
         <h1>Know which invoice fields to check</h1>

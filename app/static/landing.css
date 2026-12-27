@@ -18,15 +18,16 @@ p{margin:0;max-width:62ch;text-wrap:pretty}
 .button:hover,.go:hover{background:#17533b}.button:active,.go:active{transform:scale(.97)}
 .story{position:relative}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:none}
-.stage img{position:absolute;right:5vw;top:50%;width:52vw;height:auto;transform:translateY(-50%);box-shadow:0 24px 50px -18px #0c332480}
-.live .stage canvas{display:block}.live .stage img{display:none}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .4s}
+.still img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.flat .still img{inset:auto;object-fit:fill;right:5vw;top:50%;width:52vw;height:auto;transform:translateY(-50%);box-shadow:0 24px 50px -18px #0c332480}
+.live .stage canvas{opacity:1}.live .still{visibility:hidden;transition:visibility 0s .4s}
 .steps{position:relative;margin-top:-100vh;margin-top:-100svh;pointer-events:none}
 .step{min-height:135vh;padding:0 clamp(20px,4vw,64px);display:flex;flex-direction:column;justify-content:center}
 .say{display:grid;gap:20px;justify-items:start;pointer-events:auto}
 .say>*{max-width:min(33vw,27rem)}
 .step.open{min-height:118vh;justify-content:flex-start;padding-top:max(17vh,120px)}
-.step.open h1{max-width:min(44vw,8.2em)}.step.open p{font-size:1.25rem;max-width:min(33vw,25rem)}
+.step.open h1{max-width:5.6em}.step.open p{font-size:1.25rem;max-width:min(33vw,25rem)}
 .step:last-child{min-height:100vh}
 .legend{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px;font-weight:540}
 .legend li::before{content:"";display:inline-block;width:26px;height:18px;margin-right:12px;vertical-align:-3px;background:var(--c);box-shadow:0 1px 3px #0c332455}
@@ -53,7 +54,7 @@ footer{margin-top:clamp(70px,14vh,150px);font-size:1rem;color:#a9ccb8}footer p{m
  .step{min-height:125svh;justify-content:flex-end;padding:0}.say{gap:14px;padding:22px 20px 5svh;background:var(--green)}.say>*,.step.open p{max-width:34rem}
  .step.open h1{max-width:none}.step.open{min-height:112svh;padding-top:64px}.step.open p{font-size:1.125rem}.step.open .say{padding-bottom:14px}
  .step:last-child{min-height:100svh}
- .stage img{right:20px;left:20px;width:calc(100% - 40px);top:auto;bottom:6%;transform:none}
+ .flat .still img{right:20px;left:20px;width:calc(100% - 40px);top:auto;bottom:6%;transform:none}
  .plot{grid-template-columns:1fr;gap:14px}
  .limits dl{grid-template-columns:1fr;gap:32px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}

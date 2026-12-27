@@ -109,7 +109,7 @@ def test_both_pages_are_served_and_load_only_local_files(env):
         assert r.status_code == 200 and f"/static/{asset}.css" in r.text and f"/static/{asset}.js" in r.text
         assert "style=" not in r.text and "http://" not in r.text and "https://" not in r.text   # the policy would block them
         assert "font-src 'self'" in r.headers["content-security-policy"]
-        for ref in re.findall(r'(?:src|href)="(/static/[^"]+)"', r.text):
+        for ref in re.findall(r'(?:src|href|srcset)="(/static/[^"]+)"', r.text):
             assert c.get(ref).status_code == 200, ref
 
 
