@@ -214,7 +214,7 @@ Written by `generate_deck.js` from `notes.js`; the same text is in the notes pan
 **Technical detail**
 
 - Repository: github.com/priyansh-narang2308/satyapan
-- Film: youtu.be/c8v992e_H70
+- Film: youtu.be/Z4pcFGWHEAY
 - Review desk: priyansh2308-satyapan.static.hf.space. It shows stored answers for 320 synthetic invoices and does not run the model.
 
 **Likely questions**

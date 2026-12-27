@@ -1,6 +1,6 @@
 # YouTube listing
 
-First film, published 23 December 2026: https://youtu.be/c8v992e_H70. This text is for the final film of 27 December, not uploaded yet.
+Final film, published 27 December 2026: https://youtu.be/Z4pcFGWHEAY. The text below is what it was published with. The first film, of 23 December, is at https://youtu.be/c8v992e_H70 and shows older results.
 
 Video: `final/SATYAPAN_DEMO.mp4`. Thumbnail: `final/thumbnail.png`. Subtitles: already burned in, so do not also upload the SRT.
 

@@ -70,7 +70,7 @@ module.exports = (m, n) => {
       title: "Close", purpose: "Leave one sentence behind.", message: "Patram reads the page. Satyapan verifies the evidence.",
       say: "Patram reads the page. Satyapan verifies the evidence. The code, the data, the prompts and the evaluation are in the repository. The review desk is online, and there is a film of the application running. Thank you.",
       next: "Questions.",
-      detail: ["Repository: github.com/priyansh-narang2308/satyapan", "Film: youtu.be/c8v992e_H70", "Review desk: priyansh2308-satyapan.static.hf.space. It shows stored answers for 320 synthetic invoices and does not run the model."],
+      detail: ["Repository: github.com/priyansh-narang2308/satyapan", "Film: youtu.be/Z4pcFGWHEAY", "Review desk: priyansh2308-satyapan.static.hf.space. It shows stored answers for 320 synthetic invoices and does not run the model."],
       qa: [["What would you do with another month?", "Host the model, test on real invoices with permission, and extend the checks to purchase orders and delivery notes."]],
     },
   ];
