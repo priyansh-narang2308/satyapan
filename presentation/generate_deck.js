@@ -38,7 +38,7 @@ function slide(layout, section, title, source) {
   const N = NOTES[no - 1]; s.addNotes(`${N.say}\n\nNext: ${N.next}\n\nDetail:\n${N.detail.map((d) => "- " + d).join("\n")}`);
   return s;
 }
-const F = M.first_certification, S = M.systems, five = n(S.satyapan.of);
+const F = M.second_certification, S = M.systems, five = n(S.satyapan.of);
 ["The problem", "The product", "The evidence", "Where it stands"].forEach((title) => pres.addSection({ title }));
 
 // ---- 1 cover ----
@@ -130,7 +130,7 @@ const F = M.first_certification, S = M.systems, five = n(S.satyapan.of);
 
 // ---- 6 innovation ----
 {
-  const s = slide("Content dark", "The evidence", "Every decision needs evidence.", `A real case: synthetic invoice calib-0027, printed total ₹27,541.00. Counts below: ${n(M.fields)} fields on 300 calibration invoices. The app keeps Accept locked until certification.`);
+  const s = slide("Content dark", "The evidence", "Every decision needs evidence.", `A real case: synthetic invoice calib-0027, printed total ₹27,541.00. Counts below: ${n(M.fields)} fields on 300 calibration invoices. The app may accept values because these rules passed certification.`);
   T(s, "Two of three readings agreed on this total. All three were wrong, and the invoice itself shows it.", X, 1.42, 12, 0.35, { fontSize: 16, color: MIST });
   T(s, "Three readings of the total", X, 2.0, 3.6, 0.28, { bold: true, color: IVORY });
   [["Whole page", "27,540.00"], ["Field alone", "27,544.00"], ["Enlarged half", "27,544.00"]].forEach(([a, b], i) => { const y = 2.38 + i * 0.62; s.addShape(pres.ShapeType.roundRect, { x: X, y, w: 3.55, h: 0.5, rectRadius: 0.06, fill: { color: COPY[i] }, line: { color: COPY[i], width: 0 } }); T(s, a, X + 0.15, y, 1.5, 0.5, { color: INK, valign: "middle" }); T(s, b, X + 1.6, y, 1.8, 0.5, { color: INK, bold: true, fontSize: 16, align: "right", valign: "middle" }); line(s, 4.15, y + 0.25, 4.95, 3.25, MIST, i === 1); });
@@ -146,19 +146,19 @@ const F = M.first_certification, S = M.systems, five = n(S.satyapan.of);
 
 // ---- 7 method ----
 {
-  const s = slide("Content light", "The evidence", "Designed to be tested, not just demonstrated.", "Protocol locked on 21 December, before the first Patram run; later changes are dated in docs/EXPERIMENTS.md. Status on 24 December 2026.");
+  const s = slide("Content light", "The evidence", "Designed to be tested, not just demonstrated.", "Protocol locked on 21 December, before the first Patram run; later changes are dated in docs/EXPERIMENTS.md. Status on 27 December 2026.");
   const H = (t, o = {}) => ({ text: t, options: { bold: true, fontSize: 12, color: SLATE, border: [{ type: "none" }, { type: "none" }, { pt: 1.5, color: "101815" }, { type: "none" }], ...o } });
   const sp = M.splits, L = (t, o = {}) => ({ text: t, options: { fontSize: 12, color: INK, border: [{ type: "none" }, { type: "none" }, { pt: 0.75, color: RULE }, { type: "none" }], ...o } });
   const done = { color: DEEP, bold: true }, wait = { color: "8A4B00", bold: true };
   const R = (a, c, b, d, e, st) => [L(a, { bold: true }), L(n(c), { align: "center", bold: true }), L(b), L(d), L(e, st)];
   s.addTable([[H("Set"), H("Pages", { align: "center" }), H("What is in it"), H("Used to"), H("Status")],
     R("Development", sp.dev.n, "4 layouts", "Write the prompts", "20 used in pilot", done), R("Calibration", sp.calib.n, "Same 4 layouts", "Choose the rules", "Scored", done),
-    R("Certification 1", sp.certify.n, "Same layouts, new invoices", "Test the rules, once", "Not passed", { color: "A3261A", bold: true }), R("Certification 2", sp.certify2.n, "400 more new invoices", "Test stricter rules, once", "Being read", wait), R("Held-out", sp.test_heldout.n, "2 layouts never seen", "Test new designs", "Not run", wait),
-    R("Stress", sp.stress.n, "Hard cases only", "Find where it breaks", "Not run", wait), R("CORD receipts", 100, "Real, public (CC-BY-4.0)", "Test real photographs", "Not run", wait)],
+    R("Certification 1", sp.certify.n, "Same layouts, new invoices", "Test the rules, once", "Not passed", { color: "A3261A", bold: true }), R("Certification 2", sp.certify2.n, "400 more new invoices", "Test stricter rules, once", "Passed", done), R("Held-out", sp.test_heldout.n, "2 layouts never seen", "Test new designs", "Queued", wait),
+    R("Stress", sp.stress.n, "Hard cases only", "Find where it breaks", "0 unsafe", done), R("CORD receipts", 100, "Real, public (CC-BY-4.0)", "Test real photographs", "Queued", wait)],
   { x: X, y: 1.55, w: 8.25, colW: [1.55, 0.75, 2.4, 2.05, 1.5], rowH: [0.34, 0.39, 0.39, 0.39, 0.39, 0.39, 0.39, 0.39], margin: [0.03, 0.02, 0.03, 0.04], valign: "middle", objectName: "Test sets" });
   T(s, "The pass mark, fixed beforehand", 9.3, 1.6, 3.43, 0.28, { bold: true, color: DEEP });
   T(s, runs(["0 unsafe", { fontSize: 32, bold: true, color: INK, breakLine: true }], ["in at least 299 new invoices", { fontSize: 15, bold: true, color: INK }]), 9.3, 1.93, 3.43, 0.9);
-  T(s, "Only then can we say, with 95% confidence, that at most 1% of invoices contain an unsafe accepted field. The first attempt had 2 in 400, so it failed.", 9.3, 2.95, 3.43, 1.15, { fontSize: 13, color: SLATE });
+  T(s, "Only then can we say, with 95% confidence, that at most 1% of invoices contain an unsafe accepted field. The first attempt had 2 in 400 and failed. The second had 0 in 400.", 9.3, 2.95, 3.43, 1.15, { fontSize: 13, color: SLATE });
   T(s, "Same stored answers for every system: raw Patram, its own abstention, its confidence, two-read agreement, and Satyapan with each part removed.", 9.3, 4.2, 3.43, 0.9, { fontSize: 12, color: SLATE });
   T(s, "What the synthetic invoices are made to go wrong on", X, 5.0, 8, 0.28, { bold: true, color: INK });
   [["blur", "Blur"], ["skew", "Tilt"], ["shadow", "Shadow"], ["covered", "Covered value"], ["handwritten", "Handwriting"], ["wrong_document", "Wrong document"]].forEach(([f, l], i) => { const x = X + i * 1.52; s.addImage({ path: A(`graphics/hard_${f}.png`), x, y: 5.37, w: 1.4, h: 0.868, altText: `Synthetic invoice: ${l}` }); s.addShape(pres.ShapeType.rect, { x, y: 5.37, w: 1.4, h: 0.868, fill: { type: "none" }, line: { color: RULE, width: 0.75 } }); T(s, l, x, 6.3, 1.45, 0.24, { fontSize: 11, color: SLATE }); });
@@ -167,10 +167,10 @@ const F = M.first_certification, S = M.systems, five = n(S.satyapan.of);
 
 // ---- 8 results ----
 {
-  const s = slide("Content dark", "The evidence", "Show the evidence. Measure the trade-offs.", `Data: first certification, 400 synthetic invoices unseen when the rules were frozen, ${n(F.systems.satyapan.of)} values in five fields. Scored once; stored in results/certify.`);
+  const s = slide("Content dark", "The evidence", "Show the evidence. Measure the trade-offs.", `Data: second certification, 400 synthetic invoices unseen when the rules were frozen, ${n(F.systems.satyapan.of)} values in five fields. Scored once; stored in results/certify2.`);
   const axis = () => ({ catAxisLabelColor: IVORY, catAxisLabelFontSize: 12, catAxisLabelFontFace: "+mn-lt", dataLabelColor: IVORY, dataLabelFontSize: 14, dataLabelFontBold: true, dataLabelFontFace: "+mn-lt", showLegend: false });
   T(s, "Unsafe values accepted", X, 1.55, 6, 0.3, { fontSize: 16, bold: true, color: IVORY }); T(s, `400 unseen invoices. In brackets: values accepted, of ${n(F.systems.satyapan.of)}`, X, 1.87, 6, 0.25, { fontSize: 12, color: MIST });
-  const R1 = F.systems, near = Math.round(R1.satyapan.accepted / 25) * 25;
+  const R1 = F.systems, ST = M.stress_test.systems, near = Math.round(R1.satyapan.accepted / 25) * 25;
   const rows = [["One Patram reading", R1.one_read], ["Two readings agree", R1.two_reads], ["Without invoice checks", R1.no_checks], ["Satyapan", R1.satyapan]];
   s.addChart(pres.charts.BAR, [{ name: "Unsafe values accepted", labels: rows.map(([l, v]) => `${l} (${n(v.accepted)})`), values: rows.map((r) => r[1].unsafe) }], { x: X, y: 2.2, w: 6.0, h: 3.0, layout: { x: 0.43, y: 0.0, w: 0.52, h: 0.98 }, barDir: "bar", catAxisOrientation: "maxMin", chartColors: [COLORS.accent3, COLORS.accent3, COLORS.accent3, COLORS.accent1], barGapWidthPct: 60, showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: "0", catAxisLineShow: false, valAxisHidden: true, valAxisMinVal: 0, valAxisMaxVal: 380, valGridLine: { style: "none" }, catGridLine: { style: "none" }, altText: "Bar chart of unsafe accepted values for four systems", ...axis() });
   T(s, "Could we simply trust Patram\u2019s confidence?", 7.0, 1.55, 5.73, 0.3, { fontSize: 16, bold: true, color: IVORY }); T(s, "Unsafe values among the most confident answers", 7.0, 1.87, 5.73, 0.25, { fontSize: 12, color: MIST });
@@ -179,9 +179,9 @@ const F = M.first_certification, S = M.systems, five = n(S.satyapan.of);
     { type: pres.charts.LINE, data: [{ name: `Patram at ${n(R1.satyapan.accepted)}`, labels, values: curve.map(([a, u]) => (a === near ? u : null)) }], options: { chartColors: [COLORS.accent3], lineSize: 0, lineDataSymbol: "circle", lineDataSymbolSize: 12 } },
     { type: pres.charts.LINE, data: [{ name: `Satyapan, ${n(R1.satyapan.accepted)} accepted`, labels, values: curve.map(([a]) => (a === near ? R1.satyapan.unsafe : null)) }], options: { chartColors: [COLORS.accent1], lineSize: 0, lineDataSymbol: "circle", lineDataSymbolSize: 12 } }],
   { x: 6.9, y: 2.2, w: 5.9, h: 3.0, layout: { x: 0.09, y: 0.03, w: 0.88, h: 0.74 }, catAxisLabelFrequency: 8, valAxisLabelColor: IVORY, valAxisLabelFontSize: 12, valAxisLabelFontFace: "+mn-lt", valGridLine: { color: "33423B", size: 0.75 }, catGridLine: { style: "none" }, valAxisMinVal: 0, valAxisMaxVal: 350, valAxisMajorUnit: 50, valAxisLineShow: false, showCatAxisTitle: true, catAxisTitle: "Values accepted", catAxisTitleColor: COLORS.accent5, catAxisTitleFontSize: 12, catAxisTitleFontFace: "+mn-lt", altText: `Line chart: unsafe values rise to ${R1.one_read.unsafe} as more of Patram's answers are accepted; Satyapan accepts ${n(R1.satyapan.accepted)} with ${R1.satyapan.unsafe} unsafe`, ...axis() });
-  T(s, `Patram\u2019s top ${n(R1.satyapan.accepted)}: ${F.unsafe_among_most_confident} unsafe`, 8.0, 2.92, 2.95, 0.25, { fontSize: 13, bold: true, color: CORAL, align: "right" }); T(s, `Satyapan: ${R1.satyapan.unsafe} unsafe`, 8.95, 4.1, 2.0, 0.25, { fontSize: 13, bold: true, color: GREEN, align: "right" });
-  [["What it cost", IVORY, PANEL, `${F.correct_values_held_for_review} correct values were also sent to a person. It accepted 67% of the values.`], ["Certification: not passed", CORAL, PANEL, `${R1.satyapan.invoices_with_unsafe} of 400 invoices had a wrong amount: a 95% bound of ${(100 * F.upper95).toFixed(2)}%. Our limit is 1%.`], ["Second attempt: running", AMBER, PANEL, "Stricter rules for amounts are frozen. 400 new invoices are being read, to be scored once."]].forEach(([h, c, f, d], i) => { const x = X + i * 4.11; box(s, x, 5.42, 3.91, 1.35, f); T(s, h, x + 0.2, 5.57, 3.5, 0.28, { fontSize: 15, bold: true, color: c }); T(s, d, x + 0.2, 5.92, 3.55, 0.8, { fontSize: 13, color: IVORY }); });
-  if (F.passed || Math.round(100 * R1.satyapan.accepted / R1.satyapan.of) !== 67) throw new Error("the 67% on slide 8 is out of date");
+  T(s, `Patram\u2019s top ${n(R1.satyapan.accepted)}: ${F.unsafe_among_most_confident} unsafe`, 8.0, 2.92, 2.95, 0.25, { fontSize: 13, bold: true, color: CORAL, align: "right" }); T(s, `Satyapan: ${R1.satyapan.unsafe} unsafe`, 10.95, 4.12, 1.8, 0.25, { fontSize: 13, bold: true, color: GREEN });
+  [["What it cost", IVORY, PANEL, `${F.correct_values_held_for_review} correct values were also sent to a person. It accepted 63% of the values.`], ["Certification: passed", GREEN, PANEL, `${R1.satyapan.invoices_with_unsafe} of 400 invoices unsafe: at most ${(100 * F.upper95).toFixed(2)}%, with 95% confidence. Our limit is 1%. An earlier try had 2.`], ["Stress test: 0 unsafe", GREEN, PANEL, `140 difficult documents. One reading let ${ST.one_read.unsafe} unsafe values through. Satyapan accepted ${ST.satyapan.accepted} of ${ST.satyapan.of}, all safe.`]].forEach(([h, c, f, d], i) => { const x = X + i * 4.11; box(s, x, 5.42, 3.91, 1.35, f); T(s, h, x + 0.2, 5.57, 3.5, 0.28, { fontSize: 15, bold: true, color: c }); T(s, d, x + 0.2, 5.92, 3.55, 0.8, { fontSize: 13, color: IVORY }); });
+  if (!F.passed || ST.satyapan.unsafe || Math.round(100 * R1.satyapan.accepted / R1.satyapan.of) !== 63) throw new Error("the cards on slide 8 are out of date");
 }
 
 // ---- 9 use and limits ----
@@ -193,8 +193,8 @@ const F = M.first_certification, S = M.systems, five = n(S.satyapan.of);
   T(s, "Not on the page, so no value and no guess.", X, 5.67, 4.7, 0.3, { bold: true, color: INK });
   T(s, "A person decides. Every correction is saved.", X, 6.0, 4.7, 0.3, { color: SLATE });
   const col = (x, w, h, c, ic, items) => { icon(s, ic, x, 2.27, 0.3); T(s, h, x + 0.42, 2.25, w - 0.42, 0.34, { fontSize: 18, bold: true, color: c, valign: "middle" }); T(s, list(items, { paraSpaceAfter: 9 }), x, 2.82, w, 3.9, { color: INK }); };
-  col(5.75, 3.25, "Working today", DEEP, "accept_deep", ["Patram reads GST invoice images in English", "Eight fields, line items, eleven checks", "Reasons and all readings shown for each field", "Confirm, correct and download the result", "Review desk online, with stored answers", "One command to re-run each evaluation"]);
-  col(9.45, 3.28, "Not done yet", "8A4B00", "later_brown", ["New invoices: a command is built, but not yet run live; the app has no upload", "The 1% target, and unseen layouts", "Tests on real invoices", "Invoices of several pages, other languages", "Registry lookup, fraud or tax-credit decisions: out of scope", "For production: hosted GPU, sign-in, audit log"]);
+  col(5.75, 3.25, "Working today", DEEP, "accept_deep", ["Patram reads GST invoice images in English", "Eight fields, line items, eleven checks", "Reasons and all readings shown for each field", "Confirm, correct and download the result", "Review desk online, with stored answers", "Accepts a value by itself only under the rules that passed"]);
+  col(9.45, 3.28, "Not done yet", "8A4B00", "later_brown", ["New invoices: a command is built, but not yet run live; the app has no upload", "Unseen layouts and public receipts: queued, not scored", "Tests on real invoices", "Invoices of several pages, other languages", "Registry lookup, fraud or tax-credit decisions: out of scope", "For production: hosted GPU, sign-in, audit log"]);
   line(s, 9.22, 2.25, 9.22, 6.75, RULE, false, 1);
 }
 
