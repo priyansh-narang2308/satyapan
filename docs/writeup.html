@@ -8,7 +8,7 @@
 :root{--paper:#F4ECDD;--card:#FCF8F0;--line:#DFD3BD;--ink:#1D241F;--quiet:#5C5A4E;--green:#0F5A3C;--soft:#DDE9DC;--red:#B3361F;--amber:#F6DFAE;--pink:#F9C3CF;--yellow:#FAE08A;--blue:#B9D8F5}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font:400 9.9pt/1.33 Anek,sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.page{width:210mm;height:297mm;background:var(--paper);padding:10mm 14mm 8mm;overflow:hidden;display:flex;flex-direction:column;gap:4mm;break-after:page}.page:last-child{gap:5.4mm}.page:last-child .bar{margin-top:2.2mm}
+.page{width:210mm;height:297mm;background:var(--paper);padding:10mm 14mm 8mm;overflow:hidden;display:flex;flex-direction:column;gap:3.7mm;break-after:page}.page:last-child{gap:5.4mm}.page:last-child .bar{margin-top:2.2mm}
 .page:last-child{break-after:auto}
 a{color:var(--green);text-decoration:underline;text-underline-offset:1.5pt}
 h1{font-weight:750;font-size:29pt;line-height:1;letter-spacing:-.02em}
@@ -36,6 +36,7 @@ b{font-weight:680}.q{color:var(--quiet)}.mono{font-family:Mono;font-size:8.8pt}
 table{border-collapse:collapse;width:100%;font-size:9.4pt;line-height:1.25}th{font-weight:650;color:var(--quiet);text-align:right;vertical-align:bottom;padding:0 0 1mm 3mm}
 td{text-align:right;padding:1.15mm 0 1.15mm 3mm;border-top:.25mm solid var(--line)}th,td{white-space:nowrap}th:first-child,td:first-child{text-align:left;padding-left:0}
 ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:1.9mm 6mm;font-size:9.4pt;line-height:1.3}
+.around{display:grid;grid-template-columns:repeat(4,1fr);gap:3.5mm}.around>div{background:var(--soft);border-radius:2.4mm;padding:2.6mm 3mm;font-size:9.2pt;line-height:1.27}.around h3{margin-bottom:.9mm}.around p+p{margin-top:1mm}
 .foot{margin-top:auto;display:flex;justify-content:space-between;color:var(--quiet);font-size:8.6pt}
 </style>
 
@@ -54,7 +55,7 @@ ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:1.9mm 6mm;font
 
  <div>
   <h2>The problem: a wrong answer looks exactly like a right one</h2>
-  <p>Small businesses type purchase invoices into their books to claim input tax credit. One wrong character in a GSTIN, or one wrong digit in a total, can put a claim against the wrong supplier or for the wrong amount. A model can do the typing, but if a person must recheck every field to find the few mistakes, little work is saved. The useful question is <b>which values nobody needs to check</b>.</p>
+  <p>Small businesses type purchase invoices into their books to claim input tax credit. One wrong character in a GSTIN, or one wrong digit in a total, can put a claim against the wrong supplier or for the wrong amount. If a person must recheck everything a model types, little work is saved. The useful question is <b>which values nobody needs to check</b>.</p>
  </div>
 
  <div>
@@ -72,28 +73,30 @@ ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:1.9mm 6mm;font
   </div>
  </div>
 
- <div class="two" style="grid-template-columns:1.22fr 1fr">
+ <div class="two">
   <div>
    <h2>Why a majority vote is not enough</h2>
    <div>
-    <div class="copy" style="background:var(--pink)"><span>Whole invoice</span><span class="mono">07BV<u>O</u>PI5665M1ZT</span><b>Check digit passes</b></div>
+    <div class="copy" style="background:var(--pink)"><span>Whole invoice</span><span class="mono">07BV<u>O</u>PI5665M1ZT</span><b>Passes</b></div>
     <div class="copy" style="background:var(--yellow)"><span>Field alone</span><span class="mono">07BV<u>0</u>PI5665M1ZT</span><b>Fails</b></div>
     <div class="copy" style="background:var(--blue)"><span>Enlarged half</span><span class="mono">07BV<u>0</u>PI5665M1ZT</span><b>Fails</b></div>
    </div>
-   <p style="margin-top:2mm">Two of three readings of this buyer’s GSTIN turned the letter O into a zero, so a vote picks the wrong one. Satyapan suggests the reading whose check digit passes, and still asks a person because they disagree.</p>
+   <p style="margin-top:2mm">Two of three readings of this buyer’s GSTIN turned the letter O into a zero, so a vote picks the wrong one. Satyapan suggests the reading whose <b>check digit passes</b>, and still asks a person because the readings disagree.</p>
   </div>
-  <div>
-   <h2>What we learned about Patram</h2>
-   <p><b>It reads well but does not compare.</b> On 8 invoices it copied the total and the amount in words exactly, then said they matched every time. On 4 they did not. So all arithmetic is done in code.</p>
-   <p style="margin-top:1.6mm"><b>One image can serve every question.</b> Reusing it gave identical text on all 358 pilot answers and made reading 3.8 times faster.</p>
-  </div>
- </div>
- <div class="two" style="grid-template-columns:78mm 1fr;align-items:center">
-  <img src="images/writeup_review_desk.jpg" alt="The review desk: a blurred invoice beside Patram's three readings of the total and two failed checks" style="width:78mm;display:block;border-radius:2mm">
   <div>
    <h2>Caught: a wrong total, read twice</h2>
-   <p>This blurred invoice prints a total of <b>₹27,541</b>. Two of Patram’s three readings said <b>₹27,544</b>, so a vote would have booked the wrong amount.</p>
-   <p style="margin-top:1.6mm">The tax sum and the amount in words both disagreed, so Satyapan sent it to a person. The review desk shows the page, every reading and the failed checks side by side.</p>
+   <img src="images/writeup_review_desk.jpg" alt="The review desk: a blurred invoice beside Patram's three readings of the total and two failed checks" style="width:100%;display:block;border-radius:1.8mm">
+   <p style="margin-top:1.6mm">The page prints <b>₹27,541</b>. Two readings said <b>₹27,544</b>. The tax sum and the amount in words disagreed, so a person was asked.</p>
+  </div>
+ </div>
+
+ <div>
+  <h2>How we work around Patram’s limits</h2>
+  <div class="around">
+   <div><h3>It cannot tell when figures disagree</h3><p>Asked if words and figures matched on 8 invoices, it said yes 8 times. On 4 they did not.</p><p><b>So</b> it only copies. Code does all the arithmetic.</p></div>
+   <div><h3>It mislabels documents</h3><p>It called 7 of 12 documents that were not tax invoices “tax invoices”, yet copied their titles correctly.</p><p><b>So</b> we judge the title, not its opinion.</p></div>
+   <div><h3>It misses small characters</h3><p>O and 0 look alike, and blur makes it worse.</p><p><b>So</b> we ask in different ways, enlarge half the page, and test the check digit.</p></div>
+   <div><h3>Many questions take time</h3><p>One invoice needs about 16 questions.</p><p><b>So</b> we process the image once and reuse it: 3.8 times faster, same text on all 358 pilot answers.</p></div>
   </div>
  </div>
  <div class="foot"><span>Reader: Patram 1.5 (bharatgenai/Patram1.5-7B), pinned revision 02bef1fe</span><span>1 of 2</span></div>
