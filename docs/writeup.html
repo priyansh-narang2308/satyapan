@@ -1,0 +1,161 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Satyapan: zero silent errors on GST invoices</title>
+<style>
+@font-face{font-family:Anek;src:url(../app/static/fonts/anek-latin.woff2);font-weight:100 800;font-stretch:75% 125%;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2212}
+@font-face{font-family:Anek;src:url(../app/static/fonts/anek-latin-ext.woff2);font-weight:100 800;font-stretch:75% 125%;unicode-range:U+0100-02BA,U+20A0-20AB,U+20AD-20C0}
+@font-face{font-family:Anek;src:url(../app/static/fonts/anek-devanagari.woff2);font-weight:100 800;unicode-range:U+0900-097F}
+@font-face{font-family:Mono;src:url(../app/static/fonts/jetbrains-mono.woff2);font-weight:100 800}
+@page{size:A4;margin:0}
+:root{--paper:#F4ECDD;--card:#FCF8F0;--line:#DFD3BD;--ink:#1D241F;--quiet:#5C5A4E;--green:#0F5A3C;--soft:#DDE9DC;--red:#B3361F;--amber:#F6DFAE;--pink:#F9C3CF;--yellow:#FAE08A;--blue:#B9D8F5}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:400 9.9pt/1.33 Anek,sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;background:var(--paper);padding:10mm 14mm 8mm;overflow:hidden;display:flex;flex-direction:column;gap:4mm;break-after:page}.page:last-child{gap:5.4mm}.page:last-child .bar{margin-top:2.2mm}
+.page:last-child{break-after:auto}
+a{color:var(--green);text-decoration:underline;text-underline-offset:1.5pt}
+h1{font-weight:750;font-size:29pt;line-height:1;letter-spacing:-.02em}
+h2{font-weight:700;font-size:14.5pt;line-height:1.1;letter-spacing:-.01em;margin-bottom:1.6mm}
+h3{font-weight:700;font-size:10.6pt;line-height:1.2}
+b{font-weight:680}.q{color:var(--quiet)}.mono{font-family:Mono;font-size:8.8pt}
+.top{display:flex;justify-content:space-between;align-items:baseline;font-size:9.4pt}
+.card{background:var(--card);border:.25mm solid var(--line);border-radius:2.4mm;padding:3.2mm 3.8mm}
+.hero{background:var(--green);color:#F8F3E6;border-radius:3mm;padding:4mm 5.5mm;display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:6mm}
+.hero strong{display:block;font-weight:750;font-size:30pt;line-height:1;letter-spacing:-.02em;margin-bottom:1mm}
+.hero div{font-size:9.7pt;line-height:1.3}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:4.5mm}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:3.5mm}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:5.5mm}
+.step{position:relative;font-size:9.3pt;line-height:1.3}.step h3{margin-bottom:.8mm}
+.step:not(:last-child)::after{content:"";position:absolute;right:-4.6mm;top:50%;width:3.2mm;height:3.2mm;margin-top:-1.6mm;background:var(--green);clip-path:polygon(0 40%,55% 40%,55% 10%,100% 50%,55% 90%,55% 60%,0 60%)}
+.out{padding:2.4mm 3.4mm;border-radius:2.4mm;font-size:9.3pt;line-height:1.3}.out b{display:block;font-family:Mono;font-size:8.8pt;font-weight:700}
+.copy{display:grid;grid-template-columns:27mm 1fr auto;padding:1.5mm 3mm;align-items:center;font-size:9.3pt}
+.copy:first-of-type{border-radius:1.8mm 1.8mm 0 0}.copy:last-of-type{border-radius:0 0 1.8mm 1.8mm}
+.copy .mono{font-size:9.8pt}.copy u{text-decoration:none;font-weight:800;background:#1D241F;color:#fff;border-radius:.6mm;padding:0 .5mm}
+.bar{display:grid;grid-template-columns:41mm 1fr;align-items:center;gap:3mm;font-size:9.5pt;line-height:1.15;margin-top:1.7mm}
+.track{display:flex;align-items:center;height:6.2mm}.track i{display:block;height:100%}
+.track .ok{background:#8DB79D;border-radius:1mm 0 0 1mm}.track .bad{background:var(--red);border-radius:0 1mm 1mm 0;margin-left:.4mm}
+.track span{margin-left:2mm;white-space:nowrap;font-size:9.4pt}.bar.me .ok{background:var(--green);border-radius:1mm}
+.key{display:inline-block;width:2.8mm;height:2.8mm;border-radius:.6mm;margin:0 1mm 0 3mm;vertical-align:-.3mm}
+table{border-collapse:collapse;width:100%;font-size:9.4pt;line-height:1.25}th{font-weight:650;color:var(--quiet);text-align:right;vertical-align:bottom;padding:0 0 1mm 3mm}
+td{text-align:right;padding:1.15mm 0 1.15mm 3mm;border-top:.25mm solid var(--line)}th,td{white-space:nowrap}th:first-child,td:first-child{text-align:left;padding-left:0}
+ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:1.9mm 6mm;font-size:9.4pt;line-height:1.3}
+.foot{margin-top:auto;display:flex;justify-content:space-between;color:var(--quiet);font-size:8.6pt}
+</style>
+
+<section class="page">
+ <div>
+  <div class="top"><span><b>Satyapan</b> सत्यापन, “verification”</span><span class="q">Patram Innovision Hackathon by BharatGen · Track 3</span></div>
+  <h1 style="margin:3.4mm 0 2.2mm">Zero silent errors on GST invoices</h1>
+  <p style="font-size:11.2pt;line-height:1.35">Patram 1.5 reads the invoice. Satyapan decides, field by field, which values can be trusted and sends the rest to a person, with the reason. <a href="https://priyansh2308-satyapan.static.hf.space">Try the review desk</a>, <a href="https://youtu.be/Z4pcFGWHEAY">watch the film</a> or <a href="https://github.com/priyansh-narang2308/satyapan">read the code</a>.</p>
+ </div>
+
+ <div class="hero">
+  <div><strong>0 unsafe</strong>among 1,250 values accepted automatically, on 400 new synthetic invoices</div>
+  <div><strong>300 → 0</strong>unsafe values on the same invoices: one Patram answer alone, then with Satyapan</div>
+  <div><strong>≤ 0.75%</strong>of invoices like these have a wrongly accepted value (95% confidence). Our target was 1%</div>
+ </div>
+
+ <div>
+  <h2>The problem: a wrong answer looks exactly like a right one</h2>
+  <p>Small businesses type purchase invoices into their books to claim input tax credit. One wrong character in a GSTIN, or one wrong digit in a total, can put a claim against the wrong supplier or for the wrong amount. A model can do the typing, but if a person must recheck every field to find the few mistakes, little work is saved. The useful question is <b>which values nobody needs to check</b>.</p>
+ </div>
+
+ <div>
+  <h2>How it works: Patram reads, ordinary code decides</h2>
+  <div class="flow">
+   <div class="card step"><h3>1. Read again</h3>Patram reads the whole invoice, then each field alone. Fields in doubt are read again, enlarged.</div>
+   <div class="card step"><h3>2. Keep the doubt</h3>“I don’t know”, best guesses and unreadable-text tags count as evidence. A guess is never accepted.</div>
+   <div class="card step"><h3>3. Cross-check</h3>11 checks in code: GSTIN check digits, line items, tax split, totals, and words against figures.</div>
+   <div class="card step"><h3>4. Decide</h3>Fixed rules: two readings agree, none doubts or disagrees, and no check fails.</div>
+  </div>
+  <div class="three" style="margin-top:3mm">
+   <div class="out" style="background:var(--green);color:#F8F3E6"><b>ACCEPT</b>The page itself backs the value up</div>
+   <div class="out" style="background:var(--amber)"><b>SEND_FOR_REVIEW</b>There is a value, and a reason to look</div>
+   <div class="out" style="background:#E3DBCA"><b>ABSTAIN</b>No reliable value could be read</div>
+  </div>
+ </div>
+
+ <div class="two" style="grid-template-columns:1.22fr 1fr">
+  <div>
+   <h2>Why a majority vote is not enough</h2>
+   <div>
+    <div class="copy" style="background:var(--pink)"><span>Whole invoice</span><span class="mono">07BV<u>O</u>PI5665M1ZT</span><b>Check digit passes</b></div>
+    <div class="copy" style="background:var(--yellow)"><span>Field alone</span><span class="mono">07BV<u>0</u>PI5665M1ZT</span><b>Fails</b></div>
+    <div class="copy" style="background:var(--blue)"><span>Enlarged half</span><span class="mono">07BV<u>0</u>PI5665M1ZT</span><b>Fails</b></div>
+   </div>
+   <p style="margin-top:2mm">Two of three readings of this buyer’s GSTIN turned the letter O into a zero, so a vote picks the wrong one. Satyapan suggests the reading whose check digit passes, and still asks a person because they disagree.</p>
+  </div>
+  <div>
+   <h2>What we learned about Patram</h2>
+   <p><b>It reads well but does not compare.</b> On 8 invoices it copied the total and the amount in words exactly, then said they matched every time. On 4 they did not. So all arithmetic is done in code.</p>
+   <p style="margin-top:1.6mm"><b>One image can serve every question.</b> Reusing it gave identical text on all 358 pilot answers and made reading 3.8 times faster.</p>
+  </div>
+ </div>
+ <div class="two" style="grid-template-columns:78mm 1fr;align-items:center">
+  <img src="images/writeup_review_desk.jpg" alt="The review desk: a blurred invoice beside Patram's three readings of the total and two failed checks" style="width:78mm;display:block;border-radius:2mm">
+  <div>
+   <h2>Caught: a wrong total, read twice</h2>
+   <p>This blurred invoice prints a total of <b>₹27,541</b>. Two of Patram’s three readings said <b>₹27,544</b>, so a vote would have booked the wrong amount.</p>
+   <p style="margin-top:1.6mm">The tax sum and the amount in words both disagreed, so Satyapan sent it to a person. The review desk shows the page, every reading and the failed checks side by side.</p>
+  </div>
+ </div>
+ <div class="foot"><span>Reader: Patram 1.5 (bharatgenai/Patram1.5-7B), pinned revision 02bef1fe</span><span>1 of 2</span></div>
+</section>
+
+<section class="page">
+ <div>
+  <h2 style="font-size:19pt;margin-bottom:1mm">Results: each safeguard removes unsafe values</h2>
+  <p>Second certification: 400 new invoices, 2,000 values in the five fields Satyapan may accept. A value is <b>unsafe</b> if it is wrong, or if the invoice needed a person, for example because its own figures contradict each other.</p>
+  <div class="card" style="margin-top:2.4mm;padding-bottom:3.6mm">
+   <div style="font-size:9.3pt"><i class="key" style="background:#8DB79D;margin-left:0"></i>Accepted and safe<i class="key" style="background:var(--red)"></i>Accepted but unsafe</div>
+   <div class="bar"><span>One Patram answer</span><div class="track"><i class="ok" style="width:62.0mm"></i><i class="bad" style="width:11.6mm"></i><span>1,905 accepted, <b>300 unsafe</b></span></div></div>
+   <div class="bar"><span>Two answers agree</span><div class="track"><i class="ok" style="width:57.5mm"></i><i class="bad" style="width:8mm"></i><span>1,695 accepted, <b>207 unsafe</b></span></div></div>
+   <div class="bar"><span>Satyapan, no cross-checks</span><div class="track"><i class="ok" style="width:50.1mm"></i><i class="bad" style="width:2.16mm"></i><span>1,354 accepted, <b>56 unsafe</b></span></div></div>
+   <div class="bar me"><b>Satyapan</b><div class="track"><i class="ok" style="width:48.3mm"></i><span><b>1,250 accepted, 0 unsafe</b></span></div></div>
+  </div>
+  <p style="margin-top:2mm">Patram’s 1,250 most confident answers would have included 142 unsafe values, so confidence alone does not solve this.</p>
+ </div>
+
+ <div class="two" style="grid-template-columns:113mm 1fr">
+  <div>
+   <h2>Every final test, scored once</h2>
+   <table>
+    <tr><th>Unsafe / accepted values</th><th>Documents</th><th>One Patram answer</th><th>Satyapan</th></tr>
+    <tr><td><b>Certification 2, passed</b></td><td>400</td><td>300 / 1,905</td><td><b>0 / 1,250</b></td></tr>
+    <tr><td>Stress: difficult cases</td><td>140</td><td>166 / 637</td><td><b>0 / 265</b></td></tr>
+    <tr><td>Two unseen layouts</td><td>250</td><td>209 / 1,189</td><td>1 / 259</td></tr>
+    <tr><td>Real receipts (CORD)</td><td>100</td><td>54 / 241</td><td>9 / 163</td></tr>
+    <tr><td>Certification 1, not passed</td><td>400</td><td>330 / 1,906</td><td>2 / 1,347</td></tr>
+   </table>
+  </div>
+  <div>
+   <h2>Why trust the number</h2>
+   <p><b>Frozen first.</b> Rules are locked before Patram reads a test set, and the runner refuses to score a used set with new rules.</p>
+   <p style="margin-top:1.4mm"><b>Counted per invoice.</b> One unsafe value spoils the whole invoice. Claiming 1% needs at least 299 invoices with none.</p>
+   <p style="margin-top:1.4mm"><b>Known answers.</b> Synthetic invoices: six layouts, seven kinds of damage, ten scenarios.</p>
+  </div>
+ </div>
+
+ <div class="card" style="background:var(--soft);border-color:#BDD3BF">
+  <h2>The first attempt failed, and made the system better</h2>
+  <p>The first rules let 2 wrong values through in 400 invoices, a bound of 1.57%, so we did not claim 1%. In one, every reading gave the grand total as the taxable value and the tax was read as 0, so the sum still added up. In the other, tax was read as 11.25 instead of 11.26. Now <b>the three amounts are accepted only together</b>, tax must match its parts <b>to the paisa</b>, and an amount needs <b>a check that passed</b>. We froze the new rules and tested them on 400 new invoices: none unsafe. As this was a second try, we also report the stricter 97.5% bound: 0.92%.</p>
+ </div>
+
+ <div>
+  <h2>Where it fails</h2>
+  <ul>
+   <li><b>It is cautious.</b> It accepted 63% of values in its five fields, or 39% of all eight. Invoice number, date and place of supply always go to a person. It held 401 correct values.</li>
+   <li><b>New layouts reduce its usefulness.</b> It accepted 21% of values there, mostly because Patram gave the seller’s name as the page title.</li>
+   <li><b>It is not safe on receipts.</b> 9 of 163 accepted values were unsafe. Receipts repeat less, so there is less to check.</li>
+   <li><b>A check digit can be fooled.</b> The unsafe value on new layouts was a printed O read as a zero, which made an invalid GSTIN valid.</li>
+   <li><b>Heavy blur needs a person.</b> On motion-blurred pages it accepted 31 of 145 values, against 657 of 1,000 on undamaged ones.</li>
+   <li><b>Real invoices are untested.</b> The receipts are the only real documents we tried. The GSTIN is not looked up in the registry.</li>
+   <li><b>Planted instructions can go unnoticed.</b> Patram reported 22 of 33 in the second certification. Satyapan accepted no value that one asked for.</li>
+   <li><b>Some errors pass every check.</b> In a small sample with one reading per field, the checks caught 13 of 20 wrong values.</li>
+  </ul>
+ </div>
+
+ <div class="two">
+  <div><h2>Next steps</h2><p>Read page titles more reliably, and treat O and 0, or I and 1, in a GSTIN as doubt. Then test on real invoices, shared with permission by an accounting firm.</p></div>
+  <div><h2>Check it yourself</h2><p>Every Patram answer behind these numbers is stored in <a href="https://github.com/priyansh-narang2308/satyapan">the repository</a>, so <span class="mono">bash scripts/run_evaluation.sh</span> recomputes them without a GPU.</p></div>
+ </div>
+ <div class="foot"><span>Satyapan · 28 December 2026</span><span>2 of 2</span></div>
+</section>
+</html>

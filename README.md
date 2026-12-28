@@ -387,7 +387,7 @@ satyapan/
 
 | Document | What it holds |
 |---|---|
-| [Write-up](docs/WRITEUP.md) | Two-page summary: problem, approach, results and failures |
+| [Write-up](docs/WRITEUP.pdf) | Two-page illustrated summary: problem, approach, results and failures. [Longer text version](docs/WRITEUP.md) |
 | [Evaluation protocol](docs/EVALUATION_PROTOCOL.md) | Sets, statistics, success criteria and dated changes |
 | [Experiment log](docs/EXPERIMENTS.md) | Every run, bug and decision |
 | [Audit](docs/AUDIT.md) | State of each module |

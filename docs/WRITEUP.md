@@ -43,7 +43,7 @@ We count **invoices with at least one wrongly accepted field**, because errors o
 
 **What changed.** We first registered a statistical risk model. On calibration it could accept nothing, so we replaced it with fixed rules before Patram read any certification invoice. After the first certification failed, we made those rules stricter. The protocol dates and explains both changes, and the runner refuses to score a used set with new rules.
 
-## Results so far
+## Results
 
 **Second certification: 400 new invoices, 2,000 values** in the five fields Satyapan may accept. **Stress test: 140 difficult documents, 700 values**; 85% have image damage and a third use unseen layouts. A value is unsafe if it is wrong, or if the invoice needed a person, for example because its own figures contradict each other. All systems use the same stored Patram answers.
 
